@@ -3,7 +3,7 @@
   <ID>foodPrinter</ID>
   <Name>Food Cubes - a Nutrient Bars Addon</Name>
   <Author>Dezimal</Author>
-  <ModVersion>2.1.1</ModVersion>
+  <ModVersion>2.1.2</ModVersion>
   <Description>Companion to the Nutrient Bar Dispenser (required). A machine that prints ZuFeSa cubes from four tanks (sugar, protein, fat, minerals) mixed in fixed amounts: the Ideal ratio plus as much salt as sugar. Calories and quality grade come from what is inside; a Utilization slider trades material for quality like the dispenser. 1x1 to 4x4 cells. Sold by the Inventor once Nutrient Bars and Upper Levels Waste Management are unlocked, and by the Nährwerk AG representative (needs the Nährwerk AG framework mod), who also brings bottles and jugs of the four nutrients.</Description>
   <GameVersions>
     <Version>1.0-1.*</Version>

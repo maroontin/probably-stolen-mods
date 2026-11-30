@@ -67,7 +67,7 @@ p2_lead,"Chaque ZuFeSa contient, en volume, un tiers de sucre, un tiers de prot�
 third_0,"Sucre 1/3"
 third_1,"Protéines + lipides 1/3"
 third_2,"Sel 1/3"
-p2_body,"Pour chaque 150 ml de cube, l'imprimante prélève toujours les mêmes quantités, quel que soit le contenu des réservoirs : sucre 50 ml, protéines 30,8 ml, lipides 19,2 ml et minéraux 50 ml. Protéines et lipides sont mélangés à 8 : 5 pour apporter autant de calories.\n\nL'amidon compte comme du sucre. L'eau, la bouillie et tout le reste dans un réservoir vont à l'encontre de la loi de pureté."
+p2_body,"Pour chaque 150 ml de cube, l'imprimante prélève toujours les mêmes quantités, quel que soit le contenu des réservoirs : sucre 50 ml, protéines 30,8 ml, lipides 19,2 ml et minéraux 50 ml. Protéines et lipides sont mélangés à 8 : 5 pour apporter autant de calories.\n\nL'amidon compte comme du sucre, la viande (mystère, rat et poisson) comme des protéines. L'eau, la bouillie et tout le reste dans un réservoir vont à l'encontre de la loi de pureté."
 p2_note,"La loi de pureté décide de la classe. Gardez vos réservoirs purs !"
 p3_title,"3. Tailles et calories"
 p3_lead,"Le curseur de volume avance par pas de 150 ml. L'imprimante produit le plus petit cube qui le contient."

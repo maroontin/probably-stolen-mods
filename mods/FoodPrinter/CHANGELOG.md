@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.2] - 2026-11-30
+
+### Fixed
+
+- Meat (Mystery), Meat (Rat) and Meat (Fish) from the Nutrient Bar Dispenser now count as protein for the purity law, as they already did for the macros. Before, a tank of meat counted against the purity law like water. The ZuFeSa Handbook (page 2) says so in every language.
+
 ## [2.1.1] - 2026-11-29
 
 ### Fixed

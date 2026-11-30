@@ -67,7 +67,7 @@ p2_lead,"Jeder ZuFeSa besteht zu einem Drittel aus Zucker, einem Drittel aus Pro
 third_0,"Zucker 1/3"
 third_1,"Protein + Fett 1/3"
 third_2,"Salz 1/3"
-p2_body,"Für je 150 ml Würfel entnimmt der Drucker immer dieselben Mengen, egal was in den Tanks ist: Zucker 50 ml, Protein 30,8 ml, Fett 19,2 ml und Mineralien 50 ml. Protein und Fett werden 8 : 5 gemischt, damit beide gleich viele Kalorien liefern.\n\nStärke zählt als Zucker. Wasser, Brei und alles andere in einem Tank verstoßen gegen das Reinheitsgebot."
+p2_body,"Für je 150 ml Würfel entnimmt der Drucker immer dieselben Mengen, egal was in den Tanks ist: Zucker 50 ml, Protein 30,8 ml, Fett 19,2 ml und Mineralien 50 ml. Protein und Fett werden 8 : 5 gemischt, damit beide gleich viele Kalorien liefern.\n\nStärke zählt als Zucker, Fleisch (Herkunft unbekannt, Ratte und Fisch) als Protein. Wasser, Brei und alles andere in einem Tank verstoßen gegen das Reinheitsgebot."
 p2_note,"Das Reinheitsgebot bestimmt die Stufe. Halten Sie Ihre Tanks rein!"
 p3_title,"3. Größen und Kalorien"
 p3_lead,"Der Volumen-Regler geht in Schritten von 150 ml. Der Drucker macht den kleinsten Würfel, der das fasst."

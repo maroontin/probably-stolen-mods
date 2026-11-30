@@ -67,7 +67,7 @@ p2_lead,"Every ZuFeSa is one third sugar, one third protein and fat, and one thi
 third_0,Sugar 1/3
 third_1,Protein + Fat 1/3
 third_2,Salt 1/3
-p2_body,"For every 150 ml of cube the printer draws the same amounts, whatever the tanks hold: Sugar 50 ml, Protein 30.8 ml, Fat 19.2 ml and Minerals 50 ml. Protein and fat are mixed 8 : 5, so both carry the same calories.\n\nStarch counts as sugar. Water, slush and anything else in a tank count against the purity law."
+p2_body,"For every 150 ml of cube the printer draws the same amounts, whatever the tanks hold: Sugar 50 ml, Protein 30.8 ml, Fat 19.2 ml and Minerals 50 ml. Protein and fat are mixed 8 : 5, so both carry the same calories.\n\nStarch counts as sugar, meat (Mystery, Rat and Fish) as protein. Water, slush and anything else in a tank count against the purity law."
 p2_note,The purity law decides the grade. Keep your tanks pure!
 p3_title,3. Sizes and Calories
 p3_lead,"The Volume slider moves in 150 ml steps. The printer makes the smallest cube that holds it."

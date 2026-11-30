@@ -67,7 +67,7 @@ p2_lead,"Ogni ZuFeSa è, in volume, un terzo zucchero, un terzo proteine e grass
 third_0,"Zucchero 1/3"
 third_1,"Proteine + grassi 1/3"
 third_2,"Sale 1/3"
-p2_body,"Per ogni 150 ml di cubo la stampante preleva sempre le stesse quantità, qualunque cosa contengano i serbatoi: zucchero 50 ml, proteine 30,8 ml, grassi 19,2 ml e minerali 50 ml. Proteine e grassi sono miscelati 8 : 5 per fornire le stesse calorie.\n\nL'amido conta come zucchero. Acqua, poltiglia e qualsiasi altra cosa in un serbatoio vanno contro la legge di purezza."
+p2_body,"Per ogni 150 ml di cubo la stampante preleva sempre le stesse quantità, qualunque cosa contengano i serbatoi: zucchero 50 ml, proteine 30,8 ml, grassi 19,2 ml e minerali 50 ml. Proteine e grassi sono miscelati 8 : 5 per fornire le stesse calorie.\n\nL'amido conta come zucchero, la carne (misteriosa, di ratto e di pesce) come proteine. Acqua, poltiglia e qualsiasi altra cosa in un serbatoio vanno contro la legge di purezza."
 p2_note,"La legge di purezza decide la qualità. Mantieni puri i tuoi serbatoi!"
 p3_title,"3. Dimensioni e calorie"
 p3_lead,"Il cursore del volume avanza a passi di 150 ml. La stampante crea il cubo più piccolo che lo contenga."

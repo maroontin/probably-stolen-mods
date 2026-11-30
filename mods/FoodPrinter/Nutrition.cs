@@ -171,7 +171,8 @@ namespace FoodPrinter
             switch (id)
             {
                 case "sugar": case "starch": return 0;
-                case "protein": case "fat": return 1;
+                // liquid meats are pure protein for the macros too (MacroSplit), so they belong to the Fett third
+                case "protein": case "fat": case "nb_meat": case "nb_rat_meat": case "nb_fish_meat": return 1;
                 case "mineral": return 2;
                 default: return -1;
             }

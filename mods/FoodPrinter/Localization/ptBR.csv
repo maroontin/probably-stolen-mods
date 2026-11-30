@@ -67,7 +67,7 @@ p2_lead,"Todo ZuFeSa é, em volume, um terço açúcar, um terço proteína e go
 third_0,"Açúcar 1/3"
 third_1,"Proteína + gordura 1/3"
 third_2,"Sal 1/3"
-p2_body,"A cada 150 ml de cubo a impressora retira sempre as mesmas quantidades, seja lá o que os tanques contenham: açúcar 50 ml, proteína 30,8 ml, gordura 19,2 ml e minerais 50 ml. Proteína e gordura são misturadas 8 : 5 para fornecer as mesmas calorias.\n\nAmido conta como açúcar. Água, papa e qualquer outra coisa num tanque vão contra a lei da pureza."
+p2_body,"A cada 150 ml de cubo a impressora retira sempre as mesmas quantidades, seja lá o que os tanques contenham: açúcar 50 ml, proteína 30,8 ml, gordura 19,2 ml e minerais 50 ml. Proteína e gordura são misturadas 8 : 5 para fornecer as mesmas calorias.\n\nAmido conta como açúcar, e carne (misteriosa, de rato e de peixe) como proteína. Água, papa e qualquer outra coisa num tanque vão contra a lei da pureza."
 p2_note,"A lei da pureza decide a qualidade. Mantenha seus tanques puros!"
 p3_title,"3. Tamanhos e calorias"
 p3_lead,"O controle de volume anda em passos de 150 ml. A impressora faz o menor cubo que o comporte."
