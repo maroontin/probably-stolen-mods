@@ -2,7 +2,7 @@
 
 ![Item Duplicator](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846821344) · version 1.1.0 · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846821344) · version 1.1.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 An endgame machine that makes an exact copy of the item you put into it, including everything the item contains.
 
@@ -29,7 +29,7 @@ None. The mod needs no special permissions.
 
 ## Source code
 
-This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page.
+This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page. This folder can be a little ahead of the Workshop: changes are published here first, and the Workshop only gets stable versions.
 
 ## Languages
 

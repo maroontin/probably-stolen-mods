@@ -2,7 +2,7 @@
 
 ![Food Cubes - a Nutrient Bars Addon](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) · version 2.1.1 · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) · version 2.1.1 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *Nährwerk AG proudly presents the greatest leap in nutrition since the spoon: the ZuFeSa. Three pure ingredients, perfectly cubed, printed to order. Eat less often. Live more efficiently.*
 
@@ -50,7 +50,7 @@ Needs the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filede
 
 ## Source code
 
-This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page.
+This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page. This folder can be a little ahead of the Workshop: changes are published here first, and the Workshop only gets stable versions.
 
 ## Languages
 

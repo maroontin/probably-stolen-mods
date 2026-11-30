@@ -2,7 +2,7 @@
 
 ![Nährwerk AG](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) · version 1.0.0 · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) · version 1.0.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *Nährwerk AG feeds the future: standardised, efficient, without waste. Our machines bring that future into your back room. Please have payment ready.*
 
@@ -33,7 +33,7 @@ Needs the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filede
 
 ## Source code
 
-This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page.
+This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page. This folder can be a little ahead of the Workshop: changes are published here first, and the Workshop only gets stable versions.
 
 ## Languages
 

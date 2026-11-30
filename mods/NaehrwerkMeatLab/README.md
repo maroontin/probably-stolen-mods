@@ -2,7 +2,7 @@
 
 ![Nährwerk Meat Culture Lab](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847588030) · version 1.0.1 · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847588030) · version 1.0.1 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *No pasture. No slaughter. No questions. Nährwerk AG grows tomorrow's protein from yesterday's salad, one chunk at a time.*
 
@@ -45,7 +45,7 @@ Needs the [Nährwerk AG](https://steamcommunity.com/sharedfiles/filedetails/?id=
 
 ## Source code
 
-This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page.
+This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page. This folder can be a little ahead of the Workshop: changes are published here first, and the Workshop only gets stable versions.
 
 ## Languages
 

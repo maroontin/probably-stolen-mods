@@ -11,6 +11,8 @@ Source code of my mods for [Probably Stolen](https://store.steampowered.com/app/
 
 The Nährwerk mods and Food Cubes need the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237). Food Cubes and the Meat Culture Lab also need the Nährwerk AG framework. Each mod's `CHANGELOG.md` lists its changes.
 
+**GitHub can be a little ahead of the Workshop.** Changes are published here first; the Workshop only gets stable versions. The versions in the table are the ones in this repository.
+
 ## Bugs and suggestions
 
 Open an [issue](../../issues). Please include the game build (shown in the main menu), the mod version, and the relevant lines from the log: `%USERPROFILE%\AppData\LocalLow\Questing Goose Studio\Probably Stolen\Player.log`.
