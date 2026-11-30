@@ -1,0 +1,178 @@
+using System;
+using System.Collections.Generic;
+using static NaehrwerkMeatLab.Common;
+
+namespace NaehrwerkMeatLab
+{
+    /// <summary>
+    /// Nährwerk Meat Culture Lab (split off from Food Cubes, owner 2026-11-28 17:21; prerequisites `naehrwerk` and
+    /// `nutrient_bar_dispenser`):
+    ///   - the lab (MeatLab): grows meat overnight from feed, culture disks or meat samples, culture modules;
+    ///   - culture disks, cultured flesh and culture modules (CultureItems); the Meat Culture Manual (Books/).
+    /// Sold only by the Nährwerk AG representative of the framework mod: this mod writes its stock list into its own
+    /// mod data ("naehrwerkStock", see the framework's Representative) whenever a game loads or starts. No reference
+    /// to the framework's assembly; only its ids (manufacturer "naehrwerk", logo "naehrwerk:naehrwerkLogo").
+    /// </summary>
+    public class LabMod : IMod
+    {
+        public const string ModId = "naehrwerkMeatLab";
+        public const string ManualId = "naehrwerkLabManual";
+        private const string StockKey = "naehrwerkStock";
+
+        public static ConfigEntry<int> EnergyPerNight;
+
+        public void Init(ModManifest manifest)
+        {
+            var cfg = ModHelper.GetConfig(ModId);
+            // Power drawn per night of growth, before Efficiency modules. Labels are lazy: GetLocalized is not safe in Init.
+            EnergyPerNight = cfg.Define("energyPerNight", MeatLab.DefaultEnergyPerNight, "Meat Lab", () => ModHelper.GetLocalized(ModId, "optLabEnergy"),
+                0, 1000, tooltip: () => ModHelper.GetLocalized(ModId, "optLabEnergyTip"));
+            DefineStockOptions(cfg);                                                    // the representative's stock
+            ModHook.OnModItemDirectoryInit += RegisterItems;
+        }
+
+        public void OnEnable()
+        {
+            // The lab as sold (tank and quick guide inside) is a prebuilt item: DirectoryMaster removes child items.
+            PreBuiltItemHelper.preBuiltItems[MeatLab.KitId] = MeatLab.CreateWithNote;
+            // No prebuilt entry for the manual: ModHelper.SpawnPaperItem -> PaperBookRegistry.SpawnItem itself calls
+            // ItemSpawner.Spawn(book item id), so one would loop forever (stack overflow, crashed the game 2026-11-28).
+            FeedStock.Enable();                                                         // ready-mixed feed
+            ModHook.OnCreateTooltipLate += AddTooltip;
+            ModHook.OnGameLoadedInit += WriteStock;
+            ModHook.OnDifficultyApplied += WriteStockForNewGame;
+            WriteStock();
+
+            // Developer-only spawn entries (F9 dev menu, needs dev.txt); plain English on purpose.
+            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Meat Culture Lab",
+                () => SpawnAndPlace(MeatLab.ItemId, MeatLab.CreateWithNote), false);
+            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Meat Culture Manual",
+                () => SpawnAndPlace(ManualId, CreateManual), false);
+            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn feed bottle",
+                () => SpawnAndPlace(FeedStock.BottleId, () => ItemSpawner.Spawn(FeedStock.BottleId)), false);
+            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Culture Disks",
+                () =>
+                {
+                    foreach (CultureItems.Tier t in Enum.GetValues(typeof(CultureItems.Tier)))
+                        for (int i = 0; i < CultureItems.Sizes.Length; i++)
+                        {
+                            string id = CultureItems.DiskId(t, i);
+                            SpawnAndPlace(id, () => DirectoryMaster.Item(id, true));
+                        }
+                }, false);
+            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Culture Modules",
+                () =>
+                {
+                    foreach (var k in CultureItems.ModuleKinds)
+                    {
+                        string id = CultureItems.ModuleId(k);
+                        SpawnAndPlace(id, () => DirectoryMaster.Item(id, true));
+                    }
+                }, false);
+        }
+
+        public void OnDisable()
+        {
+            PreBuiltItemHelper.preBuiltItems.Remove(MeatLab.KitId);
+            FeedStock.Disable();
+            ModHook.OnCreateTooltipLate -= AddTooltip;
+            ModHook.OnGameLoadedInit -= WriteStock;
+            ModHook.OnDifficultyApplied -= WriteStockForNewGame;
+            ModHelper.RemoveDebugFunctions(ModId);
+        }
+
+        private static void RegisterItems(ModItemDirectory dir)
+        {
+            dir.Add(MeatLab.ItemId, MeatLab.Create);
+            dir.Add(MeatLab.TankId, MeatLab.CreateTank);
+            CultureItems.Register(dir);
+        }
+
+        internal static GameItem CreateManual() => Brand(ModHelper.SpawnPaperItem(ModId, ManualId));
+
+        // ---------------------------------------------------------------- the representative's stock
+
+        /// <summary>
+        /// What the Nährwerk AG representative brings (owner, 2026-11-28 15:57): the lab with its manual and one basic
+        /// culture disk of each size; rarely a renewing disk (15 % per size) or a product module (15 % each); very
+        /// rarely a hypertech disk (4 % per size) or the recycler (4 %); ready-mixed feed (bottle 35 %, jug 15 %). "itemId:percent", 100 = always.
+        /// </summary>
+        private static string Stock()
+        {
+            var list = new List<string> { MeatLab.KitId + ":" + LabChance.Value, ManualId + ":" + ManualChance.Value };
+            for (int s = 0; s < CultureItems.Sizes.Length; s++)
+            {
+                list.Add(CultureItems.DiskId(CultureItems.Tier.Basic, s) + ":" + BasicDiskChance.Value);
+                list.Add(CultureItems.DiskId(CultureItems.Tier.Renewing, s) + ":" + RenewDiskChance.Value);
+                list.Add(CultureItems.DiskId(CultureItems.Tier.Hypertech, s) + ":" + HyperDiskChance.Value);
+            }
+            foreach (var k in CultureItems.ModuleKinds)
+                list.Add(CultureItems.ModuleId(k) + ":" + (k == CultureItems.Recycler ? RecyclerChance.Value : ModuleChance.Value));
+            // Ready-mixed feed, contaminated like Food Cubes' nutrients (owner, 2026-11-28 18:52).
+            list.Add(FeedStock.BottleId + ":" + FeedBottleChance.Value);
+            list.Add(FeedStock.JugId + ":" + FeedJugChance.Value);
+            return string.Join(",", list);
+        }
+
+        // Options for the stock and the feed's contamination (owner, 2026-11-28 18:55). Any change rewrites the list.
+        public static ConfigEntry<int> LabChance, ManualChance, BasicDiskChance, RenewDiskChance, HyperDiskChance,
+            ModuleChance, RecyclerChance, FeedBottleChance, FeedJugChance, DirtyChance, HeavyChance, BadChance;
+
+        private static void DefineStockOptions(ModConfig cfg)
+        {
+            ConfigEntry<int> Pct(string key, int def, string section)
+            {
+                var e = cfg.Define(key, def, section, () => L(key), 0, 100, () => L(key + "Tip"));
+                e.OnChanged += _ => WriteStock();
+                return e;
+            }
+            const string rep = "Nährwerk representative";
+            LabChance = Pct("repLabChance", 100, rep);
+            ManualChance = Pct("repManualChance", 100, rep);
+            BasicDiskChance = Pct("repBasicDiskChance", 100, rep);
+            RenewDiskChance = Pct("repRenewDiskChance", 15, rep);
+            HyperDiskChance = Pct("repHyperDiskChance", 4, rep);
+            ModuleChance = Pct("repModuleChance", 15, rep);
+            RecyclerChance = Pct("repRecyclerChance", 4, rep);
+            FeedBottleChance = Pct("repFeedBottleChance", 35, rep);
+            FeedJugChance = Pct("repFeedJugChance", 15, rep);
+            DirtyChance = Pct("contaminationChance", 100, "Contamination");
+            HeavyChance = Pct("contaminationHeavyChance", 30, "Contamination");
+            BadChance = Pct("contaminationBadChance", 10, "Contamination");
+        }
+
+        private static void WriteStock()
+        {
+            try { if (EmporiumEntry.Instance != null && PlayerStore.Instance != null) ModHelper.SetModData(ModId, StockKey, Stock()); }
+            catch (Exception e) { UnityEngine.Debug.LogWarning("[NaehrwerkMeatLab] could not list the stock: " + e.Message); }
+        }
+
+        private static void WriteStockForNewGame(string difficultyId) => WriteStock();
+
+        // ---------------------------------------------------------------- tooltip and dev menu
+
+        private static void AddTooltip(RichTextBuilder builder, GameItem item)
+        {
+            if (builder == null || item == null) return;
+            try { MeatLab.AddTooltip(builder, item); }                                     // the lab and its input
+            catch (Exception e) { UnityEngine.Debug.LogWarning("[NaehrwerkMeatLab] tooltip failed: " + e); }
+        }
+
+        /// <summary>Dev-menu spawn into the player inventory, else the back or front counter.</summary>
+        private static void SpawnAndPlace(string id, Func<GameItem> create)
+        {
+            try
+            {
+                var item = create();
+                if (item == null) { UnityEngine.Debug.LogWarning("[NaehrwerkMeatLab] could not create '" + id + "'"); return; }
+                var shop = EmporiumEntry.Instance;
+                if (shop != null)
+                    foreach (var grid in new[] { shop.invElement, shop.backInvinvElement, shop.frontInvinvElement })
+                        if (grid != null && GraphUtils.TryAcceptAll(grid, item, -1) == 0) return;
+                item.Destroy();
+                UnityEngine.Debug.LogWarning("[NaehrwerkMeatLab] no room for '" + id + "'");
+            }
+            catch (Exception e) { UnityEngine.Debug.LogWarning("[NaehrwerkMeatLab] spawn of '" + id + "' failed: " + e); }
+        }
+    }
+}

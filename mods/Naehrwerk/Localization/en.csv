@@ -1,0 +1,22 @@
+manufacturerNaehrwerk,Nährwerk AG
+netTitle,Nährwerk AG
+netDesc,"Wild puts you in contact with a Nährwerk AG representative and hands you their business card. Call the number and Nährwerk sends a representative the next day with its current catalogue; the rarer items depend on their warehouse. Nährwerk sells its products only through its representatives. (Unlocks the Nährwerk AG contact.)"
+cardName,Business Card (Nährwerk AG)
+cardDesc,Heavy stock. Faintly smells of broth.
+cardCompany,Nährwerk AG
+cardTagline,"Nutrition, standardised"
+cardContact,Sales Department
+repContactName,Nährwerk AG
+repIntro1,"Nährwerk AG, sales department. You must be Mr Wild's acquaintance."
+repIntro2,"Nährwerk AG feeds the future: standardised, efficient, without waste. Our machines bring that future into your back room."
+repIntro3,"I will send a representative tomorrow with our current catalogue. Anything rare depends on the warehouse."
+repIntro4,Nährwerk AG thanks you for your interest. Please have payment ready.
+repCall1,"Nährwerk AG, sales department. How may we assist your growth?"
+repCall2,A representative visit can be arranged for tomorrow.
+repCallOrder,Send a representative.
+repCallReady,Confirmed. Our representative will be with you tomorrow. Punctuality is a Nährwerk value.
+repCooldown1,"Nährwerk AG, sales department. Our representatives are restocking."
+repCooldown2,Please call again in {0} day(s).
+repName,Nährwerk AG Representative
+rep1,Nährwerk AG. You called; we came.
+rep2,"Today's selection is on your table. Standard prices. Nährwerk AG does not haggle."

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>naehrwerk</ID>
+  <Name>Nährwerk AG</Name>
+  <Author>Dezimal</Author>
+  <ModVersion>1.0.0</ModVersion>
+  <Description>Framework for the Nährwerk AG mods (Food Cubes, Nährwerk Meat Culture Lab). Adds the company itself: its manufacturer tag and logo, a network upgrade with Wild after Upper Levels Waste Management, Nährwerk's business card and phone contact, and a representative who visits on call and sells the products of every installed Nährwerk machine mod. Needs the Nutrient Bar Dispenser.</Description>
+  <GameVersions>
+    <Version>1.0-1.*</Version>
+  </GameVersions>
+  <Prerequisites>
+    <Mod>nutrient_bar_dispenser</Mod>
+  </Prerequisites>
+  <Assemblies>
+    <Assembly>Naehrwerk.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

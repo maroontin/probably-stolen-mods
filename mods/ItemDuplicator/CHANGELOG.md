@@ -1,0 +1,94 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.1.0] - 2026-11-28
+
+### Added
+
+- Machine-generated translations into German, French, Spanish, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese, Japanese and Korean.
+
+### Changed
+
+- Workshop description in the new layout.
+
+## [1.0.1] - 2026-11-28
+
+### Fixed
+
+- Copies no longer share their state with the original: emptying a duplicated jug of water (or changing any other stored amount) also changed the original.
+
+## [1.0.0] - 2026-11-27
+
+### Changed
+
+- First public release on the Steam Workshop. No functional changes since 0.0.7.
+
+## [0.0.7] - 2026-11-27
+
+### Changed
+
+- Copying an item's features now goes through the game's `ModReflect` helper instead of plain .NET reflection, so the mod scan should report no reflection at all.
+
+## [0.0.6] - 2026-11-27
+
+### Changed
+
+- New sprite and preview: the machine now looks like the 3D printer in the hypertech purple and gold colour scheme, instead of its own design.
+
+## [0.0.5] - 2026-11-27
+
+### Fixed
+
+- The Hypertech Smuggler never offered the Duplicator. It is now offered through the Smuggler's own end-of-dialogue stock action, the way More Hypertech Items hooks it, with the chance set by `smuggler_chance`.
+
+### Changed
+
+- The Smuggler integration no longer uses reflection, so it needs no extra capability.
+
+## [0.0.4] - 2026-11-27
+
+### Fixed
+
+- A current converter in the battery slot was accepted but never used or charged. The energy check and payment now go through the game's own power-source functions, which support batteries, hypertech batteries and current converters.
+- Battery sprites did not update after energy was deducted.
+
+## [0.0.3] - 2026-11-27
+
+### Changed
+
+- The power panel (battery slot) is now the first panel in the machine window, before input, output and controls. Duplicators saved with 0.0.2 have the old panel order; spawn a fresh one.
+
+## [0.0.2] - 2026-11-27
+
+### Added
+
+- Battery slot in the machine window. Only batteries fit.
+
+### Changed
+
+- The copy cost is drawn from the battery in the machine's own slot instead of the ship's battery pool.
+- The output is a single slot that resizes to the copied item, like the input, instead of a fixed 6x6 grid.
+- Reworded the status texts "Not enough energy in the battery slot." and "The output slot is occupied."
+
+### Fixed
+
+- The machine window had no battery slot.
+
+## [0.0.1] - 2026-11-27
+
+### Added
+
+- Duplicator machine (3x3 cells, hypertech purple and gold sprite, preview image) that makes an exact copy of the item in its input slot, including everything it contains. The original stays in the input.
+- Energy cost of about 2x the item's value up to a value of 160, rising steeply above that. Settings: `cost_factor`, `threshold`, `exponent`.
+- Base value of 20,000 credits. The Hypertech Smuggler offers it occasionally (setting `smuggler_chance`, default 20% of visits).
+- English localization, a debug spawn entry for the dev menu, and a mod manifest (author Dezimal, game versions 1.0-1.*, no capabilities).
+
+### Fixed
+
+- Compile error CS0176: `ModHook` events are static, so they are no longer accessed through `ModHook.Instance`.

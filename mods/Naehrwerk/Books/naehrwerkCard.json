@@ -1,0 +1,106 @@
+{
+  "id": "naehrwerkCard",
+  "title": "Business Card",
+  "background": "naehrwerkCardPaper",
+  "width": 400,
+  "height": 232,
+  "designWidth": 200,
+  "designHeight": 116,
+  "item": {
+    "id": "naehrwerkCard",
+    "nameLoc": "cardName",
+    "descriptionLoc": "cardDesc",
+    "sprite": "naehrwerkCard",
+    "value": 0,
+    "important": true
+  },
+  "locales": [
+    "en",
+    "de",
+    "fr",
+    "es",
+    "it",
+    "ptBR",
+    "pl",
+    "ru",
+    "zh",
+    "ja",
+    "ko"
+  ],
+  "chrome": [
+    {
+      "type": "button",
+      "id": "close",
+      "action": "close",
+      "sprite": "nutrient_bar_dispenser:nb_book_close",
+      "hoverSprite": "nutrient_bar_dispenser:nb_book_close_hover",
+      "x": 181,
+      "y": 5,
+      "w": 14,
+      "h": 15
+    }
+  ],
+  "pages": [
+    {
+      "name": "Card",
+      "elements": [
+        {
+          "type": "text",
+          "id": "company",
+          "style": "header",
+          "fontSize": 10,
+          "color": "#373541",
+          "valign": "middle",
+          "wrap": true,
+          "loc": "cardCompany",
+          "x": 66,
+          "y": 7,
+          "w": 112,
+          "h": 37
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "style": "title",
+          "fontSize": 6.5,
+          "color": "#5F6868",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "cardTagline",
+          "x": 66,
+          "y": 49,
+          "w": 126,
+          "h": 12
+        },
+        {
+          "type": "text",
+          "id": "contact",
+          "style": "label",
+          "fontSize": 7.5,
+          "color": "#373541",
+          "valign": "middle",
+          "wrap": false,
+          "loc": "cardContact",
+          "x": 66,
+          "y": 66,
+          "w": 126,
+          "h": 12
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "style": "header",
+          "fontSize": 15,
+          "color": "#676149",
+          "valign": "middle",
+          "wrap": false,
+          "text": "62479",
+          "x": 80,
+          "y": 79,
+          "w": 110,
+          "h": 22
+        }
+      ]
+    }
+  ]
+}

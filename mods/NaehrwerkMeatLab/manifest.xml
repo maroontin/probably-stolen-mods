@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>naehrwerkMeatLab</ID>
+  <Name>Nährwerk Meat Culture Lab</Name>
+  <Author>Dezimal</Author>
+  <ModVersion>1.0.1</ModVersion>
+  <Description>A Nährwerk AG machine that grows meat overnight from plant matter, water and minerals. Culture disks set the size of each piece (basic, renewing and hypertech disks), raw meat and morsels work as short-lived samples, and culture modules grow fish, rat meat, mystery meat or fat instead of generic cultured flesh. Built like the Hydroponic System, with a 25 l feed tank and its own 8-page manual. Sold by the Nährwerk AG representative (needs the Nährwerk AG framework mod and the Nutrient Bar Dispenser).</Description>
+  <GameVersions>
+    <Version>1.0-1.*</Version>
+  </GameVersions>
+  <Prerequisites>
+    <Mod>nutrient_bar_dispenser</Mod>
+    <Mod>naehrwerk</Mod>
+  </Prerequisites>
+  <Assemblies>
+    <Assembly>NaehrwerkMeatLab.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

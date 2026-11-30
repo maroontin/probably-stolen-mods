@@ -1,0 +1,180 @@
+labelOutput,Output
+optLabEnergy,Meat Culture Lab power per night
+optLabEnergyTip,Power the Meat Culture Lab draws from its power slot for each night it grows, before Efficiency modules. 0 makes it free. Applies to labs bought or spawned after the change.
+labelSample,Culture Input
+labelFeed,Feed Tank
+labName,Meat Culture Lab
+labDesc,Grows meat overnight. A culture disk sets the size of each piece, culture modules decide what grows; without one it grows generic cultured flesh. Feed it plant matter, water and minerals.
+labFlavor,Nährwerk AG research division: protein, reimagined. Questions about the sample's origin will not be answered.
+labTipStatus,Status: {0}
+labTipProgress,{0} / {1} kcal
+labTipTonight,Tonight: up to {0} kcal from a {1} ml draw
+labStateGrowing,Growing
+labStateNoSample,Awaiting a culture disk, raw meat or a morsel
+labStateFull,Output full
+labStateNoFeed,Not enough plant matter, water and minerals in the feed
+labStateNoPower,Not enough power
+labStateNoFeedPower,Not enough feed and power
+labStatusGrew,Last night: grew {0} kcal.
+labStatusHarvested,Last night: grew {0} kcal and finished {1} piece(s).
+labStatusNoSample,Last night: no culture disk or sample.
+labStatusNoFeed,Last night: not enough plant matter, water and minerals in the draw.
+labStatusNoEnergy,Last night: not enough power.
+labStatusFull,Last night: the output is full.
+labNoteName,Meat Culture Lab Instruction
+labNoteShort,Quick guide for the Meat Culture Lab.
+labNoteFlavor,"Fill the built-in 25 l feed tank with plant matter, water and minerals, insert a culture disk and a power source with enough energy. The lab grows meat overnight; the disk sets the size of each piece (1x1, 1x2, 2x2, 2x3) and wears with every piece: basic disks wear out, renewing disks recover overnight, hypertech disks last forever. A piece of raw meat or a morsel works like a disk of its own size, but it always grows cultured flesh and is spent after 2 or 3 pieces. Each night the lab draws 1 l of feed, uses plant matter, water and minerals in a 16:8:1 ratio and pours the rest back: the cleaner the feed, the faster it grows. Without a culture module it grows generic cultured flesh; with a disk, fish, rat, mystery meat and fat modules grow the real thing but slow it down. The meat recycler module also uses liquid meat in the feed tank, one calorie of meat per calorie, instead of plant matter; water and minerals are still needed. One kind of culture module at a time. This machine can accept optional modules to improve its capabilities.\n[Module Impact]:\n Efficiency: Power Consumption\n Performance (0.5 Ratio): Growth Rate\n Quality (0.5 Ratio): Feed Use"
+labStateConflict,Two different culture modules installed
+labStatusConflict,Last night: two different culture modules, nothing grew.
+labTipProduct,Grows: {0}
+labRatPrefix,{0} (rat)
+fleshName1x1,Cultured Flesh Nugget
+fleshName1x2,Cultured Flesh Strip
+fleshName2x2,Cultured Flesh Slab
+fleshName2x3,Cultured Flesh Block
+fleshDesc,Generic meat from a Meat Culture Lab. Edible, nutritious, and nothing else.
+fleshFlavor,Nährwerk AG cultured flesh: grey, firm, odourless. Carnivores do not complain. Customers do.
+moduleNameFish,Culture Module: Fish
+moduleNameRat,Culture Module: Rat
+moduleNameMystery,Culture Module: Mystery Meat
+moduleNameFat,Culture Module: Fat
+moduleNameRecycler,Culture Module: Meat Recycler
+moduleDesc,Nährwerk AG culture module for the Meat Culture Lab. Only one kind of culture module fits at a time. Product modules work with culture disks only; meat samples always grow cultured flesh.
+moduleEffectFish,Grows fish fillets (sizes 1x1 to 2x3)
+moduleEffectRat,Grows rat meat (sizes 1x1 to 2x3)
+moduleEffectMystery,Grows mystery meat (sizes 1x1 to 2x3)
+moduleEffectFat,Grows fat meat (always 2x2)
+moduleEffectRecycler,Uses liquid meat from the feed tank 1:1 instead of plant matter (still needs water and minerals)
+p7LblDisk,Culture disk
+p7LblFeed,Feed
+p7LblFlesh,No module: flesh
+p7LblFish,Fish module: fillet
+labTankName,Culture Feed Tank
+labTankDesc,Built into the Meat Culture Lab. Holds 25 l: exactly 16 l plant matter, 8 l water and 1 l minerals.
+labStatusSampleSpent,Last night: grew {0} kcal and finished {1} piece(s); the meat sample or culture disk is used up.
+labTipSampleLeft,Meat sample: {0} more piece(s) before it is spent
+labTipSampleFresh,Meat sample: good for 2 or 3 pieces
+diskName,Culture Disk {0}
+diskDesc,Cell line for the Meat Culture Lab: grows pieces of {0} cells. Wears out after {1} pieces.
+diskFlavor,Nährwerk AG proprietary cell line. Reverse engineering voids your warranty and your lease.
+diskNameRenew,Renewing Culture Disk {0}
+diskDescRenew,Cell line for the Meat Culture Lab: grows pieces of {0} cells, {1} in a row, and recovers overnight.
+diskFlavorRenew,Nährwerk AG premium cell line. Rests at night, like any good employee.
+diskNameHyper,Hypertech Culture Disk {0}
+diskDescHyper,Cell line for the Meat Culture Lab: grows pieces of {0} cells, forever.
+diskFlavorHyper,Nährwerk AG hypertech cell line. Immortal. Legal is still reviewing what that means.
+labStateDiskWorn,The culture disk is worn out and recovering
+labStatusDiskWorn,Last night: grew {0} kcal and finished {1} piece(s); the culture disk needs to recover.
+labTipDiskUnlimited,Culture disk: unlimited
+labTipConversion,Feed conversion: {0}% of the plant matter's calories become meat
+labTipConversionMeat,Meat recycler: 100% of the liquid meat's calories become meat
+labTipTonightMeat,"Of that, {0} kcal from liquid meat"
+labBookName,Meat Culture Manual
+labBookDesc,"Nährwerk AG's manual for the Meat Culture Lab: feed, culture disks, meat samples, culture modules and the night shift."
+m1Title,1. Welcome
+m1Lead,Congratulations on your Nährwerk AG Meat Culture Lab: fresh meat overnight without a single animal.
+m1Fluff,"No pasture. No slaughter. No questions. Nährwerk AG grows tomorrow's protein from yesterday's salad, one chunk at a time."
+m1Body,"The lab's window, left to right:\n- Power: a battery or current converter.\n- Modules: universal modules and one kind of culture module.\n- Feed Tank: built in, 25 l.\n- Culture Input: a culture disk or a piece of raw meat.\n- Output: the night's harvest.\nEverything happens at night: fill it in the evening, harvest in the morning."
+m1Note,The quick guide note in the lab sums this manual up. This manual sums up everything else.
+m2Title,2. Feed
+m2Lead,"The ideal feed is 16 parts plant matter, 8 parts water and 1 part minerals. The 25 l tank holds exactly one batch."
+m2LblPlant,Plant matter 16 l
+m2LblWater,Water 8 l
+m2LblMineral,Minerals 1 l
+m2Body,"Each night the lab draws 2.5 ml of feed per kcal it can grow (1 l at the standard 400 kcal). From that draw it takes plant matter, water and minerals in the 16:8:1 ratio and pours everything else back into the tank.\nThe cleaner the tank, the more usable feed per draw and the faster the growth. Watery or dirty feed slows the lab down, but nothing except the recipe ever reaches the meat.\nOnly the feed for what actually grew leaves the tank. Per kcal of meat: 4/3 ml plant matter, 2/3 ml water and 1/12 ml minerals, so 25% of the plant matter's calories become meat. Quality modules raise that; the tooltip shows the current rate."
+m2Note,"Caffeine, narcotics and other additives are poured back untouched. Nährwerk AG grows meat, not habits."
+m3Title,3. Culture Disks
+m3Lead,A culture disk in the Culture Input sets the size of every piece. Its label shows the footprint.
+colDisk,Disk
+colPiece,Piece
+colKcal,kcal
+colPerDisk,Per disk
+sz1x1,1x1
+sz1x2,1x2
+sz2x2,2x2
+sz2x3,2x3
+piece1x1,Nugget
+piece1x2,Strip
+piece2x2,Slab
+piece2x3,Block
+kcal1x1,140
+kcal1x2,275
+kcal2x2,550
+kcal2x3,1200
+perDisk1x1,24
+perDisk1x2,12
+perDisk2x2,6
+perDisk2x3,4
+m3Body,"Every disk has 24 points of durability. Each finished piece costs one point per cell, so a disk grows 24 nuggets, 12 strips, 6 slabs or 4 blocks. Small pieces add up: the night's growth covers as many pieces as it can, so a 1x1 disk finishes several nuggets a night.\nThe tooltip shows how many pieces the disk has left."
+m3Note,"Cultured flesh has the calories of mystery meat of the same size. It is not mystery meat. We know exactly what it is."
+m4Title,4. Disk Tiers
+m4Lead,Three grades of disk for three grades of commitment.
+tierBasic,Basic
+tierRenew,Renewing
+tierHyper,Hypertech
+m4Body,"Basic (90 to 200): wears with every piece and is used up at the end.\nRenewing (360 to 800): wears the same, but recovers 3 points every night, like the advanced water filter. When it is too worn for the next piece, the lab waits for it.\nHypertech (1,500 to 3,200): never wears.\nCall Nährwerk AG for a representative: basic disks are always in stock, renewing disks rarely, hypertech disks very rarely."
+m4Note,The renewing disk's green light means it is resting. Do not wake it.
+m5Title,5. Meat Samples
+m5Lead,No disk? A piece of real meat works as a sample of its own size.
+m5Body,"Small morsel 1x1, morsel 1x2, small raw meat 2x2, raw meat 2x3. A sample always grows Nährwerk cultured flesh, whatever modules are installed.\nA living sample does not last: it grows 2 or 3 pieces (decided when it is first used, shown in the tooltip) and is then spent and gone. For the real product, or for lasting work, use a culture disk."
+m5Note,Questions about where your sample came from will not be answered. We extend the same courtesy to you.
+m6Title,6. Culture Modules
+m6Lead,"With a culture disk, a culture module decides what grows. Only one kind fits at a time."
+colModule,Module
+colProduct,Product
+colGrowth,Growth
+modNone,None
+prodNone,Cultured flesh
+costNone,-
+modFish,Fish
+prodFish,Fish fillet
+costFish,-20%
+modRat,Rat
+prodRat,Rat meat
+costRat,-12.5%
+modMystery,Mystery
+prodMystery,Mystery meat
+costMystery,-7.5%
+modFat,Fat
+prodFat,Fat meat (2x2)
+costFat,-25%
+modRecycler,Recycler
+prodRecycler,Flesh from liquid meat
+costRecycler,-
+m6Body,"Fish, rat, mystery meat and fat modules grow the real thing at the cost of growth speed (shown after the lab's 0.5 ratio). Our representative brings them now and then.\nThe Meat Recycler, a rare find, uses liquid meat from the feed tank, the Nutrient Bar Dispenser's Meat (Mystery), Meat (Rat) and Meat (Fish), one calorie for one calorie instead of plant matter. Water and minerals are still needed.\nUniversal modules: Efficiency saves power, Performance (0.5 ratio) speeds up growth, Quality (0.5 ratio) saves feed."
+m6Note,Two different culture modules will not share a bay. Nährwerk AG does not tolerate internal disputes.
+m7Title,7. The Night Shift
+m7Lead,Every night the lab works through the same routine. The tooltip reports how it went.
+m7Body,"1. A finished piece still waiting for room goes to the output first. If the output is full, the lab waits.\n2. The lab needs a disk or sample that can grow another piece.\n3. It draws its feed and plans the night: up to 400 kcal, less if the draw is short of plant matter, water or minerals.\n4. It draws its power once (50 by default, a setting; Efficiency modules lower it). No power, no growth.\n5. The night's growth fills as many pieces as it covers. Each finished piece wears the disk or uses up the sample.\nProgress is kept in kcal, so you can swap the disk between nights; only the target changes.\nThe lab's picture shows the state: an empty tank, plain broth, or broth with meat growing."
+m7Note,The lab never sleeps. Neither should your ambitions.
+m8Title,8. Also from Nährwerk
+m8Lead,Meat is only half a meal. The other half fits in a cube.
+m8Fluff,"Introducing the ZuFeSa: sugar, fat and salt in perfect thirds, printed to order by the Nährwerk AG Food Printer."
+m8Body,"The ZuFeSa Handbook explains everything: the purity law, filling the four tanks, cube sizes, Utilization and the quality grades from Gutter to Gourmet. Pair your fresh cultured flesh with a perfectly balanced cube and you will never need to cook again.\nThe Food Printer and its handbook are available from the Inventor and from our representative."
+m8Note,Nährwerk AG. Eat less often. Live more efficiently.
+labCoverSub,Operating manual for the Nährwerk AG Meat Culture Lab
+coverNote,Property of Nährwerk AG. Unauthorised enjoyment is prohibited.
+repLabChance,Meat Culture Lab chance (%)
+repLabChanceTip,"Chance that the Nährwerk AG representative brings the Meat Culture Lab (with its quick guide) on a visit. 100 means always, 0 never."
+repManualChance,Meat Culture Manual chance (%)
+repManualChanceTip,"Chance that the representative brings the Meat Culture Manual on a visit."
+repBasicDiskChance,Basic culture disk chance (%)
+repBasicDiskChanceTip,"Chance per size (1x1, 1x2, 2x2, 2x3) that the representative brings a basic culture disk."
+repRenewDiskChance,Renewing culture disk chance (%)
+repRenewDiskChanceTip,"Chance per size that the representative brings a renewing culture disk."
+repHyperDiskChance,Hypertech culture disk chance (%)
+repHyperDiskChanceTip,"Chance per size that the representative brings a hypertech culture disk."
+repModuleChance,Culture module chance (%)
+repModuleChanceTip,"Chance for each of the fish, rat, mystery meat and fat culture modules that the representative brings it."
+repRecyclerChance,Meat Recycler module chance (%)
+repRecyclerChanceTip,"Chance that the representative brings the Meat Recycler culture module."
+repFeedBottleChance,Feed bottle chance (%)
+repFeedBottleChanceTip,"Chance that the representative brings a 2 l bottle of ready-mixed lab feed (plant matter, water and minerals 16:8:1)."
+repFeedJugChance,Feed jug chance (%)
+repFeedJugChanceTip,"Chance that the representative brings a 6 l jug of ready-mixed lab feed."
+contaminationChance,Contamination chance (%)
+contaminationChanceTip,"Chance that a feed bottle or jug from the representative is contaminated at all. Contamination works like vanilla dirty water: organic waste, microbes, physical and chemical contaminant, minerals and heavy metal in vanilla proportions, plus microplastic and debris. Light (2-6 %, mixed like base water) unless it rolls heavy or bad."
+contaminationHeavyChance,Heavy contamination chance (%)
+contaminationHeavyChanceTip,"Of the contaminated containers: chance of heavy contamination, 6-15 % mixed like rust water."
+contaminationBadChance,Bad batch chance (%)
+contaminationBadChanceTip,"Of the contaminated containers: chance of a bad batch, 15-30 % mixed like gutterflow. Checked before heavy; together with heavy at most 100."

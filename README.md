@@ -1,0 +1,30 @@
+# Probably Stolen mods
+
+Source code of my mods for [Probably Stolen](https://store.steampowered.com/app/4348910/). Install them from the Steam Workshop; this repository is for reading the code, reporting bugs and suggesting changes.
+
+| Mod | Folder | Mod id | Version | Workshop |
+|---|---|---|---|---|
+| Nährwerk AG (framework) | [`mods/Naehrwerk`](mods/Naehrwerk) | `naehrwerk` | 1.0.0 | [3847587551](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) |
+| Food Cubes - a Nutrient Bars Addon | [`mods/FoodPrinter`](mods/FoodPrinter) | `foodPrinter` | 2.1.1 | [3846949928](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) |
+| Nährwerk Meat Culture Lab | [`mods/NaehrwerkMeatLab`](mods/NaehrwerkMeatLab) | `naehrwerkMeatLab` | 1.0.1 | [3847588030](https://steamcommunity.com/sharedfiles/filedetails/?id=3847588030) |
+| Item Duplicator | [`mods/ItemDuplicator`](mods/ItemDuplicator) | `itemDuplicator` | 1.1.0 | [3846821344](https://steamcommunity.com/sharedfiles/filedetails/?id=3846821344) |
+
+The Nährwerk mods and Food Cubes need the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237). Food Cubes and the Meat Culture Lab also need the Nährwerk AG framework. Each mod's `CHANGELOG.md` lists its changes.
+
+## Bugs and suggestions
+
+Open an [issue](../../issues). Please include the game build (shown in the main menu), the mod version, and the relevant lines from the log: `%USERPROFILE%\AppData\LocalLow\Questing Goose Studio\Probably Stolen\Player.log`.
+
+## Building
+
+Each mod is a .NET Standard 2.1 class library. The project files reference the game's DLLs at `..\..\Probably Stolen_Data\Managed\`, so put a mod's folder into `<game folder>\Modding\` and run:
+
+```
+dotnet build -c release
+```
+
+Then copy `manifest.xml`, the DLL from `bin\release\netstandard2.1\`, `Localization\`, `Textures\`, `Books\` (if present) and `preview.png` into `<game folder>\Mods\<ModName>\`.
+
+## License
+
+The code is under the [MIT License](LICENSE). The art is made for these mods; some sprites are recoloured versions of the game's own art and remain subject to the game's rights.
