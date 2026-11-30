@@ -73,7 +73,10 @@ namespace Naehrwerk
             {
                 if (key != ManufacturerTagPatch.StandInNameKey || ManufacturerTagPatch.swapFrame != Time.frameCount) return;
                 ManufacturerTagPatch.swapFrame = -1;
-                __result = "<color=#CCB987>" + L("manufacturerNaehrwerk") + "</color>";
+                // The line is wrapped as <color=Pastel><u>name</u></color>, and TextMeshPro takes the underline colour
+                // from the colour active at <u>: close the outer underline and open ours after switching to gold.
+                // The tags stay balanced and the visible text is unchanged.
+                __result = "<color=#CCB987></u><u>" + L("manufacturerNaehrwerk") + "</color>";
             }
         }
     }
