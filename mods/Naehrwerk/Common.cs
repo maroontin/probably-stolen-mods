@@ -30,15 +30,15 @@ namespace Naehrwerk
         /// The game's own DisplayManufacturer writes the line, not this mod: AdvancedUI
         /// (tinyblack.advancedui.prototype) puts a manufacturer in the top right of its tooltip header only when the
         /// game's code wrote it (it walks the stack and files lines written from a mod assembly under "Other"). So
-        /// the prefix hands DisplayManufacturer a vanilla stand-in id, ClientNamePatch swaps the stand-in's name for
-        /// ours and GoldPatch its colour for gold. The vanilla line has the same shape as ours (a space, then an
+        /// the prefix hands DisplayManufacturer a vanilla stand-in id and ClientNamePatch swaps the stand-in's name
+        /// for ours. The gold travels inside the name as a TextMeshPro colour tag, because the stand-in's colour is
+        /// hard-coded and AdvancedUI distrusts its own source tracking as soon as any mod patches RichTextBuilder.Add*
+        /// (it then files our line under "Other" again). The vanilla line has the same shape as ours (a space, then an
         /// underlined line), so tooltips without AdvancedUI look as before. No reflection: the mod loader stops mods
         /// that use undeclared reflection.</summary>
         [HarmonyPatch(typeof(GameItem), nameof(GameItem.DisplayManufacturer))]
         internal static class DisplayManufacturerPatch
         {
-            internal const RenderHandler.ColorPalette Gold = (RenderHandler.ColorPalette)0xCCB987;
-
             /// <summary>Vanilla manufacturer whose branch writes our line, and the name key that branch looks up.</summary>
             private const string StandIn = "pastel";
             internal const string StandInNameKey = "corpo_name_pastel";
@@ -50,7 +50,7 @@ namespace Naehrwerk
             {
                 __state = manufacturer == Manufacturer;
                 if (!__state) return;
-                swappedName = L("manufacturerNaehrwerk");
+                swappedName = "<color=#CCB987>" + L("manufacturerNaehrwerk") + "</color>";
                 manufacturer = StandIn;
             }
 
@@ -72,15 +72,5 @@ namespace Naehrwerk
             }
         }
 
-        /// <summary>Gives the stand-in's line our gold (see DisplayManufacturerPatch).</summary>
-        [HarmonyPatch(typeof(RichTextBuilder), nameof(RichTextBuilder.AddLine))]
-        internal static class GoldPatch
-        {
-            static void Prefix(string text, ref RenderHandler.ColorPalette color)
-            {
-                string name = DisplayManufacturerPatch.swappedName;
-                if (name != null && text == name) color = DisplayManufacturerPatch.Gold;
-            }
-        }
     }
 }
