@@ -58,7 +58,7 @@ namespace ItemDuplicator
 
             input.onSlotAddItemEndFunc = (i, inv, slot) => { statusText.SetText(""); Refresh(); };
             input.onSlotRemoveItemEndFunc = (i, inv, slot) => { statusText.SetText(""); Refresh(); };
-            machine.onOneSecondItemFunc = (i, inv, slot) => Refresh(); // keeps cost/market changes current
+            machine.onOneSecondItemFunc = (i, inv, slot) => Refresh(); // keeps the cost current (contents, quality, power)
 
             button.SetCallback(() =>
             {

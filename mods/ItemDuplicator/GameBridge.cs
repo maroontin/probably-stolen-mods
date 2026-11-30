@@ -13,16 +13,63 @@ namespace ItemDuplicator
         // ---------------------------------------------------------------- value
 
         /// <summary>
-        /// Value of the item AND everything inside it. GameItem.GetRefreshedValue() visits the item plus
-        /// FindAllChildItems() once each (ComposeItemValue per node), so nothing is counted twice.
-        /// Do NOT sum GetBaseValue() over children: GetBaseValue already includes child value through
-        /// GetItemMiscValue(.., includeChildren: true), which would double count nested contents.
+        /// Value of the item AND everything inside it, WITHOUT current market effects, so the copy cost does
+        /// not change with store events, trade bonuses or the customer at the counter.
+        /// Visits the item plus FindAllChildItems() once each, like GameItem.GetRefreshedValue(), so nothing is
+        /// counted twice. Do NOT sum GetBaseValue() over children: GetBaseValue already includes child value
+        /// through GetItemMiscValue(.., includeChildren: true), which would double count nested contents.
         /// It ignores stack counts, so the root's stack size is applied here.
+        /// Falls back to GetRefreshedValue() (market effects included) if a helper is missing on an older build.
         /// </summary>
         public static long GetValue(GameItem item)
         {
-            long v = item.GetRefreshedValue();
+            long v;
+            try { v = MarketFreeValue(item); }
+            catch (Exception) { v = item.GetRefreshedValue(); }
             return v * Math.Max(1, item.unitCount);
+        }
+
+        /// <summary>
+        /// GetRefreshedValue() without its market part. Per node the game computes (GameItem.ComposeItemValue,
+        /// AccumulateFeatureStages, both private; read from Assembly-CSharp.dll of 2026-11-29):
+        ///   round(( max(0, base * (1 + innate/100)) * max(0, 1 + market/100)
+        ///           + containerSale * max(0, 1 + (market - events)/100) + lateUnitValue ) * final)
+        /// with base = GetComplexeItemValue() + unitValue, innate/market = summed GetCurrentValueMod() of the
+        /// enabled Innate/Market-stage features, final = product of max(0, 1 + mod/100) over Final-stage
+        /// features, and market also holding the active store events' modifiers for the item's tags.
+        /// Here market and events are 0, and only lasting features count: Normale and Special. Event,
+        /// Temporary, TemporaryBuying, TemporarySelling and ClientTemporary features are trade effects.
+        /// Wear features of liquid containers are skipped when the container has a container price, as the game does.
+        /// </summary>
+        private static long MarketFreeValue(GameItem item)
+        {
+            var nodes = new List<GameItem>(item.FindAllChildItems() ?? new List<GameItem>()) { item };
+            long total = 0;
+            foreach (var node in nodes)
+            {
+                if (node == null) continue;
+                long baseValue = node.GetComplexeItemValue() + node.unitValue;
+                long innate = 0;
+                double final = 1.0;
+                if (node.itemFeatures != null)
+                {
+                    foreach (var f in node.itemFeatures)
+                    {
+                        if (f == null || f.isDisabled) continue;
+                        if (f.featureType != ItemFeature.FeatureType.Normale && f.featureType != ItemFeature.FeatureType.Special) continue;
+                        if (WaterHelper.IsShellWearFeature(f) && WaterHelper.GetContainerPrice(node) > 0) continue;
+                        var stage = f.GetValueStage();
+                        if (stage == ItemFeature.ValueStage.Innate) innate += f.GetCurrentValueMod();
+                        else if (stage == ItemFeature.ValueStage.Final) final *= Math.Max(0.0, 1.0 + f.GetCurrentValueMod() / 100.0);
+                        // ValueStage.Market: current market effect, left out on purpose
+                    }
+                }
+                double value = (Math.Max(0.0, baseValue * (1.0 + innate / 100.0))
+                                + WaterHelper.GetContainerSalePrice(node)
+                                + node.lateUnitValue) * final;
+                total += GameItem.CheckValueSafe((long)Math.Round(value));
+            }
+            return total;
         }
 
         // ---------------------------------------------------------------- energy

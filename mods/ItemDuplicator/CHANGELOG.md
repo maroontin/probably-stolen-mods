@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The copy cost no longer changes with the market. It used the item's current sale value, so store events, trade bonuses and the customer at the counter made copying cheaper or more expensive from one moment to the next. The cost now uses the item's lasting value: its base value, quality and condition labels and its contents, without store events and temporary trade effects.
+
 ## [1.1.0] - 2026-11-28
 
 ### Added
