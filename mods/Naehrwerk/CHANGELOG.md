@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-30
+
 ### Fixed
 
-- With AdvancedUI installed, "Nährwerk AG" now sits in the top right of the tooltip header like the game's own manufacturers, instead of under "Other". It stays gold.
+- With AdvancedUI installed, "Nährwerk AG" now sits in the top right of the tooltip header like the game's own manufacturers, instead of under "Other". It stays gold, underline included.
 
 ## [1.0.0] - 2026-11-28
 
