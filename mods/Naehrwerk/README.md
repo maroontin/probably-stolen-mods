@@ -31,6 +31,10 @@ The representative sells the products of every installed Nährwerk machine mod. 
 
 Needs the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237) mod (for Upper Levels Waste Management). Steam does not subscribe you to it automatically, so subscribe to it as well. On its own this mod only adds the contact; subscribe to a Nährwerk machine mod for something to buy. No special permissions needed.
 
+## Source code
+
+This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page.
+
 ## Languages
 
 English, German, French, Spanish, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese, Japanese and Korean.

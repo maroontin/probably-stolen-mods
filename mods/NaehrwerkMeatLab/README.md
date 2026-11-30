@@ -43,6 +43,10 @@ Power per night, every chance in the representative's stock, and how often and h
 
 Needs the [Nährwerk AG](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) framework mod and the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237) mod. Steam does not subscribe you to them automatically, so subscribe to both. Recommended: [Food Cubes](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) for the other half of a Nährwerk meal. No special permissions needed.
 
+## Source code
+
+This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page.
+
 ## Languages
 
 English, German, French, Spanish, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese, Japanese and Korean.

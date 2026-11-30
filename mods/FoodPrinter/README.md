@@ -48,6 +48,10 @@ Energy per litre, value per 500 kcal, the Inventor's stock chance, the Coarse Si
 
 Needs the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237) and the [Nährwerk AG](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) framework mod. Steam does not subscribe you to them automatically, so subscribe to both. No special permissions needed.
 
+## Source code
+
+This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page.
+
 ## Languages
 
 English, German, French, Spanish, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese, Japanese and Korean.

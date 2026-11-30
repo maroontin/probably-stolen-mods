@@ -27,6 +27,10 @@ Cost per value, the value where steep scaling starts, how steep it gets, and the
 
 None. The mod needs no special permissions.
 
+## Source code
+
+This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page.
+
 ## Languages
 
 English, German, French, Spanish, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese, Japanese and Korean.
