@@ -1,4 +1,5 @@
 using HarmonyLib;
+using UnityEngine;
 
 namespace Naehrwerk
 {
@@ -24,53 +25,56 @@ namespace Naehrwerk
                 PlayerStore.Instance.AddDirectSellingItemToTable(item, false, false, false, 0);
         }
 
-        /// <summary>The game only prints its own manufacturers; print "Nährwerk AG" like them, underlined, in gold.
-        /// Lives here only, so items of all Nährwerk mods get exactly one line.
+        /// <summary>
+        /// The manufacturer line "Nährwerk AG" (gold, underlined, like the game's own manufacturers). Lives here only,
+        /// so items of all Nährwerk mods get exactly one line.
         ///
-        /// The game's own DisplayManufacturer writes the line, not this mod: AdvancedUI
-        /// (tinyblack.advancedui.prototype) puts a manufacturer in the top right of its tooltip header only when the
-        /// game's code wrote it (it walks the stack and files lines written from a mod assembly under "Other"). So
-        /// the prefix hands DisplayManufacturer a vanilla stand-in id and ClientNamePatch swaps the stand-in's name
-        /// for ours. The gold travels inside the name as a TextMeshPro colour tag, because the stand-in's colour is
-        /// hard-coded and AdvancedUI distrusts its own source tracking as soon as any mod patches RichTextBuilder.Add*
-        /// (it then files our line under "Other" again). The vanilla line has the same shape as ours (a space, then an
-        /// underlined line), so tooltips without AdvancedUI look as before. No reflection: the mod loader stops mods
-        /// that use undeclared reflection.</summary>
-        [HarmonyPatch(typeof(GameItem), nameof(GameItem.DisplayManufacturer))]
-        internal static class DisplayManufacturerPatch
+        /// The game only prints its own manufacturers, so the game's own code prints ours through a stand-in: reading
+        /// the manufacturer tag of a Nährwerk item answers "pastel" (GetTagReadonly hands out a clone, so the item
+        /// keeps "naehrwerk"), DisplayManufacturer takes its Pastel branch, and that branch's name lookup answers
+        /// "Nährwerk AG", with the gold as a TextMeshPro colour tag because the branch's colour is fixed.
+        ///
+        /// Why this way (AdvancedUI, tinyblack.advancedui.prototype, which shows manufacturers top right in its
+        /// header): it renders a baseline tooltip with clean copies of the game's tooltip methods, without other
+        /// mods' patches, and files every line missing from that baseline under "Other". The clean copies still call
+        /// the live GetTagReadonly and GetLocalizedClientName, so these two patches reach the baseline too. Patching
+        /// RichTextBuilder.Add* is avoided (AdvancedUI then distrusts its source tracking), and so is reflection
+        /// (the mod loader stops mods that use undeclared reflection).
+        /// </summary>
+        [HarmonyPatch(typeof(GameItem), nameof(GameItem.GetTagReadonly), typeof(string))]
+        internal static class ManufacturerTagPatch
         {
-            /// <summary>Vanilla manufacturer whose branch writes our line, and the name key that branch looks up.</summary>
+            private const string Tag = "manufacturer";
             private const string StandIn = "pastel";
             internal const string StandInNameKey = "corpo_name_pastel";
 
-            /// <summary>Our company name while DisplayManufacturer runs with the stand-in for a Nährwerk item, else null.</summary>
-            internal static string swappedName;
+            /// <summary>Frame of the last stand-in hand-out, -1 when the next Pastel name lookup is a real Pastel one.</summary>
+            internal static int swapFrame = -1;
 
-            static void Prefix(ref string manufacturer, out bool __state)
+            static void Postfix(string tagName, TagState __result)
             {
-                __state = manufacturer == Manufacturer;
-                if (!__state) return;
-                swappedName = "<color=#CCB987>" + L("manufacturerNaehrwerk") + "</color>";
-                manufacturer = StandIn;
-            }
-
-            /// <summary>A finalizer runs even if DisplayManufacturer throws, so the swap never leaks into other calls.</summary>
-            static void Finalizer(bool __state)
-            {
-                if (__state) swappedName = null;
+                if (tagName != Tag || __result == null) return;
+                if (__result.valueString != Manufacturer)
+                {
+                    swapFrame = -1;     // any other manufacturer read: a following Pastel lookup is genuine
+                    return;
+                }
+                __result.valueString = StandIn;
+                swapFrame = Time.frameCount;
             }
         }
 
-        /// <summary>Gives the stand-in branch of DisplayManufacturer our company name (see DisplayManufacturerPatch).</summary>
+        /// <summary>Gives the stand-in branch of DisplayManufacturer our company name (see ManufacturerTagPatch).
+        /// Only the first Pastel lookup in the frame of a stand-in hand-out, so real Pastel names stay untouched.</summary>
         [HarmonyPatch(typeof(LocHelper), nameof(LocHelper.GetLocalizedClientName))]
         internal static class ClientNamePatch
         {
             static void Postfix(string key, ref string __result)
             {
-                if (DisplayManufacturerPatch.swappedName != null && key == DisplayManufacturerPatch.StandInNameKey)
-                    __result = DisplayManufacturerPatch.swappedName;
+                if (key != ManufacturerTagPatch.StandInNameKey || ManufacturerTagPatch.swapFrame != Time.frameCount) return;
+                ManufacturerTagPatch.swapFrame = -1;
+                __result = "<color=#CCB987>" + L("manufacturerNaehrwerk") + "</color>";
             }
         }
-
     }
 }
