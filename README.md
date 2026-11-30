@@ -7,7 +7,7 @@ Source code of my mods for [Probably Stolen](https://store.steampowered.com/app/
 | Nährwerk AG (framework) | [`mods/Naehrwerk`](mods/Naehrwerk) | `naehrwerk` | 1.0.1 | [3847587551](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) |
 | Food Cubes - a Nutrient Bars Addon | [`mods/FoodPrinter`](mods/FoodPrinter) | `foodPrinter` | 2.1.1 | [3846949928](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) |
 | Nährwerk Meat Culture Lab | [`mods/NaehrwerkMeatLab`](mods/NaehrwerkMeatLab) | `naehrwerkMeatLab` | 1.0.1 | [3847588030](https://steamcommunity.com/sharedfiles/filedetails/?id=3847588030) |
-| Item Duplicator | [`mods/ItemDuplicator`](mods/ItemDuplicator) | `itemDuplicator` | 1.1.0 | [3846821344](https://steamcommunity.com/sharedfiles/filedetails/?id=3846821344) |
+| Item Duplicator | [`mods/ItemDuplicator`](mods/ItemDuplicator) | `itemDuplicator` | 1.1.1 | [3846821344](https://steamcommunity.com/sharedfiles/filedetails/?id=3846821344) |
 
 The Nährwerk mods and Food Cubes need the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237). Food Cubes and the Meat Culture Lab also need the Nährwerk AG framework. Each mod's `CHANGELOG.md` lists its changes.
 

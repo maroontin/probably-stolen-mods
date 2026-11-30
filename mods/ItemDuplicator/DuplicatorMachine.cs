@@ -56,13 +56,22 @@ namespace ItemDuplicator
                 catch (Exception) { costText.SetText(""); }
             }
 
+            // Output is take-only for players (drag, shift-click, any insert path). Same pattern as vanilla
+            // CraftingHelper / MachineHydroponic: the filter says no, and is opened only while the machine places the copy.
+            output.mayInventoryAddItemFunc = (i, inv) => false;
+
             input.onSlotAddItemEndFunc = (i, inv, slot) => { statusText.SetText(""); Refresh(); };
             input.onSlotRemoveItemEndFunc = (i, inv, slot) => { statusText.SetText(""); Refresh(); };
             machine.onOneSecondItemFunc = (i, inv, slot) => Refresh(); // keeps the cost current (contents, quality, power)
 
             button.SetCallback(() =>
             {
-                bool ok = DuplicatorMod.TryDuplicate(input.childItem, battery.childItem, output, out string statusKey, out int charged);
+                bool ok;
+                string statusKey;
+                int charged;
+                output.mayInventoryAddItemFunc = (i, inv) => true;
+                try { ok = DuplicatorMod.TryDuplicate(input.childItem, battery.childItem, output, out statusKey, out charged); }
+                finally { output.mayInventoryAddItemFunc = (i, inv) => false; }
                 statusText.SetText(ok ? L("ui_done", charged) : L(statusKey));
                 Refresh();
             });
