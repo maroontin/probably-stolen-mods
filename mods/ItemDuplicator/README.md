@@ -1,0 +1,37 @@
+# Item Duplicator
+
+![Item Duplicator](preview.png)
+
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846821344) · version 1.1.0 · [changelog](CHANGELOG.md)
+
+An endgame machine that makes an exact copy of the item you put into it, including everything the item contains.
+
+**Item Duplicator** adds the Duplicator: put in an item, power it, press Duplicate, and take out a perfect copy. The original is never touched.
+
+## How it works
+
+- Put an item in the input slot and a battery or current converter in the power slot, then press Duplicate. The original stays in the input slot and the copy appears in the output slot.
+- Copies are complete: a filled container is copied with its contents, a bag with everything inside it, a machine with its modules.
+- The energy cost is about twice the item's value for items worth up to 160, and rises steeply above that. Copying a fortune costs a fortune.
+- The Duplicator cannot copy itself.
+
+## Availability
+
+The Duplicator is worth 20,000 credits and is occasionally offered by the Hypertech Smuggler.
+
+## Settings
+
+Cost per value, the value where steep scaling starts, how steep it gets, and the Hypertech Smuggler's offer chance can be changed in the mod settings.
+
+## Requirements
+
+None. The mod needs no special permissions.
+
+## Languages
+
+English, German, French, Spanish, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese, Japanese and Korean.
+**All translations except English are machine generated.** If you spot mistakes or would like to provide your own translation, please open an issue here, comment on the Workshop page or message me on Steam. Contributors will be credited.
+
+## Saves and uninstalling
+
+This mod adds a new item. Before you remove the mod, take everything out of your Duplicators and sell or discard the machines. A Duplicator left in a save without the mod, and anything stored inside it, may be lost.
