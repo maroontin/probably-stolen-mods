@@ -14,6 +14,10 @@ The Nährwerk mods and Food Cubes need the [Nutrient Bar Dispenser](https://stea
 
 **GitHub can be a little ahead of the Workshop.** Changes are published here first; the Workshop only gets stable versions. The versions in the table are the ones in this repository.
 
+## AI usage
+
+These mods were made by AI (Claude by Anthropic) following my instructions: the AI wrote the code and the scripts that draw the pixel art, and translated the texts. I decided what to build and how it should work, and tested everything in game. On the Workshop they are tagged *AI Code* and *AI Graphics*.
+
 ## Bugs and suggestions
 
 Open an [issue](../../issues). Please include the game build (shown in the main menu), the mod version, and the relevant lines from the log: `%USERPROFILE%\AppData\LocalLow\Questing Goose Studio\Probably Stolen\Player.log`.

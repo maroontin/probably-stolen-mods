@@ -31,6 +31,9 @@ None. Works on its own and needs no special permissions.
 ## Source code
 This folder is the source code (MIT license, see the [repository](https://github.com/maroontin/probably-stolen-mods)). Bug reports and suggestions are welcome as [issues](https://github.com/maroontin/probably-stolen-mods/issues) or as comments on the Workshop page. This folder can be a little ahead of the Workshop: changes are published here first, and the Workshop only gets stable versions.
 
+## AI usage
+This mod was made by AI (Claude by Anthropic) following my instructions: the AI wrote the code and the scripts that draw the pixel art, and translated the texts. I decided what to build and how it should work, and tested it in game.
+
 ## Languages
 English, German, French, Spanish, Italian, Brazilian Portuguese, Polish, Russian, Simplified Chinese, Japanese and Korean.
 **All translations except English are machine generated.** Schlicht & Söhne keeps its translation department as tidy as its crates: one machine, no meetings. If you spot mistakes or would like to provide your own translation, please open an issue here, comment on the Workshop page or message me on Steam. Contributors will be credited.
