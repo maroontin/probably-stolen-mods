@@ -10,5 +10,5 @@ bottleCrateName,Deposit Crate
 bottleCrateDesc,"Holds eight empty beer or wine bottles, like a beer case. Only accepts empty bottles you own."
 bottleCrateFlavor,"Schlicht & Söhne. Empties belong in the crate, not on the counter."
 waterCrateName,Water Bottle Crate
-waterCrateDesc,"Holds eight 750 ml or 450 ml plastic water bottles, or sixteen 250 ml ones, full or empty. Only accepts bottles you own."
+waterCrateDesc,"Holds eight 750 ml or 450 ml plastic water bottles, sixteen 250 ml ones or four 2 l ones, full or empty. Only accepts bottles you own."
 waterCrateFlavor,"Schlicht & Söhne. Water, upright and in rows."

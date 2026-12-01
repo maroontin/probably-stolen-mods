@@ -1,157 +1,161 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using HarmonyLib;
 using UnityEngine;
 
 namespace SchlichtSoehne
 {
     /// <summary>
-    /// Builds item sprites at runtime: a base layer of this mod, pieces drawn on it in the given order, and the base's
-    /// "Front" layer on top. Used by the crates to show their real contents.
+    /// The crates' contents as the game's own sprite overlays (owner, 2026-12-01: vanilla first). A crate keeps its
+    /// plain sprite; GameItem.getItemSpriteModifierForItemFunc hands the game a list of ItemSpriteModifiers (sprite,
+    /// position from the item's top-left in pixels with y pointing up, priority, tint), which the game draws on top in
+    /// priority order: the same system that draws the liquid in water bottles (WaterHelper.InitLiquidContainerItem).
+    /// Nothing is composed into new textures and nothing extra is saved.
     ///
-    /// Pieces are either this mod's own sprites (by name) or vanilla item sprites, named "@itemId" (the item's sprite
-    /// cut to its solid pixels, native size) or "@itemId#alu" (the same, recoloured to plain aluminium). Vanilla art is read from
-    /// the game's atlas at runtime, nothing of it is shipped.
-    ///
-    /// Results are registered in this mod's own sprite table (LoadedMod.Sprites, a public dictionary the game reads for
-    /// SetSpriteAndShapeFromMod and for drawing), under a key that fully describes them:
-    ///     base~piece,x,y;piece,x,y;...      (x, y: top-left pixel of the piece, from the top-left of the base)
-    /// So a key alone is enough to rebuild the sprite: the save file stores an item's sprite key, and after loading the
-    /// game asks for it by name before the crate has recomposed anything (see ResolvePatch).
+    /// Pieces: this mod's own sprites by name, "@itemId" (a vanilla item's own atlas sprite, placed by its solid
+    /// pixels) or "@itemId#alu" (the same, recoloured to plain aluminium: the only piece built as a new texture, once).
+    /// A bottle is drawn with its current sprite and its own overlays (its liquid), shifted to its place in the crate.
     /// </summary>
     internal static class SpriteComposer
     {
-        public const char Separator = '~';
         private const string VanillaPrefix = "@";
         private const string AluSuffix = "#alu";
-
-        /// <summary>Layered vanilla pieces: "@itemId|layer*RRGGBBAA|layer..." draws the item's own sprite with these
-        /// layers on top (each tinted by its colour), the way the game draws a filled bottle (its liquid and highlight
-        /// as ItemSpriteModifiers). Layers come from this atlas.</summary>
-        private const char LayerSeparator = '|';
-        private const string LayerAtlas = "Items/water_container3";
 
         private static LoadedMod mod;
         private static LoadedMod Mod => mod ?? (mod = ModLoader.Mods.Find(m => m.Manifest.ID == SchlichtMod.ModId));
 
-        /// <summary>This mod's sprite table (null before the mod is loaded).</summary>
         public static Dictionary<string, Sprite> ModSprites => Mod?.Sprites;
 
-        /// <summary>Key for `baseName` with `pieces` drawn in the given order. No pieces: the base itself.</summary>
-        public static string Key(string baseName, IEnumerable<(string piece, int x, int y)> pieces)
+        /// <summary>A sprite and the box of its solid pixels (x0, top: offset of that box from the sprite's top-left).
+        /// Layouts place the solid box; the overlay is shifted back by the offset.</summary>
+        internal sealed class Piece
         {
-            var parts = pieces.Select(p => p.piece + "," + p.x + "," + p.y).ToList();
-            return parts.Count == 0 ? baseName : baseName + Separator + string.Join(";", parts);
+            public Sprite Sprite;
+            public int X0, Top, W, H;
         }
 
-        /// <summary>Makes sure the sprite for `key` exists; false if it cannot be built (the caller then keeps the base).</summary>
-        public static bool Ensure(string key)
+        /// <summary>One piece at its place: top-left of its solid box, counted from the crate's top-left (y down).
+        /// `Layers`: an item whose own overlays (a bottle's liquid) are drawn with it.</summary>
+        internal struct Placed
         {
-            var m = Mod;
-            if (m == null || key == null) return false;
-            if (m.Sprites.ContainsKey(key)) return true;
-            try
-            {
-                int sep = key.IndexOf(Separator);
-                if (sep < 0) return false;                              // a plain sprite that is missing: nothing to build
-                string baseName = key.Substring(0, sep);
-                if (!m.Sprites.TryGetValue(baseName, out var baseSprite)) return false;
-
-                int w = (int)baseSprite.rect.width, h = (int)baseSprite.rect.height;
-                var px = Read(baseSprite);
-                foreach (var part in key.Substring(sep + 1).Split(';'))
-                {
-                    var f = part.Split(',');
-                    if (f.Length != 3) continue;
-                    var piece = Piece(m, f[0]);
-                    if (piece == null) continue;
-                    Blit(px, w, h, piece.Value.px, piece.Value.w, piece.Value.h, int.Parse(f[1]), int.Parse(f[2]));
-                }
-                if (m.Sprites.TryGetValue(baseName + "Front", out var front))
-                    Blit(px, w, h, Read(front), (int)front.rect.width, (int)front.rect.height, 0, 0);
-
-                m.Sprites[key] = ToSprite(px, w, h);
-                return true;
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning("[SchlichtSoehne] could not compose sprite '" + key + "': " + e.Message);
-                return false;
-            }
+            public Piece Piece;
+            public int X, Y;
+            public GameItem Layers;
         }
 
         // ---------------------------------------------------------------- pieces
 
-        private static readonly Dictionary<string, (Color32[] px, int w, int h)?> pieces = new Dictionary<string, (Color32[], int, int)?>();
+        private static readonly Dictionary<string, Piece> byName = new Dictionary<string, Piece>();
+        private static readonly Dictionary<Sprite, Piece> bySprite = new Dictionary<Sprite, Piece>();
 
-        private static (Color32[] px, int w, int h)? Piece(LoadedMod m, string name)
+        /// <summary>A piece by name (see the class summary); null if it cannot be built (logged once).</summary>
+        public static Piece Get(string name)
         {
-            if (pieces.TryGetValue(name, out var cached)) return cached;
-            (Color32[], int, int)? result = null;
-            if (name.StartsWith(VanillaPrefix) && name.IndexOf(LayerSeparator) > 0)
-                result = Layered(name);
-            else if (name.StartsWith(VanillaPrefix))
+            if (name == null) return null;
+            if (byName.TryGetValue(name, out var cached)) return cached;
+            Piece result = null;
+            try
             {
-                bool alu = name.EndsWith(AluSuffix);
-                string id = name.Substring(1, name.Length - 1 - (alu ? AluSuffix.Length : 0));
-                var s = VanillaSprite(id);
-                if (s != null)
+                if (name.StartsWith(VanillaPrefix))
                 {
-                    var (hp, hw, hh) = Crop(Read(s), (int)s.rect.width, (int)s.rect.height);
-                    if (alu) Aluminium(hp);
-                    result = (hp, hw, hh);
+                    bool alu = name.EndsWith(AluSuffix);
+                    string id = name.Substring(1, name.Length - 1 - (alu ? AluSuffix.Length : 0));
+                    var s = VanillaSprite(id);
+                    if (s != null) result = alu ? AluminiumPiece(s) : Opaque(s);
                 }
+                else if (Mod != null && Mod.Sprites.TryGetValue(name, out var own))
+                    result = new Piece { Sprite = own, W = (int)own.rect.width, H = (int)own.rect.height };
+                if (result == null) Debug.LogWarning("[SchlichtSoehne] no piece '" + name + "'");
             }
-            else if (m.Sprites.TryGetValue(name, out var own))
-                result = (Read(own), (int)own.rect.width, (int)own.rect.height);
-            pieces[name] = result;                                      // also remembers failures: logged once
+            catch (Exception e) { Debug.LogWarning("[SchlichtSoehne] could not build piece '" + name + "': " + e.Message); }
+            byName[name] = result;                                       // also remembers failures: logged once
             return result;
         }
 
-        /// <summary>A vanilla item's sprite with tinted layers on top (aligned top-left, like the game's modifiers at
-        /// position 0,0), then cut to its solid pixels.</summary>
-        private static (Color32[] px, int w, int h)? Layered(string name)
+        /// <summary>An item as it looks right now (a bottle at its fill level); null if its sprite is not available.</summary>
+        public static Piece ForItem(GameItem item)
         {
-            var parts = name.Split(LayerSeparator);
-            var baseSprite = VanillaSprite(parts[0].Substring(1));
-            if (baseSprite == null) return null;
-            int w = (int)baseSprite.rect.width, h = (int)baseSprite.rect.height;
-            var px = Read(baseSprite);
-            for (int i = 1; i < parts.Length; i++)
+            if (item == null || item.useSpriteFromMod) return null;
+            try
             {
-                var f = parts[i].Split('*');
-                var layer = RenderHandler.TryLoadFromAtlas(LayerAtlas, f[0]);
-                if (layer == null) continue;
-                Color tint = Color.white;
-                if (f.Length > 1) ColorUtility.TryParseHtmlString("#" + f[1], out tint);
-                int lw = (int)layer.rect.width, lh = (int)layer.rect.height;
-                var lp = Read(layer);
-                for (int row = 0; row < lh && row < h; row++)          // top-left aligned: rows counted from the top
-                    for (int col = 0; col < lw && col < w; col++)
-                    {
-                        var c = lp[(lh - 1 - row) * lw + col];
-                        if (c.a < Solid) continue;
-                        px[(h - 1 - row) * w + col] = new Color32((byte)(c.r * tint.r), (byte)(c.g * tint.g), (byte)(c.b * tint.b), 255);
-                    }
+                var s = RenderHandler.TryLoadFromAtlas(item.spriteAtlasPath, item.spritePath);
+                return s == null ? null : Opaque(s);
             }
-            return Crop(px, w, h);
+            catch (Exception e)
+            {
+                Debug.LogWarning("[SchlichtSoehne] could not read the sprite of '" + item.identifier + "': " + e.Message);
+                return null;
+            }
         }
 
-        /// <summary>Piece name for an item drawn with its current sprite modifiers (a bottle with its liquid), or the
-        /// plain "@itemId" when it has none (an empty bottle).</summary>
-        public static string LayeredName(GameItem item)
+        /// <summary>Size of a piece's solid box, for placing it; null if it cannot be built.</summary>
+        public static (int w, int h)? Size(Piece p) => p == null || p.W == 0 ? ((int, int)?)null : (p.W, p.H);
+
+        // ---------------------------------------------------------------- overlays
+
+        /// <summary>The overlays for the placed pieces, drawn in list order (later on top), plus `front` over all.</summary>
+        public static List<ItemSpriteModifier> Overlays(List<Placed> placed, Piece front)
         {
-            string name = VanillaPrefix + item.identifier;
-            List<ItemSpriteModifier> mods = null;
-            try { mods = item.getItemSpriteModifierForItemFunc?.Invoke(item); }
-            catch (Exception e) { Debug.LogWarning("[SchlichtSoehne] could not read the layers of '" + item.identifier + "': " + e.Message); }
-            if (mods == null) return name;
-            foreach (var mod in mods)
-                if (mod.sprite != null)
-                    name += LayerSeparator + mod.sprite.name + "*" + ColorUtility.ToHtmlStringRGBA(mod.color);
-            return name;
+            var list = new List<ItemSpriteModifier>();
+            if (front?.Sprite == null) return list;
+            int bw = (int)front.Sprite.rect.width, bh = (int)front.Sprite.rect.height;   // = the crate's sprite
+            int priority = 0;
+            foreach (var p in placed)
+            {
+                if (p.Piece?.Sprite == null) continue;
+                var at = new Vector2(p.X - p.Piece.X0, -(p.Y - p.Piece.Top));
+                Add(list, p.Piece.Sprite, at, 0, false, priority++, false, Color.white, bw, bh);
+                if (p.Layers == null) continue;
+                List<ItemSpriteModifier> own = null;
+                try { own = p.Layers.getItemSpriteModifierForItemFunc?.Invoke(p.Layers); }
+                catch (Exception e) { Debug.LogWarning("[SchlichtSoehne] could not read the layers of '" + p.Layers.identifier + "': " + e.Message); }
+                if (own == null) continue;
+                foreach (var m in own)                                    // the bottle's liquid, moved with the bottle
+                    if (m.sprite != null)
+                        Add(list, m.sprite, at + m.position, m.orientation, m.isFlipped, priority++, m.haveMask, m.color, bw, bh);
+            }
+            if (list.Count > 0)
+                list.Add(new ItemSpriteModifier(front.Sprite, Vector2.zero, 0, false, priority));
+            return list;
         }
+
+        /// <summary>
+        /// Adds an overlay clipped to the crate's box (bw x bh): overlays are not clipped by the game, and the bottles'
+        /// lower ends hang below the crate's edge (the front row is hidden behind the crate's front panel and would
+        /// otherwise stick out under it). The clipped sprite is a smaller rect of the same texture, cached.
+        /// </summary>
+        private static void Add(List<ItemSpriteModifier> list, Sprite s, Vector2 at, int orientation, bool flipped,
+            int priority, bool mask, Color color, int bw, int bh)
+        {
+            if (orientation % 4 == 0 && !flipped)                         // rotated/flipped layers: left as they are
+            {
+                int x = Mathf.RoundToInt(at.x), top = -Mathf.RoundToInt(at.y);
+                int w = (int)s.rect.width, h = (int)s.rect.height;
+                int cutL = Math.Max(0, -x), cutT = Math.Max(0, -top);
+                int cutR = Math.Max(0, x + w - bw), cutB = Math.Max(0, top + h - bh);
+                if (cutL + cutR >= w || cutT + cutB >= h) return;         // wholly outside the crate
+                if (cutL + cutT + cutR + cutB > 0)
+                {
+                    s = Clip(s, cutL, cutT, cutR, cutB);
+                    at = new Vector2(x + cutL, -(top + cutT));
+                }
+            }
+            list.Add(new ItemSpriteModifier(s, at, orientation, flipped, priority, mask, color));
+        }
+
+        private static readonly Dictionary<(int, int, int, int, int), Sprite> clipped = new Dictionary<(int, int, int, int, int), Sprite>();
+
+        private static Sprite Clip(Sprite s, int l, int t, int r, int b)
+        {
+            var key = (s.GetInstanceID(), l, t, r, b);
+            if (clipped.TryGetValue(key, out var done)) return done;
+            var rect = s.rect;                                            // texture rect, y up: the bottom cut raises y
+            var cut = new Rect(rect.x + l, rect.y + b, rect.width - l - r, rect.height - t - b);
+            var result = Sprite.Create(s.texture, cut, new Vector2(0.5f, 0.5f), s.pixelsPerUnit);
+            clipped[key] = result;
+            return result;
+        }
+
+        // ---------------------------------------------------------------- building pieces
 
         /// <summary>The atlas sprite of a vanilla item, read from a throwaway instance.</summary>
         private static Sprite VanillaSprite(string id)
@@ -176,67 +180,88 @@ namespace SchlichtSoehne
             }
         }
 
-        /// <summary>Pixels at or above this alpha count as solid. Vanilla sprites carry faint near-transparent pixels
-        /// around the item; copied as they are, they punched see-through holes into the crate.</summary>
+        /// <summary>Pixels at or above this alpha count as solid (vanilla sprites carry faint pixels around the item).</summary>
         private const byte Solid = 128;
 
-        /// <summary>
-        /// Cuts a sprite down to its solid pixels, native size, hard alpha. No scaling: the vanilla cans are about as
-        /// wide as a carrier compartment already (Red Soda 12 px, Energy Drink 14 px), and scaling them down by a
-        /// pixel or two dropped whole pixel columns (the lid broke). Same rule as art/make_art.py `crop`.
-        /// </summary>
-        private static (Color32[] px, int w, int h) Crop(Color32[] src, int sw, int sh)
+        /// <summary>The sprite as it is, with the box of its solid pixels (cached per sprite).</summary>
+        private static Piece Measure(Sprite s)
         {
-            int x0 = sw, y0 = sh, x1 = -1, y1 = -1;
+            if (bySprite.TryGetValue(s, out var cached)) return cached;
+            int sw = (int)s.rect.width, sh = (int)s.rect.height;
+            var px = Read(s);
+            int x0 = sw, y0 = sh, x1 = -1, y1 = -1;                       // y counted from the bottom, as Unity stores it
             for (int y = 0; y < sh; y++)
                 for (int x = 0; x < sw; x++)
-                    if (src[y * sw + x].a >= Solid)
+                    if (px[y * sw + x].a >= Solid)
                     {
                         if (x < x0) x0 = x; if (x > x1) x1 = x;
                         if (y < y0) y0 = y; if (y > y1) y1 = y;
                     }
-            if (x1 < 0) return (new Color32[0], 0, 0);
-            int w = x1 - x0 + 1, h = y1 - y0 + 1;
-            var dst = new Color32[w * h];
-            for (int y = 0; y < h; y++)
-                for (int x = 0; x < w; x++)
+            var p = x1 < 0
+                ? new Piece { Sprite = s }
+                : new Piece { Sprite = s, X0 = x0, Top = sh - 1 - y1, W = x1 - x0 + 1, H = y1 - y0 + 1 };
+            bySprite[s] = p;
+            return p;
+        }
+
+        private static readonly Dictionary<Sprite, Piece> opaque = new Dictionary<Sprite, Piece>();
+
+        /// <summary>
+        /// A vanilla sprite with hard alpha (solid pixels fully opaque, the rest dropped), same size and solid box: the
+        /// empty beer bottle's glass is half transparent, so the back row and the crate showed through the front
+        /// bottles (the old composer did the same, art/make_art.py `crop`). Kept full size so a water bottle's liquid
+        /// layers still line up. A new texture once per sprite (a water bottle has one per fill level).
+        /// </summary>
+        private static Piece Opaque(Sprite s)
+        {
+            if (opaque.TryGetValue(s, out var cached)) return cached;
+            var m = Measure(s);
+            Piece result = m;
+            if (m.W > 0)
+            {
+                int sw = (int)s.rect.width, sh = (int)s.rect.height;
+                var px = Read(s);
+                bool changed = false;
+                for (int i = 0; i < px.Length; i++)
                 {
-                    var c = src[(y0 + y) * sw + x0 + x];
-                    dst[y * w + x] = c.a >= Solid ? new Color32(c.r, c.g, c.b, 255) : new Color32(0, 0, 0, 0);
+                    var c = px[i];
+                    if (c.a == 0 || c.a == 255) continue;
+                    px[i] = c.a >= Solid ? new Color32(c.r, c.g, c.b, 255) : new Color32(0, 0, 0, 0);
+                    changed = true;
                 }
-            return (dst, w, h);
+                if (changed)
+                    result = new Piece { Sprite = ToSprite(px, sw, sh), X0 = m.X0, Top = m.Top, W = m.W, H = m.H };
+            }
+            opaque[s] = result;
+            return result;
         }
 
-        /// <summary>Size of a piece (building it if needed), for placing it; null if it cannot be built.</summary>
-        public static (int w, int h)? PieceSize(string name)
+        /// <summary>
+        /// The sprite cut to its solid pixels with hard alpha and reddish pixels turned to grey of the same brightness:
+        /// the Red Soda as a plain aluminium can. A new texture, built once. No scaling (same rule as art/make_art.py).
+        /// </summary>
+        private static Piece AluminiumPiece(Sprite s)
         {
-            var m = Mod;
-            if (m == null) return null;
-            try
-            {
-                var p = Piece(m, name);
-                return p == null || p.Value.w == 0 ? ((int, int)?)null : (p.Value.w, p.Value.h);
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning("[SchlichtSoehne] could not build piece '" + name + "': " + e.Message);
-                return null;
-            }
+            var m = Measure(s);
+            if (m.W == 0) return m;
+            int sw = (int)s.rect.width, sh = (int)s.rect.height;
+            var src = Read(s);
+            var dst = new Color32[m.W * m.H];
+            int bottom = sh - m.Top - m.H;                                // solid box's lowest row, from the bottom
+            for (int y = 0; y < m.H; y++)
+                for (int x = 0; x < m.W; x++)
+                {
+                    var c = src[(bottom + y) * sw + m.X0 + x];
+                    if (c.a < Solid) { dst[y * m.W + x] = new Color32(0, 0, 0, 0); continue; }
+                    if (c.r > c.g + 24 && c.r > c.b + 16)
+                    {
+                        int v = Math.Min(220, (c.r * 3 + c.g * 6 + c.b) / 10 + 40);
+                        c = new Color32((byte)v, (byte)(v + 4), (byte)(v + 2), 255);
+                    }
+                    dst[y * m.W + x] = new Color32(c.r, c.g, c.b, 255);
+                }
+            return new Piece { Sprite = ToSprite(dst, m.W, m.H), W = m.W, H = m.H };
         }
-
-        /// <summary>Reddish pixels become grey of the same brightness: the Red Soda as a plain aluminium can.</summary>
-        private static void Aluminium(Color32[] px)
-        {
-            for (int i = 0; i < px.Length; i++)
-            {
-                var c = px[i];
-                if (c.a == 0 || c.r <= c.g + 24 || c.r <= c.b + 16) continue;
-                int v = Math.Min(220, (c.r * 3 + c.g * 6 + c.b) / 10 + 40);
-                px[i] = new Color32((byte)v, (byte)(v + 4), (byte)(v + 2), c.a);
-            }
-        }
-
-        // ---------------------------------------------------------------- pixels
 
         /// <summary>A sprite's pixels (bottom row first, as Unity stores them). Works for atlas sprites too.</summary>
         internal static Color32[] Read(Sprite s)
@@ -249,24 +274,6 @@ namespace SchlichtSoehne
             return px;
         }
 
-        /// <summary>Draws a piece over `dst` with its top-left at (x, y) counted from the top (textures count from the
-        /// bottom). Pixel art: solid source pixels cover, everything fainter is skipped.</summary>
-        private static void Blit(Color32[] dst, int w, int h, Color32[] src, int pw, int ph, int x, int y)
-        {
-            for (int row = 0; row < ph; row++)
-            {
-                int dy = h - 1 - (y + row), sy = ph - 1 - row;
-                if (dy < 0 || dy >= h) continue;
-                for (int col = 0; col < pw; col++)
-                {
-                    int dx = x + col;
-                    if (dx < 0 || dx >= w) continue;
-                    var c = src[sy * pw + col];
-                    if (c.a >= Solid) dst[dy * w + dx] = c;
-                }
-            }
-        }
-
         internal static Sprite ToSprite(Color32[] px, int w, int h)
         {
             var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
@@ -274,21 +281,6 @@ namespace SchlichtSoehne
             tex.Apply(false);
             // Same pivot and pixels-per-unit as the mod loader gives item sprites.
             return Sprite.Create(tex, new Rect(0f, 0f, w, h), new Vector2(0.5f, 0.5f), 100f);
-        }
-
-        /// <summary>
-        /// Rebuilds a composed sprite on demand when the game draws an item whose sprite key is not built yet (a crate
-        /// just restored from a save). Runs before the lookup, so the game finds the sprite and never logs a miss.
-        /// </summary>
-        [HarmonyPatch(typeof(GameItemElement), nameof(GameItemElement.ResolveSpriteByName))]
-        internal static class ResolvePatch
-        {
-            private static void Prefix(GameItemElement __instance, string name)
-            {
-                if (name == null || name.IndexOf(Separator) < 0) return;
-                if (!__instance.useSpriteFromMod || __instance.spriteAtlasPath != SchlichtMod.ModId) return;
-                Ensure(name);
-            }
         }
     }
 }

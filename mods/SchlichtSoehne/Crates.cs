@@ -46,9 +46,9 @@ namespace SchlichtSoehne
 
         public static readonly Crates WaterCrate = new Crates(
             id: "schlichtWaterCrate", textPrefix: "waterCrate",
-            // Same size as the Deposit Crate: 8 x 750 ml or 450 ml, or 16 x 250 ml, full or empty.
+            // Same size as the Deposit Crate: 8 x 750 ml or 450 ml, 16 x 250 ml or 4 x 2 l (two cells wide), full or empty.
             probeId: "bottled_water", fallbackW: 1, fallbackH: 4, columns: 8, rows: 1,
-            acceptedIds: new[] { "bottled_water", "small_bottled_water", "mini_bottle" },
+            acceptedIds: new[] { "bottled_water", "small_bottled_water", "mini_bottle", "large_bottled_water" },
             acceptExtra: null,
             itemTypes: new[] { "HOUSEHOLD_GOOD" },
             layout: LayoutWater);
@@ -73,13 +73,13 @@ namespace SchlichtSoehne
         private readonly HashSet<string> acceptedIds;
         private readonly Func<GameItem, bool> acceptExtra;
         private readonly string[] itemTypes;
-        private readonly Func<Crates, List<GameItem>, List<(string piece, int x, int y)>> layout;
+        private readonly Func<Crates, List<GameItem>, List<SpriteComposer.Placed>> layout;
         private (int w, int h) cell;
         private bool measured;
 
         private Crates(string id, string textPrefix, string probeId, int fallbackW, int fallbackH, int columns, int rows,
             string[] acceptedIds, Func<GameItem, bool> acceptExtra, string[] itemTypes,
-            Func<Crates, List<GameItem>, List<(string piece, int x, int y)>> layout)
+            Func<Crates, List<GameItem>, List<SpriteComposer.Placed>> layout)
         {
             Id = id; this.textPrefix = textPrefix; this.probeId = probeId;
             this.fallbackW = fallbackW; this.fallbackH = fallbackH; this.columns = columns; this.rows = rows;
@@ -123,10 +123,31 @@ namespace SchlichtSoehne
 
         private static bool IsHalf(GameItem item) => item.identifier == "water_ration_small" || item.identifier == "mini_bottle";
 
+        /// <summary>Items that fill a whole column of the picture, front and back compartment (the 2 l bottle: two
+        /// window cells wide, so the window itself holds four).</summary>
+        private static bool IsDouble(GameItem item) => item.identifier == "large_bottled_water";
+
+        /// <summary>Fill index of the other compartment in the same column (front and back).</summary>
+        private static int Partner(int n)
+        {
+            int c = FillOrder[Clamp(n, 0, FillOrder.Length - 1)];
+            return Array.IndexOf(FillOrder, c % 2 == 1 ? c + 1 : c - 1);
+        }
+
+        private static bool Free(int[] taken, GameItem item, int n, int need) =>
+            n >= 0 && n < taken.Length && (taken[n] & need) == 0 && (!IsDouble(item) || taken[Partner(n)] == 0);
+
+        private static void Take(int[] taken, GameItem item, int n, int need)
+        {
+            taken[n] |= need;
+            if (IsDouble(item)) taken[Partner(n)] = 3;
+        }
+
         /// <summary>
         /// Place (fill index, half) of every item. Kept places are reused; new items take the first free place in fill
-        /// order (a small ration first fills the free half of a half-used compartment). Only if something does not fit
-        /// (all compartments half-used and a standard ration comes in) everything is placed anew.
+        /// order (a small ration first fills the free half of a half-used compartment; a 2 l bottle needs a free
+        /// column). Only if something does not fit everything is placed anew, whole columns first: the window's space
+        /// matches the picture's, so placed that way everything fits.
         /// </summary>
         private static List<(GameItem item, int n, int half)> Places(List<GameItem> items, bool anew = false)
         {
@@ -143,13 +164,20 @@ namespace SchlichtSoehne
                     n = v >> 1; half = v & 1;
                 }
                 int need = !IsHalf(item) ? 3 : half == 0 ? 1 : 2;
-                if (n >= 0 && n < count && (taken[n] & need) == 0) { taken[n] |= need; result.Add((item, n, half)); }
+                if (Free(taken, item, n, need)) { Take(taken, item, n, need); result.Add((item, n, half)); }
                 else open.Add(item);
             }
-            foreach (var item in open)
+            var ordered = open.FindAll(IsDouble);                           // whole columns first, else window order
+            ordered.AddRange(open.FindAll(i => !IsDouble(i)));
+            foreach (var item in ordered)
             {
                 int n = -1, half = 0;
-                if (IsHalf(item))
+                if (IsDouble(item))
+                {
+                    for (int k = 0; k < count && n < 0; k++)
+                        if (Free(taken, item, k, 3)) n = k;
+                }
+                else if (IsHalf(item))
                 {
                     for (int k = 0; k < count && n < 0; k++)       // pair up with a half-used compartment first
                         if (taken[k] == 1 || taken[k] == 2) { n = k; half = taken[k] == 1 ? 1 : 0; }
@@ -165,7 +193,7 @@ namespace SchlichtSoehne
                     foreach (var it in items) it.DisableTag(PlaceTag, true);
                     return Places(items, true);                     // tags cleared: placed anew, in window order
                 }
-                taken[n] |= !IsHalf(item) ? 3 : half == 0 ? 1 : 2;
+                Take(taken, item, n, !IsHalf(item) ? 3 : half == 0 ? 1 : 2);
                 item.ModifyTag(PlaceTag, t => t.Enable().SetInt(n * 2 + half), true);
                 result.Add((item, n, half));
             }
@@ -175,19 +203,19 @@ namespace SchlichtSoehne
         /// <summary>Cans: one per compartment, in fill order. The pieces are the game's own can sprites at native size
         /// (about a compartment wide), centred in the compartment; a can shorter than the tallest vanilla one sits half
         /// the difference lower, so it does not float. Other mods' cans show as an aluminium Red Soda.</summary>
-        private static List<(string piece, int x, int y)> LayoutCans(Crates c, List<GameItem> items)
+        private static List<SpriteComposer.Placed> LayoutCans(Crates c, List<GameItem> items)
         {
-            var result = new List<(string, int, int)>();
+            var result = new List<SpriteComposer.Placed>();
             foreach (var (item, n, _) in Places(items))
             {
                 var (col, row) = Slot(n);
-                string piece = item.identifier == "soda_red" || item.identifier == "energy_drink"
-                    ? "@" + item.identifier : "@soda_red#alu";
-                var (w, h) = SpriteComposer.PieceSize(piece) ?? (CompartmentPitch - 1, TallestCan);
+                var piece = SpriteComposer.Get(item.identifier == "soda_red" || item.identifier == "energy_drink"
+                    ? "@" + item.identifier : "@soda_red#alu");
+                var (w, h) = SpriteComposer.Size(piece) ?? (CompartmentPitch - 1, TallestCan);
                 // Rounded down like the art script (Python //): a 14 px can in the 13 px compartment starts 1 px left.
                 int x = FirstDivider + 1 + CompartmentPitch * col + (int)Math.Floor((CompartmentPitch - 1 - w) / 2.0);
                 int y = (row == 0 ? CanBackY : CanFrontY) + Math.Max(0, TallestCan - h) / 2;
-                result.Add((piece, x, y));
+                result.Add(new SpriteComposer.Placed { Piece = piece, X = x, Y = y });
             }
             return result;
         }
@@ -204,15 +232,17 @@ namespace SchlichtSoehne
         /// small ones go two to a compartment, left and right.</summary>
         private const int PouchFirst = 4, PouchPitch = 14, PouchBackY = 5, PouchFrontY = 19, SmallOffset = 7;
 
-        private static List<(string piece, int x, int y)> LayoutPouches(Crates c, List<GameItem> items)
+        private static List<SpriteComposer.Placed> LayoutPouches(Crates c, List<GameItem> items)
         {
-            var result = new List<(string, int, int)>();
+            var result = new List<SpriteComposer.Placed>();
             foreach (var (item, n, half) in Places(items))
             {
                 var (col, row) = Slot(n);
                 int x = PouchFirst + 1 + PouchPitch * col, y = row == 0 ? PouchBackY : PouchFrontY;
-                if (IsHalf(item)) result.Add(("schlichtPouchSmall", x + SmallOffset * half, y));
-                else result.Add(("schlichtPouch", x, y));
+                if (IsHalf(item))
+                    result.Add(new SpriteComposer.Placed { Piece = SpriteComposer.Get("schlichtPouchSmall"), X = x + SmallOffset * half, Y = y });
+                else
+                    result.Add(new SpriteComposer.Placed { Piece = SpriteComposer.Get("schlichtPouch"), X = x, Y = y });
             }
             return result;
         }
@@ -222,17 +252,17 @@ namespace SchlichtSoehne
         private static readonly int[] BottleX = { 10, 25, 40, 54 };
         private const int BottleBackY = 0, BottleFrontY = 9, TallestBottle = 60;
 
-        private static List<(string piece, int x, int y)> LayoutBottles(Crates c, List<GameItem> items)
+        private static List<SpriteComposer.Placed> LayoutBottles(Crates c, List<GameItem> items)
         {
-            var result = new List<(string, int, int)>();
+            var result = new List<SpriteComposer.Placed>();
             foreach (var (item, n, _) in Places(items))
             {
                 var (col, row) = Slot(n);
-                string piece = item.identifier == "wine_bottle" ? "@wine_bottle" : "@empty_beer_bottle";
-                var (w, h) = SpriteComposer.PieceSize(piece) ?? (16, TallestBottle);
+                var piece = SpriteComposer.Get(item.identifier == "wine_bottle" ? "@wine_bottle" : "@empty_beer_bottle");
+                var (w, h) = SpriteComposer.Size(piece) ?? (16, TallestBottle);
                 int x = BottleX[Clamp(col, 0, BottleX.Length - 1)] + (int)Math.Floor((16 - w) / 2.0);
                 int y = (row == 0 ? BottleBackY : BottleFrontY) + Math.Max(0, TallestBottle - h) / 2;
-                result.Add((piece, x, y));
+                result.Add(new SpriteComposer.Placed { Piece = piece, X = x, Y = y });
             }
             return result;
         }
@@ -240,39 +270,56 @@ namespace SchlichtSoehne
         /// <summary>Water bottles: like the Deposit Crate's bottles, each drawn with its current liquid (the game's own
         /// layers); two 250 ml bottles share a compartment, staggered (= art/make_art.py water_pos).</summary>
         private const int TallestWater = 59;
+        private const int InsideLeft = 10, InsideRight = 69;            // inside of the side walls (front layer x 7-9, 70-72)
         private static readonly (int dx, int dy)[] SmallPair = { (-2, 0), (3, 7) };
 
-        private static List<(string piece, int x, int y)> LayoutWater(Crates c, List<GameItem> items)
+        private static List<SpriteComposer.Placed> LayoutWater(Crates c, List<GameItem> items)
         {
-            var result = new List<(string, int, int)>();
+            var result = new List<SpriteComposer.Placed>();
             foreach (var (item, n, half) in Places(items))
             {
                 var (col, row) = Slot(n);
-                string piece = SpriteComposer.LayeredName(item);
-                var (w, h) = SpriteComposer.PieceSize(piece) ?? (14, TallestWater);
+                if (IsDouble(item)) row = col % 2 == 0 ? 0 : 1;             // 2 l: staggered back/front, so neighbours overlap like a packed crate
+                var piece = SpriteComposer.ForItem(item) ?? SpriteComposer.Get("@" + item.identifier);
+                var (w, h) = SpriteComposer.Size(piece) ?? (14, TallestWater);
                 var (dx, dy) = IsHalf(item) ? SmallPair[half] : (0, 0);
                 int x = BottleX[Clamp(col, 0, BottleX.Length - 1)] + (int)Math.Floor((16 - w) / 2.0) + dx;
+                if (IsDouble(item))                                         // 2 l: spread evenly between the side walls
+                    x = InsideLeft + (int)Math.Round(Clamp(col, 0, 3) * Math.Max(0, InsideRight - InsideLeft + 1 - w) / 3.0);
                 int y = (row == 0 ? BottleBackY : BottleFrontY) + Math.Max(0, TallestWater - h) / 2 + dy;
-                result.Add((piece, x, y));
+                result.Add(new SpriteComposer.Placed { Piece = piece, X = x, Y = y, Layers = item });   // with its liquid
             }
             return result;
         }
 
-        private string SpriteKey(GameInventory inv, GameItem leaving)
+        /// <summary>The overlays showing what is in the crate (null when empty). `leaving`: an item the remove callback
+        /// still lists, which must not be drawn.</summary>
+        private List<ItemSpriteModifier> Overlays(GameInventory inv, GameItem leaving)
         {
             var items = new List<GameItem>();
             foreach (var child in inv.childItems)
                 if (child != null && child != leaving) items.Add(child);
             var pieces = layout(this, items);
-            if (pieces.Count == 0) return Id;
+            if (pieces.Count == 0) return null;
             // Back row first, then left to right; the carrier's handle layer goes between its rows.
-            pieces.Sort((a, b) => a.y != b.y ? a.y.CompareTo(b.y) : a.x.CompareTo(b.x));
+            pieces.Sort((a, b) => a.Y != b.Y ? a.Y.CompareTo(b.Y) : a.X.CompareTo(b.X));
             if (this == DrinkCrate)
             {
-                int front = pieces.FindIndex(p => p.y >= CanFrontY);
-                pieces.Insert(front < 0 ? pieces.Count : front, (CarrierMid, 0, 0));
+                int front = pieces.FindIndex(p => p.Y >= CanFrontY);
+                pieces.Insert(front < 0 ? pieces.Count : front, new SpriteComposer.Placed { Piece = SpriteComposer.Get(CarrierMid) });
             }
-            return SpriteComposer.Key(Id, pieces);
+            return SpriteComposer.Overlays(pieces, SpriteComposer.Get(Id + "Front"));
+        }
+
+        /// <summary>What the overlays show, to redraw only when it changed (water bottles: their sprite and liquid).</summary>
+        private static string Signature(List<ItemSpriteModifier> mods)
+        {
+            if (mods == null) return "";
+            var sb = new System.Text.StringBuilder();
+            foreach (var m in mods)
+                sb.Append(m.sprite != null ? m.sprite.GetInstanceID() : 0).Append(',').Append(m.position.x).Append(',')
+                  .Append(m.position.y).Append(',').Append(m.color).Append(';');
+            return sb.ToString();
         }
 
         // ---------------------------------------------------------------- item
@@ -306,29 +353,39 @@ namespace SchlichtSoehne
 
             inv.mayInventoryAddItemFunc = (item, _) => Accepts(item);
 
+            // The contents as the game's own sprite overlays (see SpriteComposer). The game asks for them whenever it
+            // draws the crate; they are computed on content changes and handed out from here.
+            List<ItemSpriteModifier> overlays = null;
+            string shown = "";
+            crate.getItemSpriteModifierForItemFunc = _ => overlays;
+
             // `leaving`: the remove callback may run while the item is still listed; it must not be drawn.
             void Refresh(GameItem leaving)
             {
-                string key = SpriteKey(inv, leaving);
-                if (!SpriteComposer.Ensure(key)) key = Id;      // composing failed: show the empty crate
-                // The picture only, redrawn right away (the game's own call for this: lamps, hoppers). SetSprite alone
-                // just marks it changed and waits for the next redraw, which only came when the crate was moved.
-                // The footprint stays as set above.
-                try { crate.SetSpriteQuick(SchlichtMod.ModId, key); }
-                catch (Exception) { crate.SetSprite(SchlichtMod.ModId, key); }   // no on-screen element yet
+                try { overlays = Overlays(inv, leaving); }
+                catch (Exception e) { overlays = null; UnityEngine.Debug.LogWarning("[SchlichtSoehne] crate overlays failed: " + e.Message); }
+                shown = Signature(overlays);
+                // Redrawn right away, the way the game refreshes a water bottle's liquid (SpriteHelper.UpdateWaterContainerSprite).
+                if (crate is GameItemElement element) element.HandleInnateModSprite();
             }
             inv.onSlotAddItemEndFunc += (item, parent, slot) => Refresh(null);
             if (this == WaterCrate)
                 // A bottle's liquid can change while it stays in the crate (pouring): redraw when the picture changed.
                 crate.onOneSecondItemFunc += (i, parent, slot) =>
                 {
-                    string key = SpriteKey(inv, null);
-                    if (key != crate.spritePath) Refresh(null);
+                    try { if (Signature(Overlays(inv, null)) != shown) Refresh(null); }
+                    catch (Exception) { }
                 };
             inv.onSlotRemoveItemEndFunc += (item, parent, slot) =>
             {
                 item?.DisableTag(PlaceTag, true);              // its compartment is free again; elsewhere it is unplaced
                 Refresh(item);
+            };
+            crate.onLoaded += loaded =>
+            {
+                // Development saves from before 0.2 kept a composed sprite key ("crate~pieces"): back to the plain crate.
+                if (loaded.spritePath != null && loaded.spritePath.IndexOf('~') >= 0) loaded.SetSprite(SchlichtMod.ModId, Id);
+                Refresh(null);
             };
             return crate;
         }

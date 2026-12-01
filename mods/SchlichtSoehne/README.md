@@ -12,7 +12,7 @@ Not on the Steam Workshop yet · version 0.1.0 here (work in progress) · [chang
 - **Can Carrier**: eight drink cans, two more than a traditional six-pack. Red Soda, Energy Drink and other mods' cans.
 - **Ration Box**: eight standard sealed water rations, sixteen small ones, or a mix.
 - **Deposit Crate**: eight empty beer or wine bottles, the size of a beer case. Empties belong in the crate, not on the counter.
-- **Water Bottle Crate**: eight 750 ml or 450 ml plastic water bottles, or sixteen 250 ml ones, full or empty.
+- **Water Bottle Crate**: eight 750 ml or 450 ml plastic water bottles, sixteen 250 ml ones or four 2 l ones, full or empty.
 
 ## Good to know
 - The crate's picture shows its real contents: every can, ration and bottle, bottles with their liquid and fill level.

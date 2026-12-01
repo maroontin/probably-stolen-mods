@@ -10,5 +10,5 @@ bottleCrateName,Caisse consignée
 bottleCrateDesc,"Contient huit bouteilles de bière ou de vin vides, comme une caisse de bière. N'accepte que les bouteilles vides qui vous appartiennent."
 bottleCrateFlavor,"Schlicht & Söhne. Les vides vont dans la caisse, pas sur le comptoir."
 waterCrateName,Caisse à bouteilles d'eau
-waterCrateDesc,"Contient huit bouteilles d'eau en plastique de 750 ml ou 450 ml, ou seize de 250 ml, pleines ou vides. N'accepte que les bouteilles qui vous appartiennent."
+waterCrateDesc,"Contient huit bouteilles d'eau en plastique de 750 ml ou 450 ml, seize de 250 ml ou quatre de 2 l, pleines ou vides. N'accepte que les bouteilles qui vous appartiennent."
 waterCrateFlavor,"Schlicht & Söhne. L'eau, debout et bien rangée."
