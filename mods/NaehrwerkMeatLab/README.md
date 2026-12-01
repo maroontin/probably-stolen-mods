@@ -2,7 +2,7 @@
 
 ![Nährwerk Meat Culture Lab](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847588030) · version 1.0.1 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847588030) · version 1.1.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *No pasture. No slaughter. No questions. Nährwerk AG grows tomorrow's protein from yesterday's salad, one chunk at a time.*
 
@@ -33,11 +33,11 @@ An illustrated 8-page manual on feed, disks, tiers, samples, modules and the nig
 
 ## Availability
 
-Sold **only** by the Nährwerk AG representative: unlock the Nährwerk AG contact with Wild (after Upper Levels Waste Management) and call. The lab, its manual and basic disks are always in stock; renewing disks and culture modules rarely; hypertech disks and the Meat Recycler very rarely. Now and then the representative also brings bottles and jugs of ready-mixed feed, of varying cleanliness.
+Sold **only** by the Nährwerk AG representative: unlock the Nährwerk AG contact with Wild (after Upper Levels Waste Management) and call. The lab and its manual come on every visit. Basic disks are the most common of the other goods, renewing disks and culture modules are rarer, hypertech disks and the Meat Recycler very rare. Now and then the representative also brings bottles and jugs of ready-mixed feed, of varying cleanliness.
 
 ## Settings
 
-Power per night, every chance in the representative's stock, and how often and how badly the ready-mixed feed is contaminated can be changed in the mod settings.
+Power per night, the weight of each of the lab's goods in the representative's stock, and how often and how badly the ready-mixed feed is contaminated can be changed in the mod settings.
 
 ## Requirements
 

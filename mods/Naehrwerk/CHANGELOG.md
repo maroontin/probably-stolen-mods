@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Changed
+
+- The representative's stock now works like the game's own traders: the machines and their manuals come on every visit, everything else is drawn by weight from a stock list in the game's loot registry, a few items per visit (setting "Items rolled per visit", 6 by default). Other mods can add their own items to the representative's stock. Older versions of the Nährwerk machine mods keep working with their old chance lists.
+- Translations for the new setting in all ten languages.
+
 ## [1.0.1] - 2026-11-30
 
 ### Fixed

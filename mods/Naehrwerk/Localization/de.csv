@@ -1,22 +1,24 @@
-manufacturerNaehrwerk,"Nährwerk AG"
-netTitle,"Nährwerk AG"
+manufacturerNaehrwerk,Nährwerk AG
+netTitle,Nährwerk AG
 netDesc,"Wild stellt den Kontakt zu einem Vertreter der Nährwerk AG her und gibt dir dessen Visitenkarte. Ruf die Nummer an, und Nährwerk schickt am nächsten Tag einen Vertreter mit dem aktuellen Katalog; die selteneren Artikel hängen vom Lager ab. Nährwerk verkauft seine Produkte ausschließlich über seine Vertreter. (Schaltet den Kontakt zur Nährwerk AG frei.)"
-cardName,"Visitenkarte (Nährwerk AG)"
-cardDesc,"Schwerer Karton. Riecht leicht nach Brühe."
-cardCompany,"Nährwerk AG"
+cardName,Visitenkarte (Nährwerk AG)
+cardDesc,Schwerer Karton. Riecht leicht nach Brühe.
+cardCompany,Nährwerk AG
 cardTagline,"Ernährung, genormt"
-cardContact,"Vertriebsabteilung"
-repContactName,"Nährwerk AG"
+cardContact,Vertriebsabteilung
+repContactName,Nährwerk AG
 repIntro1,"Nährwerk AG, Vertriebsabteilung. Sie müssen der Bekannte von Herrn Wild sein."
 repIntro2,"Die Nährwerk AG ernährt die Zukunft: genormt, effizient, ohne Verschwendung. Unsere Maschinen bringen diese Zukunft in Ihr Hinterzimmer."
-repIntro3,"Ich schicke Ihnen morgen einen Vertreter mit unserem aktuellen Katalog. Seltenes hängt vom Lager ab."
-repIntro4,"Die Nährwerk AG dankt für Ihr Interesse. Bitte halten Sie die Zahlung bereit."
+repIntro3,Ich schicke Ihnen morgen einen Vertreter mit unserem aktuellen Katalog. Seltenes hängt vom Lager ab.
+repIntro4,Die Nährwerk AG dankt für Ihr Interesse. Bitte halten Sie die Zahlung bereit.
 repCall1,"Nährwerk AG, Vertriebsabteilung. Wie dürfen wir Ihr Wachstum unterstützen?"
-repCall2,"Ein Vertreterbesuch lässt sich für morgen einrichten."
-repCallOrder,"Schicken Sie einen Vertreter."
-repCallReady,"Bestätigt. Unser Vertreter ist morgen bei Ihnen. Pünktlichkeit ist ein Nährwert."
+repCall2,Ein Vertreterbesuch lässt sich für morgen einrichten.
+repCallOrder,Schicken Sie einen Vertreter.
+repCallReady,Bestätigt. Unser Vertreter ist morgen bei Ihnen. Pünktlichkeit ist ein Nährwert.
 repCooldown1,"Nährwerk AG, Vertriebsabteilung. Unsere Vertreter füllen gerade ihre Bestände auf."
-repCooldown2,"Bitte rufen Sie in {0} Tag(en) wieder an."
-repName,"Vertreter der Nährwerk AG"
+repCooldown2,Bitte rufen Sie in {0} Tag(en) wieder an.
+repName,Vertreter der Nährwerk AG
 rep1,"Nährwerk AG. Sie haben angerufen, wir sind gekommen."
-rep2,"Das heutige Sortiment liegt auf Ihrem Tisch. Listenpreise. Die Nährwerk AG feilscht nicht."
+rep2,Das heutige Sortiment liegt auf Ihrem Tisch. Listenpreise. Die Nährwerk AG feilscht nicht.
+optRepRolls,Gezogene Artikel pro Besuch
+optRepRollsTip,Wie viele Artikel der Vertreter der Nährwerk AG bei jedem Besuch nach Gewicht aus dem Sortiment zieht (die Gewichte legen die Maschinen-Mods fest). Maschinen und ihre Anleitungen bringt er ohnehin bei jedem Besuch mit.

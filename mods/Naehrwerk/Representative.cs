@@ -17,12 +17,10 @@ namespace Naehrwerk
     ///   - the visitor is a StoreClient factory in StoreClientListDict.storeClientDict, queued with
     ///     PlayerStore.QueueFuturClient(id, 1) for the next day; like the Retired Farmer his dialogue's end action
     ///     puts the goods on the table at market value.
-    /// Stock (no assembly reference between the mods): each machine mod writes its list into its own mod data under
-    /// the key "naehrwerkStock" when a game loads (ModHelper.SetModData(itsModId, "naehrwerkStock", list)). The list is
-    /// "itemId:percent" entries separated by commas; 100 means always, lower values are rolled per visit; every item
-    /// is created with ItemSpawner.Spawn(itemId): a prebuilt item (PreBuiltItemHelper.preBuiltItems, e.g. a
+    /// Stock (no assembly reference between the mods): the game's loot registry, see "stock" below (CoreTable,
+    /// StockTable); older machine mods' "itemId:percent" lists in their mod data (key "naehrwerkStock") still work.
+    /// Every item is created with ItemSpawner.Spawn(itemId): a prebuilt item (PreBuiltItemHelper.preBuiltItems, e.g. a
     /// machine with its note inside) or else DirectoryMaster.Item(itemId, true); everything is branded Nährwerk AG.
-    /// The representative reads the lists of all loaded mods.
     /// </summary>
     internal static class Representative
     {
@@ -238,16 +236,94 @@ namespace Naehrwerk
             return SpriteDict.GetRandomUpperSpriteName();                               // fallback: a vanilla upper-level face
         }
 
-        /// <summary>Lays out the stock lists of all loaded Nährwerk mods (see the class summary).</summary>
+        // ---------------------------------------------------------------- stock (game's loot registry)
+
+        /// <summary>
+        /// The representative's stock lives in the game's loot registry (owner, 2026-12-01: vanilla first, and vanilla
+        /// weighted rolls), like the vanilla vendors that roll tables (Food Surplus trader, Petty Thief):
+        ///   - CoreTable: brought on every visit, one each (the machines and their manuals; like the Food Surplus
+        ///     trader's guaranteed processed meat). Weights do not matter here.
+        ///   - StockTable: rolled RepRolls times per visit by weight (ModHelper.RollLootTable, which also fires
+        ///     ModHook.OnLootRolled for other mods), repeats allowed, like the Hypertech Smuggler's five picks.
+        /// Machine mods only add entries (ModHelper.AddLootEntry under their own mod id; a weight of 0 is a
+        /// RemoveLootEntry). Only this mod registers the tables: the registry refuses empty tables, so each is
+        /// registered with a placeholder that is removed right away (Remove keeps the table). This mod is the machine
+        /// mods' prerequisite, so its journal entries come first.
+        /// Older machine mods only write the "itemId:percent" list into their mod data (StockKey): those lists are still
+        /// rolled the old way for every mod that has no entry in the tables.
+        /// </summary>
+        public const string CoreTable = "naehrwerkRepCore";
+        public const string StockTable = "naehrwerkRepStock";
+        private const string Placeholder = "naehrwerkRepPlaceholder";
+        private static bool tablesRegistered;
+
+        /// <summary>Once per session (the registry keeps its journal until the game closes).</summary>
+        public static void RegisterTables()
+        {
+            if (tablesRegistered) return;
+            try { RegisterTablesNow(); tablesRegistered = true; }
+            catch (MissingMethodException) { UnityEngine.Debug.Log("[Naehrwerk] no loot registry on this game build: stock from mod data only"); }
+            catch (Exception e) { UnityEngine.Debug.LogWarning("[Naehrwerk] could not register the stock tables: " + e.Message); }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void RegisterTablesNow()
+        {
+            foreach (var table in new[] { CoreTable, StockTable })
+            {
+                ModHelper.RegisterLootTable(NaehrwerkMod.ModId, table, (Placeholder, 1f));
+                ModHelper.RemoveLootEntry(NaehrwerkMod.ModId, table, Placeholder);
+            }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static System.Collections.Generic.List<LootEntry> Entries(string table) => ModHelper.GetLootEntries(table);
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static string RollStock() => ModHelper.RollLootTable(StockTable);
+
+        /// <summary>Spawns, brands and lays out one item; false if the id is unknown.</summary>
+        private static bool Offer(string itemId, string from)
+        {
+            var item = ItemSpawner.Spawn(itemId);
+            if (item == null) { UnityEngine.Debug.LogWarning("[Naehrwerk] stock item '" + itemId + "' of " + from + " not found"); return false; }
+            Sell(Brand(item));
+            return true;
+        }
+
+        /// <summary>Lays out the stock: the guaranteed items, the weighted rolls, then the old lists (see above).</summary>
         private static void LayOutStock()
         {
             int offered = 0;
+            var inTables = new System.Collections.Generic.HashSet<string>();
+            if (tablesRegistered)
+            {
+                try
+                {
+                    foreach (var e in Entries(CoreTable))
+                    {
+                        if (e?.sourceModId != null) inTables.Add(e.sourceModId);
+                        if (e != null && e.weight > 0f && Offer(e.id, e.sourceModId ?? CoreTable)) offered++;
+                    }
+                    foreach (var e in Entries(StockTable))
+                        if (e?.sourceModId != null) inTables.Add(e.sourceModId);
+                    if (inTables.Count > 0)
+                        for (int i = 0; i < NaehrwerkMod.RepRolls.Value; i++)
+                        {
+                            string id = RollStock();
+                            if (id == null) break;                                  // nothing with a positive weight
+                            if (Offer(id, StockTable)) offered++;
+                        }
+                }
+                catch (Exception e) { UnityEngine.Debug.LogWarning("[Naehrwerk] stock tables failed: " + e); }
+            }
+
             foreach (var mod in ModLoader.Mods)
             {
                 try
                 {
                     string id = mod?.Manifest?.ID;
-                    if (string.IsNullOrEmpty(id) || !mod.IsEnabled) continue;
+                    if (string.IsNullOrEmpty(id) || !mod.IsEnabled || inTables.Contains(id)) continue;
                     string list = ModHelper.GetModData(id, StockKey, null);
                     if (string.IsNullOrEmpty(list)) continue;
                     foreach (var entry in list.Split(','))
@@ -256,10 +332,7 @@ namespace Naehrwerk
                         if (parts.Length == 0 || parts[0].Length == 0) continue;
                         int percent = parts.Length > 1 && int.TryParse(parts[1], out int p) ? p : 100;
                         if (percent < 100 && !RNG.Roll(percent)) continue;
-                        var item = ItemSpawner.Spawn(parts[0]);
-                        if (item == null) { UnityEngine.Debug.LogWarning("[Naehrwerk] stock item '" + parts[0] + "' of " + id + " not found"); continue; }
-                        Sell(Brand(item));
-                        offered++;
+                        if (Offer(parts[0], id)) offered++;
                     }
                 }
                 catch (Exception e) { UnityEngine.Debug.LogWarning("[Naehrwerk] stock of a mod failed: " + e); }

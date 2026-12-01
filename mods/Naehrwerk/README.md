@@ -2,7 +2,7 @@
 
 ![Nährwerk AG](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) · version 1.0.1 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) · version 1.1.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *Nährwerk AG feeds the future: standardised, efficient, without waste. Our machines bring that future into your back room. Please have payment ready.*
 
@@ -16,7 +16,7 @@
 
 ## The catalogue
 
-The representative sells the products of every installed Nährwerk machine mod. Each mod decides what it lists and how often; the chances are settings of that mod.
+The representative sells the products of every installed Nährwerk machine mod, the way the game's own traders do: the machines and their manuals come on every visit, everything else is drawn by weight, a few items per visit (6 by default, adjustable in the settings). Each machine mod sets the weights of its goods in its own settings.
 
 - [Food Cubes - a Nutrient Bars Addon](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928): the Food Printer, the ZuFeSa Handbook, and bottles and jugs of sugar, protein, fat and minerals. Quality may vary.
 - [Nährwerk Meat Culture Lab](https://steamcommunity.com/sharedfiles/filedetails/?id=3847588030): the lab, its manual, culture disks, culture modules and ready-mixed feed. Sold exclusively by our representatives.

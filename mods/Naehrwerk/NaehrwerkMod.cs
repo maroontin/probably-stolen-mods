@@ -22,7 +22,15 @@ namespace Naehrwerk
         public const string ContactUpgrade = "naehrwerkContact";
         private const int ContactUpgradeCost = 300;
 
-        public void Init(ModManifest manifest) { }
+        /// <summary>Weighted rolls from the stock table per representative visit (see Representative).</summary>
+        public static ConfigEntry<int> RepRolls;
+
+        public void Init(ModManifest manifest)
+        {
+            var cfg = ModHelper.GetConfig(ModId);
+            // Labels are lazy: GetLocalized is not safe in Init.
+            RepRolls = cfg.Define("repRolls", 6, "Nährwerk representative", () => L("optRepRolls"), 0, 20, () => L("optRepRollsTip"));
+        }
 
         public void OnEnable()
         {
@@ -30,6 +38,7 @@ namespace Naehrwerk
             ModHook.OnGameLoadedInit += RegisterUpgrade;
             ModHook.OnDifficultyApplied += RegisterUpgradeForNewGame;
             Representative.Enable();
+            Representative.RegisterTables();        // before the machine mods (this mod is their prerequisite) add entries
             // Developer-only (F9 dev menu, needs dev.txt), like the dispenser's Waste Management entries.
             ModHelper.AddDebugFunction(ModId, "Modding", "Nährwerk: contact unlocked",
                 () => { NetworkUpgrade.MarkUnlockedSilently(ContactUpgrade); Representative.Unlock(); }, false);

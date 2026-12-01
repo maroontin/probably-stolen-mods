@@ -96,8 +96,11 @@ namespace FoodPrinter
             machine.unitValue = Price;
             machine.SetGameItemType("MACHINE");
             machine.EnableTag("CONTAINER_TAG", false);
-            AudioHelper.InitMetalMachine(machine);
             MachineHelper.SetupBatterySlot(battery, machine);
+            // Vanilla machine power, like the Chem Finisher declares its per-use draw (owner, 2026-12-01: vanilla first):
+            // the game's tooltip shows "Required energy" for the next cube and "INSUFFICIENT ENERGY" when the battery
+            // can't pay. InitMachinery also sets the metal machine sounds.
+            MachineryHelper.InitMachinery(machine, 0);
             WriteInt(machine, UnitsTag, DefaultUnits);
             WriteInt(machine, UtilTag, Nutrition.UtilDefault);
 
@@ -117,6 +120,7 @@ namespace FoodPrinter
                     mixText.SetText(L("ui_mix", m.ProteinPct, m.CarbsPct, m.FatPct, m.SaltBp / 100, Nutrition.Pct(m.TrashBp)));
                     balanceText.SetText(L("ui_balance", L("balance_" + m.PurityBand), L("balance_" + m.NutrientBand)));
                     energyText.SetText(p.Energy > 0 ? L("ui_energy", p.Energy) : L("ui_energy_free"));
+                    SetDeclaredPower(machine, Math.Max(0, p.Energy));
                 }
                 catch (Exception e) { UnityEngine.Debug.LogWarning("[FoodPrinter] refresh failed: " + e); }
             }
@@ -149,6 +153,15 @@ namespace FoodPrinter
 
             Refresh();
             return machine;
+        }
+
+        /// <summary>The next cube's energy as the machine's drawn power (and its base, so no module delta shows). Written
+        /// only on change and quietly: Refresh runs every second while the player may be dragging the machine.</summary>
+        private static void SetDeclaredPower(GameItem machine, int energy)
+        {
+            foreach (var tag in new[] { "machinery_drawn_power", "MACHINERY_DRAWN_POWER_BASE" })
+                if (!machine.IsTag(tag) || machine.GetTagReadonly(tag).GetInt() != energy)
+                    machine.ModifyTag(tag, t => t.Enable().SetInt(energy), true);
         }
 
         // ---------------------------------------------------------------- printing

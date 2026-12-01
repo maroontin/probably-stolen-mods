@@ -1,22 +1,24 @@
-manufacturerNaehrwerk,"Nährwerk AG"
-netTitle,"Nährwerk AG"
+manufacturerNaehrwerk,Nährwerk AG
+netTitle,Nährwerk AG
 netDesc,"Wild kontaktuje cię z przedstawicielem Nährwerk AG i daje ci jego wizytówkę. Zadzwoń pod numer, a Nährwerk następnego dnia przyśle przedstawiciela z aktualnym katalogiem; rzadsze towary zależą od magazynu. Nährwerk sprzedaje swoje produkty wyłącznie przez przedstawicieli. (Odblokowuje kontakt z Nährwerk AG.)"
-cardName,"Wizytówka (Nährwerk AG)"
-cardDesc,"Gruby karton. Lekko pachnie rosołem."
-cardCompany,"Nährwerk AG"
+cardName,Wizytówka (Nährwerk AG)
+cardDesc,Gruby karton. Lekko pachnie rosołem.
+cardCompany,Nährwerk AG
 cardTagline,"Żywienie, znormalizowane"
-cardContact,"Dział sprzedaży"
-repContactName,"Nährwerk AG"
+cardContact,Dział sprzedaży
+repContactName,Nährwerk AG
 repIntro1,"Nährwerk AG, dział sprzedaży. Pan musi być znajomym pana Wilda."
 repIntro2,"Nährwerk AG żywi przyszłość: znormalizowaną, wydajną, bez marnotrawstwa. Nasze maszyny wnoszą tę przyszłość na pańskie zaplecze."
-repIntro3,"Jutro przyślę przedstawiciela z naszym aktualnym katalogiem. Rzadkie towary zależą od magazynu."
-repIntro4,"Nährwerk AG dziękuje za zainteresowanie. Proszę przygotować płatność."
+repIntro3,Jutro przyślę przedstawiciela z naszym aktualnym katalogiem. Rzadkie towary zależą od magazynu.
+repIntro4,Nährwerk AG dziękuje za zainteresowanie. Proszę przygotować płatność.
 repCall1,"Nährwerk AG, dział sprzedaży. Jak możemy wesprzeć pański rozwój?"
-repCall2,"Wizytę przedstawiciela możemy umówić na jutro."
-repCallOrder,"Proszę przysłać przedstawiciela."
-repCallReady,"Potwierdzone. Nasz przedstawiciel będzie u pana jutro. Punktualność to wartość Nährwerk."
+repCall2,Wizytę przedstawiciela możemy umówić na jutro.
+repCallOrder,Proszę przysłać przedstawiciela.
+repCallReady,Potwierdzone. Nasz przedstawiciel będzie u pana jutro. Punktualność to wartość Nährwerk.
 repCooldown1,"Nährwerk AG, dział sprzedaży. Nasi przedstawiciele uzupełniają zapasy."
-repCooldown2,"Proszę zadzwonić ponownie za {0} dni."
-repName,"Przedstawiciel Nährwerk AG"
+repCooldown2,Proszę zadzwonić ponownie za {0} dni.
+repName,Przedstawiciel Nährwerk AG
 rep1,"Nährwerk AG. Pan dzwonił, my przyszliśmy."
-rep2,"Dzisiejszy wybór leży na pańskim stole. Ceny katalogowe. Nährwerk AG się nie targuje."
+rep2,Dzisiejszy wybór leży na pańskim stole. Ceny katalogowe. Nährwerk AG się nie targuje.
+optRepRolls,Przedmioty losowane na wizytę
+optRepRollsTip,"Ile przedmiotów przedstawiciel Nährwerk AG losuje z oferty podczas każdej wizyty, według wagi (wagi ustalają mody maszyn). Maszyny i ich instrukcje przywozi i tak przy każdej wizycie."

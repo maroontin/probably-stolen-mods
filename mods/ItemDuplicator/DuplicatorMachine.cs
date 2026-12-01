@@ -45,15 +45,24 @@ namespace ItemDuplicator
             machine.unitValue = EndgameValue; // priced like the other hypertech endgame items (Storage Bay 10,000, Turbo Booster 15,000)
             machine.SetGameItemType("MACHINE");
             machine.EnableTag("CONTAINER_TAG", false);
-            AudioHelper.InitMetalMachine(machine);
             MachineHelper.SetupBatterySlot(battery, machine); // only batteries fit; the copy cost is drawn from it
+            // Vanilla machine power, like the Chem Finisher and the Deal Maker, which declare their per-use draw this way
+            // (owner, 2026-12-01: vanilla first): the game's tooltip then shows "Required energy" and, when the battery
+            // can't pay, "INSUFFICIENT ENERGY". The declared power is the inserted item's copy cost (0 when empty, so
+            // no energy line). InitMachinery also sets the metal machine sounds.
+            MachineryHelper.InitMachinery(machine, 0);
 
             void Refresh()
             {
                 var item = input.childItem;
-                if (item == null) { costText.SetText(""); return; }
-                try { costText.SetText(L("ui_cost", DuplicatorMod.CostFor(item))); }
-                catch (Exception) { costText.SetText(""); }
+                int cost = 0;
+                if (item != null)
+                {
+                    try { cost = DuplicatorMod.CostFor(item); costText.SetText(L("ui_cost", cost)); }
+                    catch (Exception) { cost = 0; costText.SetText(""); }
+                }
+                else costText.SetText("");
+                SetDeclaredPower(machine, cost);
             }
 
             // Output is take-only for players (drag, shift-click, any insert path). Same pattern as vanilla
@@ -77,6 +86,15 @@ namespace ItemDuplicator
             });
 
             return machine;
+        }
+
+        /// <summary>The copy cost as the machine's drawn power (and its base, so no module delta shows). Written only on
+        /// change and quietly: it runs every second while the player may be dragging the machine.</summary>
+        private static void SetDeclaredPower(GameItem machine, int cost)
+        {
+            foreach (var tag in new[] { "machinery_drawn_power", "MACHINERY_DRAWN_POWER_BASE" })
+                if (!machine.IsTag(tag) || machine.GetTagReadonly(tag).GetInt() != cost)
+                    machine.ModifyTag(tag, t => t.Enable().SetInt(cost), true);
         }
     }
 }

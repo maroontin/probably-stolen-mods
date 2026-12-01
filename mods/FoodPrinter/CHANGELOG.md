@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-01
+
+### Changed
+
+- The Nährwerk AG representative now brings the Food Printer and the ZuFeSa Handbook on every visit; the nutrient bottles and jugs are drawn by weight among the representative's other goods (needs the matching Nährwerk AG version). The bottle and jug settings are now weights; the printer and handbook chance settings are gone.
+- The Food Printer now states its energy need the way the game's own machines do: its tooltip shows the required energy for the next cube and warns "INSUFFICIENT ENERGY" when the battery cannot pay for it.
+- Liquids poured out of the Coarse Sieve and into the representative's bottles now go through the game's own pouring, so temperatures mix like any other pour.
+- The representative's nutrient bottles and jugs now cost what their contents are worth. The game prices every liquid like water, and a container without water like gutterflow (-90 %), so a 2 l bottle of fat came to about 8 credits. Each nutrient now adds its own price per litre: sugar 30, protein 50, fat 60, minerals 20 credits by default, adjustable in the options. Contamination does not count, so a dirty bottle is cheaper. Once you change a bottle's contents (pour out, refill or let the printer draw from it), it is valued like any other container again; what happens inside the bottle by itself, such as microbes reacting, does not count.
+- Translations for the new and changed settings and tooltip lines in all ten languages.
+
 ## [2.1.2] - 2026-11-30
 
 ### Fixed

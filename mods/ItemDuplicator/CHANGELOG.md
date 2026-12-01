@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-01
+
+### Changed
+
+- The Duplicator now states its energy need the way the game's own machines do: its tooltip shows the required energy for the item inside and warns "INSUFFICIENT ENERGY" when the battery cannot pay for the copy. With AdvancedUI this appears under Energy.
+
 ## [1.1.1] - 2026-11-30
 
 ### Fixed

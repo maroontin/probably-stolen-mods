@@ -35,7 +35,13 @@ namespace NaehrwerkMeatLab
         private const int ModuleRatio = 2;                                   // "0.5 Ratio", as on the hydroponic
         private const string ModuleBayShape = "10000010001000001110000010001000001";   // the hydroponic's bay, 7 wide
 
-        private const string ProgressTag = "naehrwerkLabKcal";      // kcal grown towards the next piece
+        // Progress and state live in the vanilla progress-machine tags (MachineProgressHelper), so the game draws
+        // "Working" + progress bar + (kcal/target) itself and AdvancedUI files it under Progress (owner, 2026-12-01:
+        // use the vanilla systems). Current = kcal grown towards the next piece, target = the piece's kcal.
+        private const string ProgressTag = "MACHINE_PROGRESS_CURRENT_TAG";
+        private const string TargetTag = "MACHINE_PROGRESS_TARGET_TAG";
+        private const string StateTag = "MACHINE_STATE_TAG";
+        private const string LegacyProgressTag = "naehrwerkLabKcal";  // progress up to 1.0.1; moved on first read
         private const string StatusTag = "naehrwerkLabStatus";      // last night's result (Status)
         private const string GrownTag = "naehrwerkLabGrown";        // kcal grown last night
         private const string PiecesTag = "naehrwerkLabPieces";      // pieces finished last night
@@ -278,7 +284,7 @@ namespace NaehrwerkMeatLab
             feed.SetBackgroundFadeSprite(TankAtlas, TankSprite, 0.5f, 0.5f);
             // Same machinery as the hydroponic: drawn power (Efficiency), progress speed (Performance), quality.
             MachineryHelper.InitMachinery(machine, EnergyPerNight, false);
-            MachineProgressHelper.InitProgressTypeMachine(machine, KcalPerNight, false);
+            MachineProgressHelper.InitProgressTypeMachine(machine, KcalPerNight, true);   // vanilla progress tooltip
             WriteInt(machine, "MACHINE_PERFORMANCE_RATIO_INT", ModuleRatio);
             WriteInt(machine, "MACHINE_QUALITY_RATIO_INT", ModuleRatio);
 
@@ -321,7 +327,8 @@ namespace NaehrwerkMeatLab
             {
                 var p = Get(machine);
                 if (p == null) return;
-                int target = What(p.Sample.childItem, p.Modules).Kcal, progress = ReadInt(machine, ProgressTag);
+                int target = What(p.Sample.childItem, p.Modules).Kcal, progress = Progress(machine);
+                SyncProgressDisplay(machine, target);
                 var status = (Status)ReadInt(machine, StatusTag);
                 bool liquid = GameBridge.Volume(GameBridge.Parts(p.Feed.childItem)) > 0;
                 bool growing = liquid && target > 0 && progress < target
@@ -334,6 +341,31 @@ namespace NaehrwerkMeatLab
             catch (Exception e) { UnityEngine.Debug.LogWarning("[NaehrwerkMeatLab] lab refresh failed: " + e.Message); }
         }
 
+        /// <summary>Kcal grown towards the next piece. Labs saved with 1.0.1 or older kept it in their own tag: moved over once.</summary>
+        private static int Progress(GameItem machine)
+        {
+            if (machine.IsTag(LegacyProgressTag))
+            {
+                int old = ReadInt(machine, LegacyProgressTag);
+                machine.DisableTag(LegacyProgressTag);
+                WriteInt(machine, ProgressTag, old, quiet: true);
+            }
+            return ReadInt(machine, ProgressTag);
+        }
+
+        /// <summary>Target and state for the vanilla progress tooltip: "Working" while a culture is in (the target
+        /// follows the sample and modules), "Ready" without one. Written only on change, and quietly (see WriteInt).
+        /// Also switches the vanilla tooltip on for labs saved with 1.0.1 or older.</summary>
+        private static void SyncProgressDisplay(GameItem machine, int target)
+        {
+            if (!machine.IsTag("PROGRESS_TYPE_DEFAULT_TOOLTIP")) machine.EnableTag("PROGRESS_TYPE_DEFAULT_TOOLTIP", false);
+            int shown = Math.Max(0, target);
+            if (ReadInt(machine, TargetTag, -1) != shown) WriteInt(machine, TargetTag, shown, quiet: true);
+            string state = target > 0 ? "STATE_WORKING" : "STATE_READY";
+            if (MachineProgressHelper.GetMachineState(machine) != state)
+                machine.ModifyTag(StateTag, t => t.Enable().SetString(state), true);
+        }
+
         /// <summary>What stops the lab right now (like the hydroponic's grow status), or null if it can grow.</summary>
         private static string LiveStatus(GameItem machine, Parts p)
         {
@@ -342,7 +374,7 @@ namespace NaehrwerkMeatLab
             int target = what.Kcal;
             if (target <= 0) return L("labStateNoSample");
             if (!InputReady(p.Sample.childItem)) return L("labStateDiskWorn");
-            if (ReadInt(machine, ProgressTag) >= target) return L("labStateFull");
+            if (Progress(machine) >= target) return L("labStateFull");
             bool fed = PlanFeed(machine, p.Feed.childItem, Speed(machine)).Kcal > 0;
             bool powered = MachineHelper.CanPower(machine, p.Battery);
             if (!fed && !powered) return L("labStateNoFeedPower");
@@ -351,7 +383,8 @@ namespace NaehrwerkMeatLab
             return null;
         }
 
-        /// <summary>Tooltip lines: on the lab (status, progress, tonight's needs, last night) and on its sample.</summary>
+        /// <summary>Tooltip lines: on the lab (problems, tonight's needs, last night; the game draws its progress) and
+        /// on its sample (progress bar, like the growing seed).</summary>
         internal static void AddTooltip(RichTextBuilder b, GameItem item)
         {
             GameItem machine = null;
@@ -365,11 +398,12 @@ namespace NaehrwerkMeatLab
             var p = machine != null ? Get(machine) : null;
             if (p == null) return;
             var what = What(p.Sample.childItem, p.Modules);
-            int target = what.Kcal, progress = ReadInt(machine, ProgressTag);
+            int target = what.Kcal, progress = Progress(machine);
             if (!onSample)
             {
+                // While it grows, the game's own "Working" line and bar say it; only problems get a line.
                 string live = LiveStatus(machine, p);
-                TipLine(b, L("labTipStatus", live ?? L("labStateGrowing")));
+                if (live != null) TipLine(b, L("labTipStatus", live));
             }
             if (what.Id != null) TipLine(b, L("labTipProduct", ProductName(what)));
             var input = p.Sample.childItem;
@@ -382,7 +416,7 @@ namespace NaehrwerkMeatLab
             else if (CultureItems.DiskSize(input, out var tier) >= 0)
                 TipLine(b, tier == CultureItems.Tier.Hypertech ? L("labTipDiskUnlimited")
                     : L(tier == CultureItems.Tier.Renewing ? "labTipDiskRenewing" : "labTipDiskLeft", CultureItems.DiskPiecesLeft(input)));
-            if (target > 0)
+            if (target > 0 && onSample)                                                   // the lab has the vanilla bar
             {
                 b.AddProgressBar(Math.Min(1f, progress / (float)target), 10, BarColor, BarBack, null, " ", true, false);
                 TipLine(b, L("labTipProgress", Math.Min(progress, target), target));
@@ -445,7 +479,7 @@ namespace NaehrwerkMeatLab
         {
             var what = What(sample, modules);
             int target = what.Kcal;
-            int progress = ReadInt(machine, ProgressTag);
+            int progress = Progress(machine);
             WriteInt(machine, GrownTag, 0);
             WriteInt(machine, PiecesTag, 0);
             if (what.Kind == "") { WriteInt(machine, StatusTag, (int)Status.Conflict); return; }

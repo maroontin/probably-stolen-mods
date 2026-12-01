@@ -2,7 +2,7 @@
 
 ![Item Duplicator](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846821344) · version 1.1.1 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846821344) · version 1.2.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 An endgame machine that makes an exact copy of the item you put into it, including everything the item contains.
 
@@ -13,6 +13,7 @@ An endgame machine that makes an exact copy of the item you put into it, includi
 - Put an item in the input slot and a battery or current converter in the power slot, then press Duplicate. The original stays in the input slot and the copy appears in the output slot.
 - Copies are complete: a filled container is copied with its contents, a bag with everything inside it, a machine with its modules.
 - The energy cost is about twice the item's value for items worth up to 160, and rises steeply above that. Copying a fortune costs a fortune.
+- Like the game's own machines, the tooltip shows the energy the copy needs and warns when the battery cannot pay for it.
 - The Duplicator cannot copy itself.
 
 ## Availability

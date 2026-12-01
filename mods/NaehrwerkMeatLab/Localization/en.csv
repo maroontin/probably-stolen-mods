@@ -66,6 +66,8 @@ diskFlavorHyper,Nährwerk AG hypertech cell line. Immortal. Legal is still revie
 labStateDiskWorn,The culture disk is worn out and recovering
 labStatusDiskWorn,Last night: grew {0} kcal and finished {1} piece(s); the culture disk needs to recover.
 labTipDiskUnlimited,Culture disk: unlimited
+labTipDiskLeft,Culture disk: {0} more piece(s) before it is worn out
+labTipDiskRenewing,Culture disk: {0} more piece(s) before it needs to recover overnight
 labTipConversion,Feed conversion: {0}% of the plant matter's calories become meat
 labTipConversionMeat,Meat recycler: 100% of the liquid meat's calories become meat
 labTipTonightMeat,"Of that, {0} kcal from liquid meat"
@@ -154,24 +156,20 @@ m8Body,"The ZuFeSa Handbook explains everything: the purity law, filling the fou
 m8Note,Nährwerk AG. Eat less often. Live more efficiently.
 labCoverSub,Operating manual for the Nährwerk AG Meat Culture Lab
 coverNote,Property of Nährwerk AG. Unauthorised enjoyment is prohibited.
-repLabChance,Meat Culture Lab chance (%)
-repLabChanceTip,"Chance that the Nährwerk AG representative brings the Meat Culture Lab (with its quick guide) on a visit. 100 means always, 0 never."
-repManualChance,Meat Culture Manual chance (%)
-repManualChanceTip,"Chance that the representative brings the Meat Culture Manual on a visit."
-repBasicDiskChance,Basic culture disk chance (%)
-repBasicDiskChanceTip,"Chance per size (1x1, 1x2, 2x2, 2x3) that the representative brings a basic culture disk."
-repRenewDiskChance,Renewing culture disk chance (%)
-repRenewDiskChanceTip,"Chance per size that the representative brings a renewing culture disk."
-repHyperDiskChance,Hypertech culture disk chance (%)
-repHyperDiskChanceTip,"Chance per size that the representative brings a hypertech culture disk."
-repModuleChance,Culture module chance (%)
-repModuleChanceTip,"Chance for each of the fish, rat, mystery meat and fat culture modules that the representative brings it."
-repRecyclerChance,Meat Recycler module chance (%)
-repRecyclerChanceTip,"Chance that the representative brings the Meat Recycler culture module."
-repFeedBottleChance,Feed bottle chance (%)
-repFeedBottleChanceTip,"Chance that the representative brings a 2 l bottle of ready-mixed lab feed (plant matter, water and minerals 16:8:1)."
-repFeedJugChance,Feed jug chance (%)
-repFeedJugChanceTip,"Chance that the representative brings a 6 l jug of ready-mixed lab feed."
+repBasicDiskChance,Basic culture disk weight
+repBasicDiskChanceTip,"Weight of a basic culture disk of each size (1x1, 1x2, 2x2, 2x3) in the Nährwerk AG representative's stock: each visit draws a few items by weight. 0 means never. The lab and its manual come on every visit."
+repRenewDiskChance,Renewing culture disk weight
+repRenewDiskChanceTip,Weight of a renewing culture disk of each size. 0 means never.
+repHyperDiskChance,Hypertech culture disk weight
+repHyperDiskChanceTip,Weight of a hypertech culture disk of each size. 0 means never.
+repModuleChance,Culture module weight
+repModuleChanceTip,"Weight of each of the fish, rat, mystery meat and fat culture modules. 0 means never."
+repRecyclerChance,Meat Recycler module weight
+repRecyclerChanceTip,Weight of the Meat Recycler culture module. 0 means never.
+repFeedBottleChance,Feed bottle weight
+repFeedBottleChanceTip,"Weight of a 2 l bottle of ready-mixed lab feed (plant matter, water and minerals 16:8:1). 0 means never."
+repFeedJugChance,Feed jug weight
+repFeedJugChanceTip,Weight of a 6 l jug of ready-mixed lab feed. 0 means never.
 contaminationChance,Contamination chance (%)
 contaminationChanceTip,"Chance that a feed bottle or jug from the representative is contaminated at all. Contamination works like vanilla dirty water: organic waste, microbes, physical and chemical contaminant, minerals and heavy metal in vanilla proportions, plus microplastic and debris. Light (2-6 %, mixed like base water) unless it rolls heavy or bad."
 contaminationHeavyChance,Heavy contamination chance (%)

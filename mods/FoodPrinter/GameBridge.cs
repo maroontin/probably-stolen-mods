@@ -69,17 +69,29 @@ namespace FoodPrinter
             if (changed) RunSafe(() => Refresh(container), "refresh feed tank");
         }
 
-        /// <summary>Adds liquids (id -> µl) to a container and refreshes it like the dispenser does.</summary>
+        /// <summary>Adds liquids (id -> µl) to a container through the game's own WaterHelper.AddLiquid (owner,
+        /// 2026-12-01: vanilla first), which also mixes the temperature, then refreshes it like the dispenser does
+        /// (price/purity feature, validation). Callers plan within the container's capacity. On a game build without
+        /// AddLiquid the part tags are set directly, as before.</summary>
         public static void AddLiquids(GameItem container, Dictionary<string, long> add)
         {
-            var parts = Parts(container);
             foreach (var kv in add)
             {
-                parts.TryGetValue(kv.Key, out long have);
-                SetUl(container, kv.Key, have + kv.Value);
+                if (kv.Value <= 0) continue;
+                int amount = (int)Math.Min(int.MaxValue, kv.Value);
+                try { VanillaAddLiquid(container, kv.Key, amount); }
+                catch (MissingMethodException)
+                {
+                    Parts(container).TryGetValue(kv.Key, out long have);
+                    SetUl(container, kv.Key, have + amount);
+                }
             }
             RunSafe(() => Refresh(container), "refresh container");
         }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void VanillaAddLiquid(GameItem container, string liquidId, int amount)
+            => WaterHelper.AddLiquid(container, liquidId, amount);
 
         /// <summary>
         /// A proportional slice of a container: `drawUl` of its total, every liquid in its own share.

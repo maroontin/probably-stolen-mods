@@ -20,3 +20,5 @@ repCooldown2,Please call again in {0} day(s).
 repName,Nährwerk AG Representative
 rep1,Nährwerk AG. You called; we came.
 rep2,"Today's selection is on your table. Standard prices. Nährwerk AG does not haggle."
+optRepRolls,Items rolled per visit
+optRepRollsTip,"How many items the Nährwerk AG representative draws from the stock table on each visit, by weight (the machine mods set the weights). Machines and their manuals come on every visit regardless."

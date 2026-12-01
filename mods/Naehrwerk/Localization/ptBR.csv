@@ -1,22 +1,24 @@
-manufacturerNaehrwerk,"Nährwerk AG"
-netTitle,"Nährwerk AG"
-netDesc,"Wild coloca você em contato com um representante da Nährwerk AG e entrega o cartão de visita dele. Ligue para o número e a Nährwerk envia um representante no dia seguinte com o catálogo atual; os itens mais raros dependem do estoque. A Nährwerk só vende seus produtos por meio de seus representantes. (Desbloqueia o contato da Nährwerk AG.)"
-cardName,"Cartão de visita (Nährwerk AG)"
-cardDesc,"Papel grosso. Cheira levemente a caldo."
-cardCompany,"Nährwerk AG"
+manufacturerNaehrwerk,Nährwerk AG
+netTitle,Nährwerk AG
+netDesc,Wild coloca você em contato com um representante da Nährwerk AG e entrega o cartão de visita dele. Ligue para o número e a Nährwerk envia um representante no dia seguinte com o catálogo atual; os itens mais raros dependem do estoque. A Nährwerk só vende seus produtos por meio de seus representantes. (Desbloqueia o contato da Nährwerk AG.)
+cardName,Cartão de visita (Nährwerk AG)
+cardDesc,Papel grosso. Cheira levemente a caldo.
+cardCompany,Nährwerk AG
 cardTagline,"Nutrição, padronizada"
-cardContact,"Departamento de vendas"
-repContactName,"Nährwerk AG"
+cardContact,Departamento de vendas
+repContactName,Nährwerk AG
 repIntro1,"Nährwerk AG, departamento de vendas. O senhor deve ser o conhecido do Sr. Wild."
 repIntro2,"A Nährwerk AG alimenta o futuro: padronizado, eficiente, sem desperdício. Nossas máquinas levam esse futuro para os seus fundos."
-repIntro3,"Amanhã enviarei um representante com nosso catálogo atual. Os itens raros dependem do estoque."
+repIntro3,Amanhã enviarei um representante com nosso catálogo atual. Os itens raros dependem do estoque.
 repIntro4,"A Nährwerk AG agradece o seu interesse. Por favor, tenha o pagamento pronto."
 repCall1,"Nährwerk AG, departamento de vendas. Como podemos apoiar o seu crescimento?"
-repCall2,"Podemos agendar a visita de um representante para amanhã."
-repCallOrder,"Enviem um representante."
-repCallReady,"Confirmado. Nosso representante estará com o senhor amanhã. Pontualidade é um valor da Nährwerk."
+repCall2,Podemos agendar a visita de um representante para amanhã.
+repCallOrder,Enviem um representante.
+repCallReady,Confirmado. Nosso representante estará com o senhor amanhã. Pontualidade é um valor da Nährwerk.
 repCooldown1,"Nährwerk AG, departamento de vendas. Nossos representantes estão repondo o estoque."
 repCooldown2,"Por favor, ligue novamente em {0} dia(s)."
-repName,"Representante da Nährwerk AG"
-rep1,"Nährwerk AG. O senhor ligou; nós viemos."
-rep2,"A seleção de hoje está na sua mesa. Preços de tabela. A Nährwerk AG não pechincha."
+repName,Representante da Nährwerk AG
+rep1,Nährwerk AG. O senhor ligou; nós viemos.
+rep2,A seleção de hoje está na sua mesa. Preços de tabela. A Nährwerk AG não pechincha.
+optRepRolls,Itens sorteados por visita
+optRepRollsTip,"Quantos itens o representante da Nährwerk AG sorteia do catálogo a cada visita, de acordo com o peso (os mods de máquinas definem os pesos). As máquinas e seus manuais vêm em todas as visitas de qualquer forma."

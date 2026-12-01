@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Changed
+
+- The Nährwerk AG representative now brings the lab and its manual on every visit; culture disks, modules and feed are drawn by weight among the representative's other goods (needs the matching Nährwerk AG version). Those settings are now weights; the lab and manual chance settings are gone.
+- The lab now uses the game's own progress display, like the vanilla machines: "Working" with a progress bar and the grown kcal towards the next piece, or "Ready" without a culture. AdvancedUI shows it under Progress without any extra mod. The lab's status line now only appears when something stops it (no power, no feed, output full, ...). Labs in existing saves keep their progress.
+- Translations for the new and changed settings and tooltip lines in all ten languages.
+
+### Fixed
+
+- The tooltip of a basic or renewing culture disk in the lab showed a raw text key (labTipDiskLeft) instead of how many pieces the disk can still grow.
+
 ## [1.0.1] - 2026-11-29
 
 ### Fixed

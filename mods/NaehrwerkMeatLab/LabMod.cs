@@ -39,7 +39,7 @@ namespace NaehrwerkMeatLab
             // ItemSpawner.Spawn(book item id), so one would loop forever (stack overflow, crashed the game 2026-11-28).
             FeedStock.Enable();                                                         // ready-mixed feed
             ModHook.OnCreateTooltipLate += AddTooltip;
-            ModHook.OnGameLoadedInit += WriteStock;
+            ModHook.OnGameLoadedInit += WriteStockOnLoad;
             ModHook.OnDifficultyApplied += WriteStockForNewGame;
             WriteStock();
 
@@ -76,7 +76,7 @@ namespace NaehrwerkMeatLab
             PreBuiltItemHelper.preBuiltItems.Remove(MeatLab.KitId);
             FeedStock.Disable();
             ModHook.OnCreateTooltipLate -= AddTooltip;
-            ModHook.OnGameLoadedInit -= WriteStock;
+            ModHook.OnGameLoadedInit -= WriteStockOnLoad;
             ModHook.OnDifficultyApplied -= WriteStockForNewGame;
             ModHelper.RemoveDebugFunctions(ModId);
         }
@@ -93,13 +93,32 @@ namespace NaehrwerkMeatLab
         // ---------------------------------------------------------------- the representative's stock
 
         /// <summary>
-        /// What the Nährwerk AG representative brings (owner, 2026-11-28 15:57): the lab with its manual and one basic
-        /// culture disk of each size; rarely a renewing disk (15 % per size) or a product module (15 % each); very
-        /// rarely a hypertech disk (4 % per size) or the recycler (4 %); ready-mixed feed (bottle 35 %, jug 15 %). "itemId:percent", 100 = always.
+        /// What the Nährwerk AG representative brings, in the game's loot registry (owner, 2026-12-01: vanilla weighted
+        /// rolls, see StockTables): the lab with its manual on every visit (core table); rolled by weight (stock table):
+        /// basic culture disks (100 per size), renewing disks (15 per size), product modules (15 each), hypertech disks
+        /// (4 per size), the recycler (4), ready-mixed feed (bottle 35, jug 15). Weight 0 = never.
         /// </summary>
+        private static void WriteTables()
+        {
+            StockTables.Set(ModId, StockTables.CoreTable, MeatLab.KitId, 1f);
+            StockTables.Set(ModId, StockTables.CoreTable, ManualId, 1f);
+            for (int s = 0; s < CultureItems.Sizes.Length; s++)
+            {
+                StockTables.Set(ModId, StockTables.StockTable, CultureItems.DiskId(CultureItems.Tier.Basic, s), BasicDiskChance.Value);
+                StockTables.Set(ModId, StockTables.StockTable, CultureItems.DiskId(CultureItems.Tier.Renewing, s), RenewDiskChance.Value);
+                StockTables.Set(ModId, StockTables.StockTable, CultureItems.DiskId(CultureItems.Tier.Hypertech, s), HyperDiskChance.Value);
+            }
+            foreach (var k in CultureItems.ModuleKinds)
+                StockTables.Set(ModId, StockTables.StockTable, CultureItems.ModuleId(k), k == CultureItems.Recycler ? RecyclerChance.Value : ModuleChance.Value);
+            StockTables.Set(ModId, StockTables.StockTable, FeedStock.BottleId, FeedBottleChance.Value);
+            StockTables.Set(ModId, StockTables.StockTable, FeedStock.JugId, FeedJugChance.Value);
+        }
+
+        /// <summary>The old "itemId:percent" list for an older framework: lab and manual always, the weights as percent
+        /// chances (capped at 100).</summary>
         private static string Stock()
         {
-            var list = new List<string> { MeatLab.KitId + ":" + LabChance.Value, ManualId + ":" + ManualChance.Value };
+            var list = new List<string> { MeatLab.KitId + ":100", ManualId + ":100" };
             for (int s = 0; s < CultureItems.Sizes.Length; s++)
             {
                 list.Add(CultureItems.DiskId(CultureItems.Tier.Basic, s) + ":" + BasicDiskChance.Value);
@@ -115,7 +134,7 @@ namespace NaehrwerkMeatLab
         }
 
         // Options for the stock and the feed's contamination (owner, 2026-11-28 18:55). Any change rewrites the list.
-        public static ConfigEntry<int> LabChance, ManualChance, BasicDiskChance, RenewDiskChance, HyperDiskChance,
+        public static ConfigEntry<int> BasicDiskChance, RenewDiskChance, HyperDiskChance,
             ModuleChance, RecyclerChance, FeedBottleChance, FeedJugChance, DirtyChance, HeavyChance, BadChance;
 
         private static void DefineStockOptions(ModConfig cfg)
@@ -127,8 +146,6 @@ namespace NaehrwerkMeatLab
                 return e;
             }
             const string rep = "Nährwerk representative";
-            LabChance = Pct("repLabChance", 100, rep);
-            ManualChance = Pct("repManualChance", 100, rep);
             BasicDiskChance = Pct("repBasicDiskChance", 100, rep);
             RenewDiskChance = Pct("repRenewDiskChance", 15, rep);
             HyperDiskChance = Pct("repHyperDiskChance", 4, rep);
@@ -143,11 +160,14 @@ namespace NaehrwerkMeatLab
 
         private static void WriteStock()
         {
+            WriteTables();
             try { if (EmporiumEntry.Instance != null && PlayerStore.Instance != null) ModHelper.SetModData(ModId, StockKey, Stock()); }
             catch (Exception e) { UnityEngine.Debug.LogWarning("[NaehrwerkMeatLab] could not list the stock: " + e.Message); }
         }
 
-        private static void WriteStockForNewGame(string difficultyId) => WriteStock();
+        private static void WriteStockForNewGame(string difficultyId) => WriteStockOnLoad();
+
+        private static void WriteStockOnLoad() { StockTables.Reset(); WriteStock(); }
 
         // ---------------------------------------------------------------- tooltip and dev menu
 
