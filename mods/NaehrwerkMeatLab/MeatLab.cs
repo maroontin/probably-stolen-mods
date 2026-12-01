@@ -45,8 +45,8 @@ namespace NaehrwerkMeatLab
         private enum Look { Empty = 0, Broth = 1, Growing = 2 }
         private static readonly string[] LookNames = { "Empty", "Broth", "Growing" };
 
-        internal const RenderHandler.ColorPalette BarColor = (RenderHandler.ColorPalette)8035658;  // the hydroponic's
-        internal const RenderHandler.ColorPalette BarBack = (RenderHandler.ColorPalette)4212545;
+        private const RenderHandler.ColorPalette BarColor = (RenderHandler.ColorPalette)8035658;   // the hydroponic's
+        private const RenderHandler.ColorPalette BarBack = (RenderHandler.ColorPalette)4212545;
 
         // ---------------------------------------------------------------- what grows
         // The input sets the size (culture disk 1x1 / 1x2 / 2x2 / 2x3; a meat sample grows its own size: small morsel
@@ -351,9 +351,8 @@ namespace NaehrwerkMeatLab
             return null;
         }
 
-        /// <summary>Tooltip lines: on the lab (status, progress, tonight's needs, last night) and on its sample.
-        /// As rows with their AdvancedUI section (see TooltipRows); LabMod draws them as plain lines without it.</summary>
-        internal static void AddTooltip(TooltipRows b, GameItem item)
+        /// <summary>Tooltip lines: on the lab (status, progress, tonight's needs, last night) and on its sample.</summary>
+        internal static void AddTooltip(RichTextBuilder b, GameItem item)
         {
             GameItem machine = null;
             bool onSample = false;
@@ -370,35 +369,36 @@ namespace NaehrwerkMeatLab
             if (!onSample)
             {
                 string live = LiveStatus(machine, p);
-                b.Line("status", L("labTipStatus", live ?? L("labStateGrowing")));
+                TipLine(b, L("labTipStatus", live ?? L("labStateGrowing")));
             }
-            if (what.Id != null) b.Line("attributes", L("labTipProduct", ProductName(what)));
+            if (what.Id != null) TipLine(b, L("labTipProduct", ProductName(what)));
             var input = p.Sample.childItem;
             if (IsMeatSample(input))
             {
                 int max = ReadInt(input, SampleMaxTag);
                 int left = (max > 0 ? max : 2) - ReadInt(input, SampleUsedTag);
-                b.Line("contents", max > 0 ? L("labTipSampleLeft", left) : L("labTipSampleFresh"));
+                TipLine(b, max > 0 ? L("labTipSampleLeft", left) : L("labTipSampleFresh"));
             }
             else if (CultureItems.DiskSize(input, out var tier) >= 0)
-                b.Line("contents", tier == CultureItems.Tier.Hypertech ? L("labTipDiskUnlimited")
+                TipLine(b, tier == CultureItems.Tier.Hypertech ? L("labTipDiskUnlimited")
                     : L(tier == CultureItems.Tier.Renewing ? "labTipDiskRenewing" : "labTipDiskLeft", CultureItems.DiskPiecesLeft(input)));
             if (target > 0)
             {
-                b.Progress("progress", L("labTipProgress", Math.Min(progress, target), target), Math.Min(progress, target), target);
+                b.AddProgressBar(Math.Min(1f, progress / (float)target), 10, BarColor, BarBack, null, " ", true, false);
+                TipLine(b, L("labTipProgress", Math.Min(progress, target), target));
             }
             if (onSample) return;
             // Quality modules: how much of the plant matter's energy ends up in the meat (3 kcal per ml of plant matter).
-            b.Line("attributes", L("labTipConversion", (int)Math.Round(100.0 * FeedFactor(machine) / (RecipeUlPerKcal[0] / 1000.0 * PlantKcalPerMl))));
-            if (Recycles(machine)) b.Line("attributes", L("labTipConversionMeat"));
+            TipLine(b, L("labTipConversion", (int)Math.Round(100.0 * FeedFactor(machine) / (RecipeUlPerKcal[0] / 1000.0 * PlantKcalPerMl))));
+            if (Recycles(machine)) TipLine(b, L("labTipConversionMeat"));
             if (target > 0 && progress < target)
             {
                 var plan = PlanFeed(machine, p.Feed.childItem, Speed(machine));
-                b.Line("progress", L("labTipTonight", plan.Kcal, (plan.Drawn / 1000.0).ToString("0.#")));
-                if (plan.MeatKcal > 0) b.Line("progress", L("labTipTonightMeat", plan.MeatKcal));
+                TipLine(b, L("labTipTonight", plan.Kcal, (plan.Drawn / 1000.0).ToString("0.#")));
+                if (plan.MeatKcal > 0) TipLine(b, L("labTipTonightMeat", plan.MeatKcal));
             }
             string last = StatusLine((Status)ReadInt(machine, StatusTag), ReadInt(machine, GrownTag), ReadInt(machine, PiecesTag));
-            if (last.Length > 0) b.Line("status", last);
+            if (last.Length > 0) TipLine(b, last);
         }
 
         /// <summary>Sprite for the lab's state (wide layout; the game rotates it with the item).</summary>
