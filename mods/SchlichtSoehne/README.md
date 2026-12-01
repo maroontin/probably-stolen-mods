@@ -2,7 +2,7 @@
 
 ![Schlicht & Söhne Storage Solutions](preview.png)
 
-Not on the Steam Workshop yet · version 0.1.0 here (work in progress) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849148211) · version 0.1.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *Schlicht & Söhne. Since 2187, everything has its place. Fewer loose things on the counter, more room on the shelf.*
 
