@@ -1,0 +1,14 @@
+optTraderChance,Chance d'offre des caisses (%)
+optTraderChanceTip,"Chance par visite, tirée pour chaque caisse séparément : le vendeur d'eau apporte un porte-canettes, une boîte à rations, une caisse consignée ou une caisse à bouteilles d'eau vide, le livreur du Diable carmin une caisse consignée vide. 0 signifie jamais."
+drinkCrateName,Porte-canettes
+drinkCrateDesc,"Contient huit canettes, deux de plus qu'un pack de six classique. N'accepte que les canettes qui vous appartiennent."
+drinkCrateFlavor,Schlicht & Söhne. Pourquoi se contenter de six ?
+rationBoxName,Boîte à rations
+rationBoxDesc,"Contient huit rations d'eau scellées standard, ou seize petites. N'accepte que les rations qui vous appartiennent."
+rationBoxFlavor,"Schlicht & Söhne. L'eau se range, elle ne s'entasse pas."
+bottleCrateName,Caisse consignée
+bottleCrateDesc,"Contient huit bouteilles de bière ou de vin vides, comme une caisse de bière. N'accepte que les bouteilles vides qui vous appartiennent."
+bottleCrateFlavor,"Schlicht & Söhne. Les vides vont dans la caisse, pas sur le comptoir."
+waterCrateName,Caisse à bouteilles d'eau
+waterCrateDesc,"Contient huit bouteilles d'eau en plastique de 750 ml ou 450 ml, ou seize de 250 ml, pleines ou vides. N'accepte que les bouteilles qui vous appartiennent."
+waterCrateFlavor,"Schlicht & Söhne. L'eau, debout et bien rangée."

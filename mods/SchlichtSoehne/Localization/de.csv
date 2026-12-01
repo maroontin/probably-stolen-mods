@@ -1,0 +1,14 @@
+optTraderChance,Angebotschance für Kisten (%)
+optTraderChanceTip,"Chance pro Besuch, für jede Kiste einzeln gewürfelt: Der Wasserhändler bringt einen leeren Dosenträger, eine leere Rationsbox, einen leeren Pfandkasten oder einen leeren Wasserflaschenkasten, der Red-Imp-Kurier einen leeren Pfandkasten. 0 bedeutet nie."
+drinkCrateName,Dosenträger
+drinkCrateDesc,"Fasst acht Getränkedosen, zwei mehr als ein klassisches Sixpack. Nimmt nur Dosen, die dir gehören."
+drinkCrateFlavor,Schlicht & Söhne. Warum sich mit sechs begnügen?
+rationBoxName,Rationsbox
+rationBoxDesc,"Fasst acht versiegelte Standard-Wasserrationen oder sechzehn kleine. Nimmt nur Rationen, die dir gehören."
+rationBoxFlavor,"Schlicht & Söhne. Wasser gehört in Ordnung, nicht auf Haufen."
+bottleCrateName,Pfandkasten
+bottleCrateDesc,"Fasst acht leere Bier- oder Weinflaschen, wie ein Bierkasten. Nimmt nur leere Flaschen, die dir gehören."
+bottleCrateFlavor,"Schlicht & Söhne. Leergut gehört in den Kasten, nicht auf die Theke."
+waterCrateName,Wasserflaschenkasten
+waterCrateDesc,"Fasst acht Wasserflaschen aus Kunststoff zu 750 ml oder 450 ml oder sechzehn zu 250 ml, voll oder leer. Nimmt nur Flaschen, die dir gehören."
+waterCrateFlavor,"Schlicht & Söhne. Wasser, aufrecht und in Reih und Glied."

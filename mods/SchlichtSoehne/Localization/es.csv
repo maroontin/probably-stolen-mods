@@ -1,0 +1,14 @@
+optTraderChance,Probabilidad de oferta de cajas (%)
+optTraderChanceTip,"Probabilidad por visita, tirada para cada caja por separado: el aguador trae un portalatas, una caja de raciones, una caja retornable o una caja de botellas de agua vacía, el mensajero de El Diablillo Rojo una caja retornable vacía. 0 significa nunca."
+drinkCrateName,Portalatas
+drinkCrateDesc,"Lleva ocho latas, dos más que un pack de seis clásico. Solo acepta latas que te pertenecen."
+drinkCrateFlavor,Schlicht & Söhne. ¿Por qué conformarse con seis?
+rationBoxName,Caja de raciones
+rationBoxDesc,"Lleva ocho raciones de agua selladas estándar, o dieciséis pequeñas. Solo acepta raciones que te pertenecen."
+rationBoxFlavor,"Schlicht & Söhne. El agua va en orden, no amontonada."
+bottleCrateName,Caja retornable
+bottleCrateDesc,"Lleva ocho botellas vacías de cerveza o vino, como una caja de cerveza. Solo acepta botellas vacías que te pertenecen."
+bottleCrateFlavor,"Schlicht & Söhne. Los cascos van en la caja, no en el mostrador."
+waterCrateName,Caja de botellas de agua
+waterCrateDesc,"Lleva ocho botellas de agua de plástico de 750 ml o 450 ml, o dieciséis de 250 ml, llenas o vacías. Solo acepta botellas que te pertenecen."
+waterCrateFlavor,"Schlicht & Söhne. Agua, de pie y en fila."

@@ -1,0 +1,14 @@
+optTraderChance,Chance de oferta de caixas (%)
+optTraderChanceTip,"Chance por visita, sorteada para cada caixa separadamente: o vendedor de água traz um porta-latas, uma caixa de rações, um engradado retornável ou um engradado de garrafas de água vazio, o entregador da Red Imp um engradado retornável vazio. 0 significa nunca."
+drinkCrateName,Porta-latas
+drinkCrateDesc,"Leva oito latas, duas a mais que um fardo de seis tradicional. Aceita apenas latas que são suas."
+drinkCrateFlavor,Schlicht & Söhne. Por que se contentar com seis?
+rationBoxName,Caixa de rações
+rationBoxDesc,"Leva oito rações de água lacradas padrão, ou dezesseis pequenas. Aceita apenas rações que são suas."
+rationBoxFlavor,"Schlicht & Söhne. Água se guarda em ordem, não em pilhas."
+bottleCrateName,Engradado retornável
+bottleCrateDesc,"Leva oito garrafas vazias de cerveja ou vinho, como um engradado de cerveja. Aceita apenas garrafas vazias que são suas."
+bottleCrateFlavor,"Schlicht & Söhne. Vasilhame vai no engradado, não no balcão."
+waterCrateName,Engradado de garrafas de água
+waterCrateDesc,"Leva oito garrafas de água de plástico de 750 ml ou 450 ml, ou dezesseis de 250 ml, cheias ou vazias. Aceita apenas garrafas que são suas."
+waterCrateFlavor,"Schlicht & Söhne. Água, em pé e em fileiras."

@@ -1,0 +1,14 @@
+optTraderChance,箱の入荷確率 (%)
+optTraderChanceTip,訪問ごとの確率で、箱ごとに個別に判定されます。水商人は空の缶キャリー、配給ボックス、デポジットケース、水ボトルケースを、レッド・インプの配達人は空のデポジットケースを持ってきます。0 は「なし」です。
+drinkCrateName,缶キャリー
+drinkCrateDesc,飲料缶を8本収納できます。一般的な6缶パックより2本多く入ります。所有している缶のみ入れられます。
+drinkCrateFlavor,Schlicht & Söhne。6本で満足する理由は？
+rationBoxName,配給ボックス
+rationBoxDesc,標準の密封水配給を8個、または小サイズを16個収納できます。所有している配給のみ入れられます。
+rationBoxFlavor,Schlicht & Söhne。水は山積みではなく、整然と。
+bottleCrateName,デポジットケース
+bottleCrateDesc,空のビール瓶またはワイン瓶を8本収納できます。ビールケースと同じ大きさです。所有している空き瓶のみ入れられます。
+bottleCrateFlavor,Schlicht & Söhne。空き瓶はカウンターではなく、ケースへ。
+waterCrateName,水ボトルケース
+waterCrateDesc,750 mlまたは450 mlのプラスチック製水ボトルを8本、または250 mlを16本収納できます。中身の有無は問いません。所有しているボトルのみ入れられます。
+waterCrateFlavor,Schlicht & Söhne。水は、まっすぐ並べて。

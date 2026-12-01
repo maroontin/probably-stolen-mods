@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>schlichtSoehne</ID>
+  <Name>Schlicht &amp; Söhne</Name>
+  <Author>Dezimal</Author>
+  <ModVersion>0.1.0</ModVersion>
+  <Description>Small conveniences for your shop. Crates for eight drink cans or eight standard (sixteen small) sealed water rations, a deposit crate for empty beer and wine bottles, and a crate for plastic water bottles. Sold cheaply by the Water Trader and the Red Imp courier.</Description>
+  <GameVersions>
+    <Version>1.0-1.*</Version>
+  </GameVersions>
+  <Assemblies>
+    <Assembly>SchlichtSoehne.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

@@ -1,0 +1,14 @@
+optTraderChance,Szansa na ofertę skrzynek (%)
+optTraderChanceTip,"Szansa przy każdej wizycie, losowana osobno dla każdej skrzynki: Handlarz wodą przynosi puste nosidełko na puszki, puste pudełko na racje, pustą skrzynkę kaucyjną lub pustą skrzynkę na butelki wody, a Kurier Bordowego Biesa pustą skrzynkę kaucyjną. 0 oznacza nigdy."
+drinkCrateName,Nosidełko na puszki
+drinkCrateDesc,"Mieści osiem puszek z napojami, o dwie więcej niż klasyczny sześciopak. Przyjmuje tylko puszki należące do ciebie."
+drinkCrateFlavor,Schlicht & Söhne. Po co poprzestawać na sześciu?
+rationBoxName,Pudełko na racje
+rationBoxDesc,Mieści osiem standardowych zapieczętowanych racji wody lub szesnaście małych. Przyjmuje tylko racje należące do ciebie.
+rationBoxFlavor,"Schlicht & Söhne. Woda ma stać w porządku, a nie leżeć na kupie."
+bottleCrateName,Skrzynka kaucyjna
+bottleCrateDesc,"Mieści osiem pustych butelek po piwie lub winie, jak skrzynka na piwo. Przyjmuje tylko puste butelki należące do ciebie."
+bottleCrateFlavor,"Schlicht & Söhne. Puste butelki do skrzynki, nie na ladę."
+waterCrateName,Skrzynka na butelki wody
+waterCrateDesc,"Mieści osiem plastikowych butelek wody 750 ml lub 450 ml albo szesnaście 250 ml, pełnych lub pustych. Przyjmuje tylko butelki należące do ciebie."
+waterCrateFlavor,Schlicht & Söhne. Woda – prosto i w rzędach.
