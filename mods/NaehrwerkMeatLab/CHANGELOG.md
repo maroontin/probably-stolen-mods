@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Support for AdvancedUI through the optional mod "AdvancedUI support for Dezimal's mods": with both installed, the lab's tooltip lines (status, product, sample or disk, progress as a bar, tonight's needs, last night) appear in AdvancedUI's own sections instead of under "Other". Without them, nothing changes.
+
 ## [1.0.1] - 2026-11-29
 
 ### Fixed

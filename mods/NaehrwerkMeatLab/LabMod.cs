@@ -39,6 +39,8 @@ namespace NaehrwerkMeatLab
             // ItemSpawner.Spawn(book item id), so one would loop forever (stack overflow, crashed the game 2026-11-28).
             FeedStock.Enable();                                                         // ready-mixed feed
             ModHook.OnCreateTooltipLate += AddTooltip;
+            AdvancedUISupport.Enable(ModId, Rows);                                     // AdvancedUI sections via dezimalAdvancedUI
+            ModHook.OnGameLoadedInit += AdvancedUISupport.Forget;
             ModHook.OnGameLoadedInit += WriteStock;
             ModHook.OnDifficultyApplied += WriteStockForNewGame;
             WriteStock();
@@ -76,6 +78,8 @@ namespace NaehrwerkMeatLab
             PreBuiltItemHelper.preBuiltItems.Remove(MeatLab.KitId);
             FeedStock.Disable();
             ModHook.OnCreateTooltipLate -= AddTooltip;
+            ModHook.OnGameLoadedInit -= AdvancedUISupport.Forget;
+            AdvancedUISupport.Disable(ModId);
             ModHook.OnGameLoadedInit -= WriteStock;
             ModHook.OnDifficultyApplied -= WriteStockForNewGame;
             ModHelper.RemoveDebugFunctions(ModId);
@@ -154,8 +158,24 @@ namespace NaehrwerkMeatLab
         private static void AddTooltip(RichTextBuilder builder, GameItem item)
         {
             if (builder == null || item == null) return;
-            try { MeatLab.AddTooltip(builder, item); }                                     // the lab and its input
+            try
+            {
+                if (AdvancedUISupport.BridgeActive()) return;                               // AdvancedUI shows the rows instead
+                var rows = new TooltipRows();
+                MeatLab.AddTooltip(rows, item);                                             // the lab and its input
+                rows.Render(builder, text => TipLine(builder, text),
+                    fill => builder.AddProgressBar(fill, 10, MeatLab.BarColor, MeatLab.BarBack, null, " ", true, false));
+            }
             catch (Exception e) { UnityEngine.Debug.LogWarning("[NaehrwerkMeatLab] tooltip failed: " + e); }
+        }
+
+        /// <summary>The tooltip rows for the AdvancedUI bridge (exposed as `tooltipRows`).</summary>
+        private static IList<string[]> Rows(GameItem item)
+        {
+            if (item == null) return null;
+            var rows = new TooltipRows();
+            MeatLab.AddTooltip(rows, item);
+            return rows.Rows;
         }
 
         /// <summary>Dev-menu spawn into the player inventory, else the back or front counter.</summary>
