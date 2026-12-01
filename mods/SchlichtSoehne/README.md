@@ -1,12 +1,12 @@
-# Schlicht & Söhne
+# Schlicht & Söhne Storage Solutions
 
-![Schlicht & Söhne](preview.png)
+![Schlicht & Söhne Storage Solutions](preview.png)
 
 Not on the Steam Workshop yet · version 0.1.0 here (work in progress) · [changelog](CHANGELOG.md)
 
 *Schlicht & Söhne. Since 2187, everything has its place. Fewer loose things on the counter, more room on the shelf.*
 
-**Schlicht & Söhne** adds four crates that pack loose drinks and bottles into one tidy item each, and every crate shows exactly what is inside it.
+**Schlicht & Söhne Storage Solutions** adds four crates that pack loose drinks and bottles into one tidy item each, and every crate shows exactly what is inside it.
 
 ## The range
 - **Can Carrier**: eight drink cans, two more than a traditional six-pack. Red Soda, Energy Drink and other mods' cans.
