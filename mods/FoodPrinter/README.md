@@ -2,15 +2,16 @@
 
 ![Food Cubes - a Nutrient Bars Addon](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) · version 2.2.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) · version 2.3.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *Nährwerk AG proudly presents the greatest leap in nutrition since the spoon: the ZuFeSa. Three pure ingredients, perfectly cubed, printed to order. Eat less often. Live more efficiently.*
 
 **Food Cubes** is the official Nährwerk AG expansion for the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237). Why press a bar when you can print a cube?
 
-## Important when updating to 2.1
+## New in 2.3
 
-Version 2.1 needs the new [Nährwerk AG](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) framework mod. Subscribe to it as well, or Food Cubes will not load.
+- **Works with [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3848551152)**: install it and your cubes follow its rules like its bars do. Alcohol infusions, Ketogenic Diet labels with their value bonus, meat cubes for your animals, and a new Keto Cube recipe for the Food Printer. Optional: Food Cubes runs fine without it.
+- **Nutrient blocks**: sugar, protein, fat and minerals, pressed in the Chem Finisher. Edible ones feed you and your animals.
 
 ## The Nährwerk AG Food Printer
 
@@ -29,8 +30,25 @@ Version 2.1 needs the new [Nährwerk AG](https://steamcommunity.com/sharedfiles/
 
 - **ZuFeSa Handbook**: seven illustrated pages on the purity law, sizes, grades and tables. Reading it is not mandatory, but failure to do so voids your warranty.
 - **Coarse Sieve**: a reusable filter for your pitcher that strips Physical Contaminant out of dirty water while minerals pass through. When it clogs, empty it into any container and keep sieving.
-- **Nutrient supplies**: our representative brings bottles and jugs of sugar, protein, fat and minerals. Purity may vary. Nährwerk AG ships what it ships.
 - Sugar, starch, protein and fat finally look like themselves in your containers.
+
+## Nutrient blocks
+
+*Two litres of nutrition, pressed to the size of an ingot. Stackable on shelves, not on plates.*
+
+- Sugar, Protein, Fat and Mineral Blocks: 2 l of one nutrient each, pressed solid in the Chem Finisher from 2 l of the dry nutrient and graded like any chemical, from Lab Pure down to Starch Grade.
+- Use a block on a liquid container, such as a Food Printer tank, to dissolve it again, or put it through the Blender.
+- Sugar, protein and fat blocks are food: they show their calories, sell as food and can be fed to animals through the Feed Dispenser. The protein block counts as meat. Impurities go in as trash feed.
+- Our representative now brings blocks instead of bottles and jugs. Purity may vary. Nährwerk AG ships what it ships. Bottles and jugs you already have keep working.
+
+## For Nutrient Bars Diet Expansion
+
+With [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3848551152) installed, cubes follow its rules the way its bars do. Optional: without it nothing changes.
+
+- Alcohol counts for calories (5 kcal per ml) and gives cubes its Alcohol infused label.
+- Cubes low in carbs get its Ketogenic Diet label, and the value bonus that comes with it.
+- Cubes rich in protein and fat, or made from liquid meat, count as meat for animal feed.
+- The Food Printer gets a recipe switch: ZuFeSa or Keto. Keto Cubes follow the FeSa purity law: two thirds protein and fat, one third salt, no sugar at all.
 
 ## Now available: the Meat Culture Lab
 
@@ -38,15 +56,15 @@ Version 2.1 needs the new [Nährwerk AG](https://steamcommunity.com/sharedfiles/
 
 ## Availability
 
-The Inventor stocks the Coarse Sieve once Nutrient Bars are unlocked, and the Food Printer with its handbook once Upper Levels Waste Management is unlocked as well. With the Nährwerk AG contact (Wild, after Upper Levels Waste Management) the Nährwerk AG representative brings the printer and the handbook on every visit, and nutrient bottles and jugs now and then, at supplier prices. Each bottle and jug costs what its nutrient is worth; contamination comes free of charge.
+The Inventor stocks the Coarse Sieve once Nutrient Bars are unlocked, and the Food Printer with its handbook once Upper Levels Waste Management is unlocked as well. With the Nährwerk AG contact (Wild, after Upper Levels Waste Management) the Nährwerk AG representative brings the printer and the handbook on every visit, and nutrient blocks now and then, at supplier prices. Each block costs what its nutrient is worth; contamination comes free of charge.
 
 ## Settings
 
-Energy per litre, value per 500 kcal, the Inventor's stock chance, the Coarse Sieve's capacity, how often the representative brings bottles and jugs, what each nutrient costs per litre and how contaminated the nutrient supplies are can be changed in the mod settings.
+Energy per litre, value per 500 kcal, the Inventor's stock chance, the Coarse Sieve's capacity, how often the representative brings nutrient blocks, what each nutrient is worth per litre and how contaminated his blocks are can be changed in the mod settings.
 
 ## Requirements
 
-Needs the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237) and the [Nährwerk AG](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) framework mod. Steam does not subscribe you to them automatically, so subscribe to both. No special permissions needed.
+Needs the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237) and the [Nährwerk AG](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) framework mod. Steam does not subscribe you to them automatically, so subscribe to both. Optional: [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3848551152) (see above). No special permissions needed.
 
 ## Source code
 
@@ -63,4 +81,4 @@ English, German, French, Spanish, Italian, Brazilian Portuguese, Polish, Russian
 
 ## Saves and uninstalling
 
-This mod adds new items. Before you remove the mod, empty your Food Printers and sell or discard the machines, sieves, handbooks and ZuFeSa cubes. Items from this mod left in a save without it, and anything stored inside them, may be lost.
+This mod adds new items. Before you remove the mod, empty your Food Printers and sell or discard the machines, sieves, handbooks, cubes and nutrient blocks. Items from this mod left in a save without it, and anything stored inside them, may be lost.

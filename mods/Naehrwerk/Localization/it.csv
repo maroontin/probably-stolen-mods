@@ -20,5 +20,8 @@ repCooldown2,La preghiamo di richiamare tra {0} giorno/i.
 repName,Rappresentante di Nährwerk AG
 rep1,"Nährwerk AG. Lei ha chiamato, noi siamo venuti."
 rep2,La selezione di oggi è sul suo tavolo. Prezzi di listino. Nährwerk AG non contratta.
-optRepRolls,Articoli estratti per visita
-optRepRollsTip,"Quanti articoli il rappresentante di Nährwerk AG estrae dal catalogo a ogni visita, in base al peso (i pesi li stabiliscono le mod delle macchine). Le macchine e i loro manuali li porta comunque a ogni visita."
+optRepRolls,Articoli per visita in media
+optRepRollsTip,"Quanti articoli il rappresentante di Nährwerk AG estrae dal catalogo in una visita media, in base al peso (i pesi li stabiliscono le mod delle macchine). Alcune visite ne portano un po’ di più, altre un po’ di meno. 0 significa nessuno: le macchine e i loro manuali arrivano comunque a ogni visita."
+optRepRollsSpread,"per lo più da {0} a {1}, intervallo da {2} a {3}"
+optRepRollsAlways,sempre {0}
+optRepRollsNone,solo macchine e manuali

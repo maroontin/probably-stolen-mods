@@ -20,5 +20,8 @@ repCooldown2,Proszę zadzwonić ponownie za {0} dni.
 repName,Przedstawiciel Nährwerk AG
 rep1,"Nährwerk AG. Pan dzwonił, my przyszliśmy."
 rep2,Dzisiejszy wybór leży na pańskim stole. Ceny katalogowe. Nährwerk AG się nie targuje.
-optRepRolls,Przedmioty losowane na wizytę
-optRepRollsTip,"Ile przedmiotów przedstawiciel Nährwerk AG losuje z oferty podczas każdej wizyty, według wagi (wagi ustalają mody maszyn). Maszyny i ich instrukcje przywozi i tak przy każdej wizycie."
+optRepRolls,Przedmioty na wizytę średnio
+optRepRollsTip,"Ile przedmiotów przedstawiciel Nährwerk AG losuje z oferty podczas przeciętnej wizyty, według wagi (wagi ustalają mody maszyn). Niektóre wizyty przynoszą trochę więcej, inne trochę mniej. 0 oznacza żadnych: maszyny i ich instrukcje i tak przychodzą przy każdej wizycie."
+optRepRollsSpread,"zwykle {0}–{1}, zakres {2}–{3}"
+optRepRollsAlways,zawsze {0}
+optRepRollsNone,tylko maszyny i instrukcje

@@ -26,7 +26,7 @@ namespace NaehrwerkMeatLab
             var cfg = ModHelper.GetConfig(ModId);
             // Power drawn per night of growth, before Efficiency modules. Labels are lazy: GetLocalized is not safe in Init.
             EnergyPerNight = cfg.Define("energyPerNight", MeatLab.DefaultEnergyPerNight, "Meat Lab", () => ModHelper.GetLocalized(ModId, "optLabEnergy"),
-                0, 1000, tooltip: () => ModHelper.GetLocalized(ModId, "optLabEnergyTip"));
+                0, 250, tooltip: () => ModHelper.GetLocalized(ModId, "optLabEnergyTip"));          // 0 (free) to 5x of 50
             DefineStockOptions(cfg);                                                    // the representative's stock
             ModHook.OnModItemDirectoryInit += RegisterItems;
         }
@@ -139,9 +139,13 @@ namespace NaehrwerkMeatLab
 
         private static void DefineStockOptions(ModConfig cfg)
         {
-            ConfigEntry<int> Pct(string key, int def, string section)
+            // Ranges (owner, 2026-12-02): 0.1x to 5x the default rounded to one significant figure (15 -> 20 -> up to 100).
+            // Weights start at 0 (= not in the stock); prices never below 1; contamination chances stop at 100 %.
+            int Sig(int def) { if (def <= 0) return def; double m = System.Math.Pow(10, System.Math.Floor(System.Math.Log10(def))); return (int)(System.Math.Round(def / m, System.MidpointRounding.AwayFromZero) * m); }
+            int Lo(int def) => System.Math.Max(1, (int)System.Math.Round(Sig(def) * 0.1));
+            ConfigEntry<int> Pct(string key, int def, string section, bool percent = false)
             {
-                var e = cfg.Define(key, def, section, () => L(key), 0, 100, () => L(key + "Tip"));
+                var e = cfg.Define(key, def, section, () => L(key), percent ? Lo(def) : 0, percent ? System.Math.Min(100, Sig(def) * 5) : Sig(def) * 5, () => L(key + "Tip"));
                 e.OnChanged += _ => WriteStock();
                 return e;
             }
@@ -153,9 +157,9 @@ namespace NaehrwerkMeatLab
             RecyclerChance = Pct("repRecyclerChance", 4, rep);
             FeedBottleChance = Pct("repFeedBottleChance", 35, rep);
             FeedJugChance = Pct("repFeedJugChance", 15, rep);
-            DirtyChance = Pct("contaminationChance", 100, "Contamination");
-            HeavyChance = Pct("contaminationHeavyChance", 30, "Contamination");
-            BadChance = Pct("contaminationBadChance", 10, "Contamination");
+            DirtyChance = Pct("contaminationChance", 100, "Contamination", true);
+            HeavyChance = Pct("contaminationHeavyChance", 30, "Contamination", true);
+            BadChance = Pct("contaminationBadChance", 10, "Contamination", true);
         }
 
         private static void WriteStock()

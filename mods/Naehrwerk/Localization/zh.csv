@@ -20,5 +20,8 @@ repCooldown2,请在 {0} 天后再来电。
 repName,Nährwerk AG 代表
 rep1,Nährwerk AG。您来电，我们上门。
 rep2,今天的货品已放在您桌上。目录价格。Nährwerk AG 不讲价。
-optRepRolls,每次上门抽取的商品数
-optRepRollsTip,Nährwerk AG 代表每次上门时按权重从货单中抽取的商品数量（权重由各机器模组设定）。机器及其手册每次上门都会带来。
+optRepRolls,每次上门平均商品数
+optRepRollsTip,Nährwerk AG 代表平均每次上门按权重从货单中抽取的商品数量（权重由各机器模组设定）。有时会多一点，有时会少一点。0 表示不抽取：机器及其手册仍然每次上门都会带来。
+optRepRollsSpread,通常 {0} 至 {1}，范围 {2} 至 {3}
+optRepRollsAlways,固定 {0}
+optRepRollsNone,仅机器和手册

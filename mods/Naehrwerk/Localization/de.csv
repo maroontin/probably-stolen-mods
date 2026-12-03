@@ -20,5 +20,8 @@ repCooldown2,Bitte rufen Sie in {0} Tag(en) wieder an.
 repName,Vertreter der Nährwerk AG
 rep1,"Nährwerk AG. Sie haben angerufen, wir sind gekommen."
 rep2,Das heutige Sortiment liegt auf Ihrem Tisch. Listenpreise. Die Nährwerk AG feilscht nicht.
-optRepRolls,Gezogene Artikel pro Besuch
-optRepRollsTip,Wie viele Artikel der Vertreter der Nährwerk AG bei jedem Besuch nach Gewicht aus dem Sortiment zieht (die Gewichte legen die Maschinen-Mods fest). Maschinen und ihre Anleitungen bringt er ohnehin bei jedem Besuch mit.
+optRepRolls,Artikel pro Besuch im Schnitt
+optRepRollsTip,"Wie viele Artikel der Vertreter der Nährwerk AG bei einem durchschnittlichen Besuch nach Gewicht aus dem Sortiment zieht (die Gewichte legen die Maschinen-Mods fest). Manche Besuche bringen etwas mehr, manche etwas weniger. 0 bedeutet keine: Maschinen und ihre Anleitungen kommen trotzdem bei jedem Besuch."
+optRepRollsSpread,"meist {0} bis {1}, Spanne {2} bis {3}"
+optRepRollsAlways,immer {0}
+optRepRollsNone,nur Maschinen und Anleitungen

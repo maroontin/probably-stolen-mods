@@ -6,8 +6,9 @@ namespace FoodPrinter
 {
     /// <summary>
     /// What the Nährwerk AG representative (framework mod `naehrwerk`) brings for Food Cubes (owner, 2026-11-28 18:43):
-    /// the Food Printer with its quick guide and the ZuFeSa Handbook, plus bottles and jugs of the four printer
-    /// nutrients (sugar, protein, fat, mineral), each with a random mix of contaminants.
+    /// the Food Printer with its quick guide and the ZuFeSa Handbook, plus nutrient blocks of the four printer
+    /// nutrients (sugar, protein, fat, mineral; Blocks), each with a random mix of contaminants. Until 2026-12-03 he
+    /// brought 2 l bottles and 6 l jugs instead (owner: blocks only); those items stay defined for saves that hold them.
     /// Stock in the game's loot registry (owner, 2026-12-01: vanilla weighted rolls, see StockTables): the printer kit
     /// and the handbook come on every visit (core table), the bottles and jugs are rolled by weight (stock table).
     /// The old "itemId:percent,..." list in this mod's data (key naehrwerkStock) is still written for an older
@@ -29,8 +30,9 @@ namespace FoodPrinter
 
         // ---------------------------------------------------------------- options (owner, 2026-11-28 18:55)
 
-        /// <summary>Weights in the representative's stock table (0 = never); the printer and handbook always come.</summary>
-        public static ConfigEntry<int> BottleChance, JugChance;
+        /// <summary>Weight of each nutrient block in the representative's stock table (0 = never); the printer and
+        /// handbook always come.</summary>
+        public static ConfigEntry<int> BlockWeight;
         public static ConfigEntry<int> DirtyChance, HeavyChance, BadChance;
         /// <summary>Credits per litre, in Nutrients order (sugar, protein, fat, mineral).</summary>
         public static ConfigEntry<int>[] PricePerLitre;
@@ -39,25 +41,28 @@ namespace FoodPrinter
         /// Any change rewrites the stock list the representative reads.</summary>
         public static void DefineOptions(ModConfig cfg)
         {
-            ConfigEntry<int> Pct(string key, int def, string section)
+            // Ranges (owner, 2026-12-02): 0.1x to 5x the default rounded to one significant figure (15 -> 20 -> up to 100).
+            // Weights start at 0 (= not in the stock); prices never below 1; contamination chances stop at 100 %.
+            int Sig(int def) { if (def <= 0) return def; double m = System.Math.Pow(10, System.Math.Floor(System.Math.Log10(def))); return (int)(System.Math.Round(def / m, System.MidpointRounding.AwayFromZero) * m); }
+            int Lo(int def) => System.Math.Max(1, (int)System.Math.Round(Sig(def) * 0.1));
+            ConfigEntry<int> Pct(string key, int def, string section, bool percent = false)
             {
-                var e = cfg.Define(key, def, section, () => Common.L(key), 0, 100, () => Common.L(key + "Tip"));
+                var e = cfg.Define(key, def, section, () => Common.L(key), percent ? Lo(def) : 0, percent ? System.Math.Min(100, Sig(def) * 5) : Sig(def) * 5, () => Common.L(key + "Tip"));
                 e.OnChanged += _ => WriteStock();
                 return e;
             }
-            BottleChance = Pct("repBottleChance", 50, "Nährwerk representative");
-            JugChance = Pct("repJugChance", 20, "Nährwerk representative");
+            BlockWeight = Pct("repBlockWeight", 50, "Nährwerk representative");
             // Credits per litre of the nutrient itself (owner, 2026-11-30: the game prices every liquid as water,
             // and a container without water rates as Gutterflow, -90 %, so a 2 l bottle came to about 8 credits).
             ConfigEntry<int> Price(string key, int def)
-                => cfg.Define(key, def, "Nährwerk representative", () => Common.L(key), 0, 500, () => Common.L("repPriceTip"));
+                => cfg.Define(key, def, "Nährwerk representative", () => Common.L(key), Lo(def), Sig(def) * 5, () => Common.L("repPriceTip"));
             PricePerLitre = new[]
             {
                 Price("repPriceSugar", 30), Price("repPriceProtein", 50), Price("repPriceFat", 60), Price("repPriceMineral", 20),
             };
-            DirtyChance = Pct("contaminationChance", 100, "Contamination");
-            HeavyChance = Pct("contaminationHeavyChance", 30, "Contamination");
-            BadChance = Pct("contaminationBadChance", 10, "Contamination");
+            DirtyChance = Pct("contaminationChance", 100, "Contamination", true);
+            HeavyChance = Pct("contaminationHeavyChance", 30, "Contamination", true);
+            BadChance = Pct("contaminationBadChance", 10, "Contamination", true);
         }
 
         // The printer's four tanks (PrinterMachine: sugar, protein, fat, minerals). Vanilla liquid ids.
@@ -73,12 +78,17 @@ namespace FoodPrinter
             Register(PrinterKitId, PrinterMachine.CreateWithNote);
             // No prebuilt entry for the handbook: ModHelper.SpawnPaperItem -> PaperBookRegistry.SpawnItem itself calls
             // ItemSpawner.Spawn(book item id), so one would loop forever (stack overflow, crashed the game 2026-11-28).
-            foreach (var c in Containers)
+            foreach (var c in Containers)                         // no longer sold, kept for anything that still spawns them
                 foreach (var n in Nutrients)
                 {
                     string vanillaId = c.vanillaId, nutrient = n;
                     Register(ContainerId(c.part, n), () => CreateFilled(vanillaId, nutrient));
                 }
+            foreach (var n in Nutrients)                          // the representative's blocks: contaminated like the bottles were
+            {
+                string nutrient = n;
+                Register(Blocks.ItemId(n), () => CreateBlock(nutrient));
+            }
             ModHook.OnGameLoadedInit += WriteStockOnLoad;
             ModHook.OnDifficultyApplied += WriteStockForNewGame;
             WriteStock();
@@ -102,21 +112,19 @@ namespace FoodPrinter
         private static string Stock()
         {
             var list = new List<string> { PrinterKitId + ":100", FoodPrinterMod.HandbookId + ":100" };
-            foreach (var c in Containers)
-                foreach (var n in Nutrients)
-                    list.Add(ContainerId(c.part, n) + ":" + (c.part == "Bottle" ? BottleChance.Value : JugChance.Value));
+            foreach (var n in Nutrients)
+                list.Add(Blocks.ItemId(n) + ":" + BlockWeight.Value);
             return string.Join(",", list);
         }
 
-        /// <summary>Defaults: printer and handbook every visit; per nutrient a bottle (weight 50) and a jug (weight 20).</summary>
+        /// <summary>Defaults: printer and handbook every visit; per nutrient a block (weight 50).</summary>
         private static void WriteTables()
         {
             string mod = FoodPrinterMod.ModId;
             StockTables.Set(mod, StockTables.CoreTable, PrinterKitId, 1f);
             StockTables.Set(mod, StockTables.CoreTable, FoodPrinterMod.HandbookId, 1f);
-            foreach (var c in Containers)
-                foreach (var n in Nutrients)
-                    StockTables.Set(mod, StockTables.StockTable, ContainerId(c.part, n), c.part == "Bottle" ? BottleChance.Value : JugChance.Value);
+            foreach (var n in Nutrients)
+                StockTables.Set(mod, StockTables.StockTable, Blocks.ItemId(n), BlockWeight.Value);
         }
 
         internal static void WriteStock()
@@ -152,6 +160,34 @@ namespace FoodPrinter
                 SetPremium(item, nutrient, add[nutrient]);
             }, "fill " + vanillaId + " with " + nutrient);
             return item;
+        }
+
+        /// <summary>A 2 l block of one nutrient, contaminated to the degree the options roll (as the bottles were).
+        /// alwaysDirty (dev menu): contaminated for sure; how badly still follows the heavy and bad chances.</summary>
+        public static GameItem CreateBlock(string nutrient, bool alwaysDirty = false)
+        {
+            GameItem block = null;
+            GameBridge.RunSafe(() =>
+            {
+                var add = Contamination.Roll(Blocks.VolumeUl, alwaysDirty ? 100 : DirtyChance.Value, HeavyChance.Value, BadChance.Value);
+                long dirt = 0;
+                foreach (var v in add.Values) dirt += v;
+                add.TryGetValue(nutrient, out long same);                   // vanilla dirt includes minerals
+                add[nutrient] = same + Blocks.VolumeUl - dirt;
+                block = Blocks.Spawn(nutrient, add);
+            }, "press a " + nutrient + " block");
+            return block ?? Blocks.Spawn(nutrient);
+        }
+
+        /// <summary>A block's calories follow its content: the game grades a chemical product after every change of
+        /// content (Chem Finisher, Blocks.Spawn, the factory), so the calories are recounted right after it.</summary>
+        [HarmonyPatch(typeof(ChemicalProductHelper), nameof(ChemicalProductHelper.GradeProduct))]
+        internal static class GradePatch
+        {
+            private static void Postfix(GameItem item)
+            {
+                if (Blocks.Is(item)) GameBridge.RunSafe(() => Blocks.UpdateCalories(item), "block calories");
+            }
         }
 
         // ---------------------------------------------------------------- price of the representative's containers

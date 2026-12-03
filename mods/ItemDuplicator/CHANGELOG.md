@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-03
+
+### Changed
+- Translations updated for the new and changed texts (machine generated, like the others).
+- Settings: every slider now goes from a tenth to five times its default (an uneven default such as 22 is rounded to 20 first, so 2 to 100). Counts and prices never go below 1, chances stop at 100 %. Settings outside the new range are moved to the nearest end. "Cost per value" now goes down to 0, which makes copying free.
+
+### Fixed
+- The sliders in the mod settings now show their current value, and have − and + buttons for small adjustments.
+
 ## [1.2.0] - 2026-12-01
 
 ### Changed

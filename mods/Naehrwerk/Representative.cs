@@ -243,7 +243,8 @@ namespace Naehrwerk
         /// weighted rolls), like the vanilla vendors that roll tables (Food Surplus trader, Petty Thief):
         ///   - CoreTable: brought on every visit, one each (the machines and their manuals; like the Food Surplus
         ///     trader's guaranteed processed meat). Weights do not matter here.
-        ///   - StockTable: rolled RepRolls times per visit by weight (ModHelper.RollLootTable, which also fires
+        ///   - StockTable: rolled by weight, RepRolls times on an average visit (normally distributed, see Haul;
+        ///     owner, 2026-12-02) (ModHelper.RollLootTable, which also fires
         ///     ModHook.OnLootRolled for other mods), repeats allowed, like the Hypertech Smuggler's five picks.
         /// Machine mods only add entries (ModHelper.AddLootEntry under their own mod id; a weight of 0 is a
         /// RemoveLootEntry). Only this mod registers the tables: the registry refuses empty tables, so each is
@@ -291,6 +292,38 @@ namespace Naehrwerk
             return true;
         }
 
+        /// <summary>
+        /// How many items a visit rolls (owner, 2026-12-02, same rule as the NIIPKM Lab Assistant): the setting is the
+        /// average and the count is normally distributed around it, with a standard deviation of a quarter of the
+        /// average (6 -> mostly 5 to 7), rounded and kept between 1 and twice the average minus 1 (symmetric limits,
+        /// so the average stays the average).
+        /// </summary>
+        private static int Haul(int average)
+        {
+            if (average <= 0) return 0;
+            // Box-Muller: two uniform numbers make one normally distributed one.
+            double u1 = Math.Max(1e-9, UnityEngine.Random.value), u2 = UnityEngine.Random.value;
+            double normal = Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Cos(2.0 * Math.PI * u2);
+            int count = (int)Math.Round(average + normal * Spread(average), MidpointRounding.AwayFromZero);
+            return Math.Max(HaulMin, Math.Min(HaulMax(average), count));
+        }
+
+        private const int HaulMin = 1;
+        private static int HaulMax(int average) => 2 * average - 1;
+        /// <summary>Standard deviation of the haul.</summary>
+        private static double Spread(int average) => average / 4.0;
+
+        /// <summary>The haul's spread for the settings window, shown after the slider's value: "mostly" is one
+        /// standard deviation either side of the average (about two visits in three), the range is three.</summary>
+        public static string HaulNote(int average)
+        {
+            if (average <= 0) return L("optRepRollsNone");
+            double sd = Spread(average);
+            int lo = Math.Max(HaulMin, (int)Math.Ceiling(average - sd)), hi = Math.Min(HaulMax(average), (int)Math.Floor(average + sd));
+            int min = Math.Max(HaulMin, (int)Math.Ceiling(average - 3 * sd)), max = Math.Min(HaulMax(average), (int)Math.Floor(average + 3 * sd));
+            return min == max ? L("optRepRollsAlways", min) : L("optRepRollsSpread", lo, hi, min, max);
+        }
+
         /// <summary>Lays out the stock: the guaranteed items, the weighted rolls, then the old lists (see above).</summary>
         private static void LayOutStock()
         {
@@ -308,12 +341,15 @@ namespace Naehrwerk
                     foreach (var e in Entries(StockTable))
                         if (e?.sourceModId != null) inTables.Add(e.sourceModId);
                     if (inTables.Count > 0)
-                        for (int i = 0; i < NaehrwerkMod.RepRolls.Value; i++)
+                    {
+                        int rolls = Haul(NaehrwerkMod.RepRolls.Value);
+                        for (int i = 0; i < rolls; i++)
                         {
                             string id = RollStock();
                             if (id == null) break;                                  // nothing with a positive weight
                             if (Offer(id, StockTable)) offered++;
                         }
+                    }
                 }
                 catch (Exception e) { UnityEngine.Debug.LogWarning("[Naehrwerk] stock tables failed: " + e); }
             }

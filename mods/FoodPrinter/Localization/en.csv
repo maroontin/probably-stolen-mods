@@ -3,7 +3,7 @@ opt_energy_tip,Energy drawn from the battery slot per litre of cube (1x1 is 0.15
 opt_value,Value per 500 kcal
 opt_value_tip,Value of a cube per 500 kcal before its quality grade is applied (Gourmet +140% down to Gutter -60%), like Nutrient Bars (22). Calories are not capped.
 opt_inventor,Inventor stock chance (%)
-opt_inventor_tip,Chance per Inventor visit for each offer: the Coarse Sieve once Nutrient Bars are unlocked; the Food Printer with its handbook once Upper Levels Waste Management is unlocked too. 0 means never.
+opt_inventor_tip,Chance per Inventor visit for each offer: the Coarse Sieve once Nutrient Bars are unlocked; the Food Printer with its handbook once Upper Levels Waste Management is unlocked too.
 opt_sieve,Coarse Sieve capacity
 opt_sieve_tip,Durability of a new Coarse Sieve. Physical Contaminant uses 2 per 1.5 ml, so 400 (like the water filter) holds about 300 ml before it clogs. Sieves you already have keep their capacity.
 machine_name,Food Printer
@@ -146,18 +146,39 @@ p7_body,"The Nährwerk AG Meat Culture Lab grows meat while you sleep: insert a 
 p7_note,Protein, reimagined. Questions about the sample will not be answered.
 cover_sub,Operating handbook for the Nährwerk AG Food Printer and its ZuFeSa cubes
 cover_note,Property of Nährwerk AG. Unauthorised enjoyment is prohibited.
-repBottleChance,Nutrient bottle weight
-repBottleChanceTip,"Weight of each 2 l nutrient bottle (sugar, protein, fat, minerals) in the Nährwerk AG representative's stock: each visit draws a few items by weight. 0 means never. The Food Printer and the ZuFeSa Handbook come on every visit."
-repJugChance,Nutrient jug weight
-repJugChanceTip,"Weight of each 6 l nutrient jug in the representative's stock. 0 means never."
 repPriceSugar,Sugar price (credits per litre)
 repPriceProtein,Protein price (credits per litre)
 repPriceFat,Fat price (credits per litre)
 repPriceMineral,Minerals price (credits per litre)
-repPriceTip,"What the nutrient in the representative's bottles and jugs is worth, on top of the game's water price. Contamination does not count. The container is valued normally again once its contents change."
+repPriceTip,"What 1 l of this nutrient is worth in a Lab Pure nutrient block (2 l per block). Lower purity grades are worth less, on the game's usual chemical scale."
 contaminationChance,Contamination chance (%)
-contaminationChanceTip,"Chance that a nutrient bottle or jug from the representative is contaminated at all. Contamination works like vanilla dirty water: organic waste, microbes, physical and chemical contaminant, minerals and heavy metal in vanilla proportions, plus microplastic and debris. Light (2-6 %, mixed like base water) unless it rolls heavy or bad."
+contaminationChanceTip,"Chance that a nutrient block from the representative is contaminated at all. Contamination works like vanilla dirty water: organic waste, microbes, physical and chemical contaminant, minerals and heavy metal in vanilla proportions, plus microplastic and debris. Light (2-6 %, mixed like base water) unless it rolls heavy or bad."
 contaminationHeavyChance,Heavy contamination chance (%)
-contaminationHeavyChanceTip,"Of the contaminated containers: chance of heavy contamination, 6-15 % mixed like rust water."
+contaminationHeavyChanceTip,"Of the contaminated blocks: chance of heavy contamination, 6-15 % mixed like rust water."
 contaminationBadChance,Bad batch chance (%)
-contaminationBadChanceTip,"Of the contaminated containers: chance of a bad batch, 15-30 % mixed like gutterflow. Checked before heavy; together with heavy at most 100."
+contaminationBadChanceTip,"Of the contaminated blocks: chance of a bad batch, 15-30 % mixed like gutterflow. Checked before heavy; together with heavy at most 100."
+uiRecipe,Recipe: {0}
+recipe0,ZuFeSa
+recipe1,Keto (FeSa)
+uiMixAlcohol,Protein {0}%  Carbs {1}%  Fat {2}%  Salt {3}%  Trash {4}%  Alcohol {5}%
+ketoCubeName,Keto Cube
+ketoCubeDesc,"A printed lump for the carb-conscious: two thirds protein and fat, one third salt, no sugar at all (FeSa purity law, the keto edition of ZuFeSa)."
+ketoCubeFlavor,"Nährwerk AG took the Zucker out of ZuFeSa and kept everything that matters. Still one third salt."
+ketoCubeFlavorGourmet,"Hand-printed organic Keto Cubes for the discerning ketogenic diner. Doctors are divided; the salt is not."
+alcoholTier1,Alcohol infused - Mild
+alcoholTier2,Alcohol infused - Medium
+alcoholTier3,Alcohol infused - Strong
+ketoDiet1,Ketogenic Diet I
+ketoDiet2,Ketogenic Diet II
+ketoDiet3,Ketogenic Diet III
+repBlockWeight,Nutrient block weight
+repBlockWeightTip,"Weight of each nutrient block (sugar, protein, fat, minerals) in the Nährwerk AG representative's stock: each visit draws a few items by weight. 0 means never. The Food Printer and the ZuFeSa Handbook come on every visit."
+blockSugarName,Sugar Block
+blockProteinName,Protein Block
+blockFatName,Fat Block
+blockMineralName,Mineral Block
+blockDesc,"Two litres of a single printer nutrient, pressed solid. Use it on a liquid container, such as a Food Printer tank, to dissolve it; a container without enough room loses some of what it held. A Chem Finisher presses new blocks from 2 l of the dry nutrient. Sugar, protein and fat blocks are food and can be fed to animals; protein counts as meat. Its impurities go into an animal feeder as trash feed."
+blockSugarFlavor,"Nährwerk AG: a whole day's sweetness, squared away."
+blockProteinFlavor,"Nährwerk AG: protein you can build on. We checked."
+blockFatFlavor,"Nährwerk AG: a reserve for lean times. Keep away from radiators."
+blockMineralFlavor,"Nährwerk AG: everything your water forgot to bring."

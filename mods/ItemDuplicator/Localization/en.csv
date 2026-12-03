@@ -1,11 +1,11 @@
 opt_factor,Cost per value
-opt_factor_tip,Energy charged per point of item value for items up to the threshold. 2 means a copy costs twice the item's value.
+opt_factor_tip,Energy charged per point of item value for items up to the threshold. 2 means a copy costs twice the item's value. 0 makes copying free.
 opt_threshold,Steep scaling starts at value
 opt_threshold_tip,Items worth more than this cost much more to copy. Below it the cost is simply value times the cost factor.
 opt_exp,Steepness above threshold
 opt_exp_tip,How fast the cost grows once an item is worth more than the threshold. 1 keeps it linear; 2 is the default; higher values make valuable items extremely expensive to copy.
 opt_smuggler,Hypertech Smuggler stock chance (%)
-opt_smuggler_tip,Share of Hypertech Smuggler visits that offer the Duplicator. 0 means never. Even at 100 it is offered at most once per visit.
+opt_smuggler_tip,Share of Hypertech Smuggler visits that offer the Duplicator. Even at 100 it is offered at most once per visit.
 machine_name,Duplicator
 machine_desc,Place an item inside to produce an exact copy, including everything it contains. Energy cost scales with the item's value.
 label_input,Original

@@ -11,6 +11,8 @@ namespace FoodPrinter
     /// Order: power (battery slot, owner rule: always first), sugar, protein, fat, minerals, control, output
     /// (control before output and the control column laid out like the Nutrient Bar Dispenser's, owner 2026-11-27),
     /// then the note slot for the quick guide (appended in 1.1.0, so printers saved with 1.0.0 still load).
+    /// With Nutrient Bars Diet Expansion the control column also has a recipe switch, ZuFeSa or Keto (owner,
+    /// 2026-12-03); it is a button inside the control panel, not a panel, so the save order is unchanged.
     /// </summary>
     internal static class PrinterMachine
     {
@@ -20,12 +22,17 @@ namespace FoodPrinter
         // Machine settings, kept in the machine's own tags so they survive saving (restored in onLoaded).
         private const string UnitsTag = "FOODPRINTER_UNITS_INT";   // volume in 150 ml steps
         private const string UtilTag = "FOODPRINTER_UTIL_INT";
+        private const string RecipeTag = "foodPrinterRecipe";      // Nutrition.Recipe; Keto only with Diet Expansion
         private const int DefaultUnits = 1;
 
         private static MachineryText Text() => new MachineryText("", 6, HorizontalAlignmentOptions.Center, false);
 
         public static int Units(GameItem machine) => Nutrition.ClampUnits(ReadInt(machine, UnitsTag, DefaultUnits));
         public static int Util(GameItem machine) => Nutrition.ClampUtil(ReadInt(machine, UtilTag, Nutrition.UtilDefault));
+
+        /// <summary>The recipe to print: Keto only while Diet Expansion is on (a saved switch falls back to ZuFeSa).</summary>
+        public static Nutrition.Recipe Recipe(GameItem machine)
+            => DietExpansion.On ? Nutrition.ClampRecipe(ReadInt(machine, RecipeTag, 0)) : Nutrition.Recipe.ZuFeSa;
 
         public static string TooltipLine(GameItem machine)
             => L("tip_next", Nutrition.Ml(Nutrition.CubeUl(Units(machine))), Util(machine));
@@ -69,12 +76,16 @@ namespace FoodPrinter
             var energyText = Text();
             var statusText = Text();
             var button = new MachineryButton(L("ui_print"), null, -1, -1).SetFillWidth(true);
+            // Recipe switch (Diet Expansion only). Read when the window is built; Diet Expansion cannot be turned on
+            // or off without a restart.
+            bool diet = DietExpansion.On;
+            var recipeButton = diet ? new MachineryButton(L("uiRecipe", L("recipe0")), null, -1, -1).SetFillWidth(true) : null;
             // Same order as the dispenser's control column: contents first (slush / macros / balance), then the
             // Utilization and size sliders, the next product, the action button, and the status line last.
-            var controls = MachineryStack.Vertical(new PixelElement[]
-            {
-                usesText, mixText, balanceText, utilText, utilSlider, sizeText, sizeSlider, cubeText, energyText, button, statusText,
-            });
+            var column = new List<PixelElement> { usesText, mixText, balanceText };
+            if (recipeButton != null) column.Add(recipeButton);
+            column.AddRange(new PixelElement[] { utilText, utilSlider, sizeText, sizeSlider, cubeText, energyText, button, statusText });
+            var controls = MachineryStack.Vertical(column.ToArray());
 
             var window = MachineHelper.CreateMachineryWindow(true, new[]
             {
@@ -111,13 +122,17 @@ namespace FoodPrinter
                 try
                 {
                     int units = Units(machine), util = Util(machine);
-                    var p = Plan(units, util, Tanks());
+                    var recipe = Recipe(machine);
+                    var p = Plan(units, util, recipe, Tanks());
                     var m = p.Makeup;
+                    recipeButton?.SetText(L("uiRecipe", L("recipe" + (int)recipe)));
                     sizeText.SetText(L("ui_size", Nutrition.Ml(Nutrition.CubeUl(units)), Nutrition.SideFor(units)));
                     utilText.SetText(L("ui_util", util));
                     usesText.SetText(L("ui_uses", Nutrition.Ml(p.Drawn[0]), Nutrition.Ml(p.Drawn[1]), Nutrition.Ml(p.Drawn[2]), Nutrition.Ml(p.Drawn[3])));
                     cubeText.SetText(L("ui_cube", m.Kcal, Cubes.GradeName(m.Grade)));
-                    mixText.SetText(L("ui_mix", m.ProteinPct, m.CarbsPct, m.FatPct, m.SaltBp / 100, Nutrition.Pct(m.TrashBp)));
+                    mixText.SetText(m.Diet
+                        ? L("uiMixAlcohol", m.ProteinPct, m.CarbsPct, m.FatPct, m.SaltBp / 100, Nutrition.Pct(m.TrashBp), m.AlcoholPct)
+                        : L("ui_mix", m.ProteinPct, m.CarbsPct, m.FatPct, m.SaltBp / 100, Nutrition.Pct(m.TrashBp)));
                     balanceText.SetText(L("ui_balance", L("balance_" + m.PurityBand), L("balance_" + m.NutrientBand)));
                     energyText.SetText(p.Energy > 0 ? L("ui_energy", p.Energy) : L("ui_energy_free"));
                     SetDeclaredPower(machine, Math.Max(0, p.Energy));
@@ -128,6 +143,12 @@ namespace FoodPrinter
             void Changed() { statusText.SetText(""); Refresh(); }
 
             sizeSlider.onChanged = v => { WriteInt(machine, UnitsTag, Nutrition.ClampUnits((int)Math.Round(v))); Changed(); };
+            recipeButton?.SetCallback(() =>
+            {
+                var next = Recipe(machine) == Nutrition.Recipe.Keto ? Nutrition.Recipe.ZuFeSa : Nutrition.Recipe.Keto;
+                WriteInt(machine, RecipeTag, (int)next);
+                Changed();
+            });
             utilSlider.onChanged = v => { WriteInt(machine, UtilTag, Nutrition.ClampUtil((int)Math.Round(v))); Changed(); };
             foreach (var tank in tanks)
             {
@@ -146,7 +167,7 @@ namespace FoodPrinter
 
             button.SetCallback(() =>
             {
-                TryPrint(Units(machine), Util(machine), Tanks(), battery.childItem, output, out string statusKey, out object[] args);
+                TryPrint(Units(machine), Util(machine), Recipe(machine), Tanks(), battery.childItem, output, out string statusKey, out object[] args);
                 statusText.SetText(L(statusKey, args));
                 Refresh();
             });
@@ -176,24 +197,25 @@ namespace FoodPrinter
             public int Energy;
         }
 
-        private static Preview Plan(int units, int util, GameItem[] tanks)
+        private static Preview Plan(int units, int util, Nutrition.Recipe recipe, GameItem[] tanks)
         {
             units = Nutrition.ClampUnits(units);
             util = Nutrition.ClampUtil(util);
             var p = new Preview
             {
-                Drawn = Nutrition.DrawnUl(units, util),
+                Drawn = Nutrition.DrawnUl(units, util, recipe),
                 Contents = new Dictionary<string, long>(),
                 Energy = Nutrition.EnergyCost(units, FoodPrinterMod.EnergyPerLitre.Value),
             };
-            var kept = Nutrition.KeptUl(units);
+            var kept = Nutrition.KeptUl(units, recipe);
             for (int t = 0; t < Nutrition.TankCount; t++)
             {
+                if (p.Drawn[t] <= 0) continue;                 // a Keto Cube takes nothing from the sugar tank
                 long volume = GameBridge.Volume(GameBridge.Parts(tanks[t]));
                 if (p.ShortTank < 0 && volume < p.Drawn[t]) p.ShortTank = t;
                 GameBridge.Slice(tanks[t], p.Drawn[t], kept[t], p.Contents, false);
             }
-            p.Makeup = Nutrition.Analyse(p.Contents, util);
+            p.Makeup = Nutrition.Analyse(p.Contents, util, recipe, DietExpansion.On);
             return p;
         }
 
@@ -202,14 +224,14 @@ namespace FoodPrinter
         /// liquids and energy are only drawn once the cube is in the output.
         /// Returns a localization key and its arguments for the status line.
         /// </summary>
-        private static bool TryPrint(int units, int util, GameItem[] tanks, GameItem battery, GameGridInventory output,
-            out string statusKey, out object[] args)
+        private static bool TryPrint(int units, int util, Nutrition.Recipe recipe, GameItem[] tanks, GameItem battery,
+            GameGridInventory output, out string statusKey, out object[] args)
         {
             args = Array.Empty<object>();
             units = Nutrition.ClampUnits(units);
             util = Nutrition.ClampUtil(util);
 
-            var plan = Plan(units, util, tanks);
+            var plan = Plan(units, util, recipe, tanks);
             if (plan.ShortTank >= 0)
             {
                 statusKey = "ui_short_" + plan.ShortTank; // ui_short_0 sugar, _1 protein, _2 fat, _3 minerals
@@ -222,17 +244,17 @@ namespace FoodPrinter
             if (!GameBridge.CanAfford(battery, plan.Energy)) { statusKey = "ui_no_energy"; args = new object[] { plan.Energy }; return false; }
 
             GameItem cube;
-            try { cube = DirectoryMaster.Item(Cubes.IdFor(Nutrition.SideFor(units)), true); }   // smallest cube that holds it
+            try { cube = DirectoryMaster.Item(Cubes.IdFor(Nutrition.SideFor(units), recipe), true); }   // smallest cube that holds it
             catch (Exception e) { UnityEngine.Debug.LogWarning("[FoodPrinter] could not create a cube: " + e); cube = null; }
             if (cube == null) { statusKey = "ui_failed"; return false; }
             if (!PlaceInOutput(output, cube)) { statusKey = "ui_no_space"; return false; }
 
             // Placed: take the slices from the four tanks (the surplus of lower utilisation is wasted) and fill the cube.
             var contents = new Dictionary<string, long>();
-            var kept = Nutrition.KeptUl(units);
+            var kept = Nutrition.KeptUl(units, recipe);
             for (int t = 0; t < Nutrition.TankCount; t++)
-                GameBridge.Slice(tanks[t], plan.Drawn[t], kept[t], contents, true);
-            var makeup = Nutrition.Analyse(contents, util);
+                if (plan.Drawn[t] > 0) GameBridge.Slice(tanks[t], plan.Drawn[t], kept[t], contents, true);
+            var makeup = Nutrition.Analyse(contents, util, recipe, DietExpansion.On);
             GameBridge.RunSafe(() => { Cubes.Configure(cube, units, contents, makeup); cube.Validate(); }, "fill cube");
             GameBridge.Pay(battery, plan.Energy);
             var audio = AudioManager.Instance;

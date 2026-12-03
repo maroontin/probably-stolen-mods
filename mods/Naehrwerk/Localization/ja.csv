@@ -20,5 +20,8 @@ repCooldown2,{0} 日後に改めてお電話ください。
 repName,Nährwerk AG 営業担当
 rep1,Nährwerk AG です。お呼びいただいたので、参りました。
 rep2,本日の品揃えはテーブルの上です。カタログ価格です。Nährwerk AG は値引き交渉には応じません。
-optRepRolls,訪問ごとの抽選数
-optRepRollsTip,Nährwerk AG の担当者が訪問ごとに、重みに応じて品揃えから選ぶ商品の数（重みは各マシン MOD が設定します）。マシンとそのマニュアルは毎回必ず持ってきます。
+optRepRolls,訪問ごとの平均商品数
+optRepRollsTip,Nährwerk AG の担当者が平均的な訪問で、重みに応じて品揃えから選ぶ商品の数（重みは各マシン MOD が設定します）。訪問によって少し多かったり少なかったりします。0 なら選びません。マシンとそのマニュアルは毎回必ず持ってきます。
+optRepRollsSpread,たいてい {0}〜{1}、範囲 {2}〜{3}
+optRepRollsAlways,常に {0}
+optRepRollsNone,マシンとマニュアルのみ

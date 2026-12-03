@@ -20,5 +20,8 @@ repCooldown2,Veuillez rappeler dans {0} jour(s).
 repName,Représentant de Nährwerk AG
 rep1,"Nährwerk AG. Vous avez appelé, nous sommes venus."
 rep2,La sélection du jour est sur votre table. Prix catalogue. Nährwerk AG ne marchande pas.
-optRepRolls,Articles tirés par visite
-optRepRollsTip,"Nombre d'articles que le représentant de Nährwerk AG tire au sort dans le stock à chaque visite, selon leur poids (fixé par les mods de machines). Les machines et leurs manuels sont apportés à chaque visite, quoi qu'il arrive."
+optRepRolls,Articles par visite en moyenne
+optRepRollsTip,"Nombre d'articles que le représentant de Nährwerk AG tire au sort dans le stock lors d'une visite moyenne, selon leur poids (fixé par les mods de machines). Certaines visites en apportent un peu plus, d'autres un peu moins. 0 = aucun : les machines et leurs manuels sont tout de même apportés à chaque visite."
+optRepRollsSpread,"le plus souvent {0} à {1}, de {2} à {3}"
+optRepRollsAlways,toujours {0}
+optRepRollsNone,machines et manuels seulement

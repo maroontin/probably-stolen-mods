@@ -19,12 +19,16 @@ namespace FoodPrinter
     ///   poison (level 2) gives 2. Caffeine is legal. In the game every euphoric liquid is a controlled one.
     /// A bar is 250-1000 kcal; a cube can be far bigger, so label strength (caffeine, euphoria, poison) is measured
     /// per 500 kcal of cube. Contraband goes by the absolute amount: any real dose is illegal.
+    /// With Nutrient Bars Diet Expansion (DietExpansion) two more labels, also information only: Alcohol infusion
+    /// (Strong makes the cube a Substance) and Ketogenic Diet (a Keto Cube with it is a Medical item).
     /// </summary>
     internal static class Substances
     {
         public const string CaffeineLabel = "foodprinter_caffeine";
         public const string EuphoriaLabel = "foodprinter_euphoria";
         public const string PoisonLabel = "foodprinter_poison";
+        public const string AlcoholLabel = "foodPrinterAlcohol";
+        public const string KetoDietLabel = "foodPrinterKetoDiet";
 
         private static readonly int[] CaffeineUl = { 1000, 2000, 4000 };
         private static readonly int[] EuphoriaScores = { 750, 1000, 1600, 2200 };
@@ -43,7 +47,7 @@ namespace FoodPrinter
 
         private static int ToxicLevel(double score) => score >= 1000 ? 2 : (score >= 750 ? 1 : 0);
 
-        public static void Apply(GameItem cube, Dictionary<string, long> contents, int kcal)
+        public static void Apply(GameItem cube, Dictionary<string, long> contents, int kcal, Nutrition.Makeup makeup)
         {
             double euphoria = 0, lethality = 0; long caffeine = 0;
             int contraband = 0;
@@ -70,21 +74,28 @@ namespace FoodPrinter
             cube.RemoveItemFeatureByID(CaffeineLabel);
             cube.RemoveItemFeatureByID(EuphoriaLabel);
             cube.RemoveItemFeatureByID(PoisonLabel);
+            cube.RemoveItemFeatureByID(AlcoholLabel);
+            cube.RemoveItemFeatureByID(KetoDietLabel);
 
             if (caffeineLevel > 0)
                 AddLabel(cube, CaffeineLabel, L("caffeine_" + caffeineLevel));
+
+            int alcoholTier = makeup?.AlcoholTier ?? 0;
+            if (alcoholTier > 0) AddLabel(cube, AlcoholLabel, L("alcoholTier" + alcoholTier), DietExpansion.AlcoholValue(alcoholTier));
 
             if (euphoriaLevel > 0)
             {
                 AddLabel(cube, EuphoriaLabel, EuphoriaName(euphoriaLevel));
                 cube.SetGameItemType("NARCOTIC");
-                cube.SetGameItemType("SUBSTANCE");
             }
-            else
-            {
-                cube.RemoveGameItemType("NARCOTIC");
-                cube.RemoveGameItemType("SUBSTANCE");
-            }
+            else cube.RemoveGameItemType("NARCOTIC");
+            if (euphoriaLevel > 0 || alcoholTier >= 3) cube.SetGameItemType("SUBSTANCE");
+            else cube.RemoveGameItemType("SUBSTANCE");
+
+            int ketoTier = makeup?.KetoTier ?? 0;
+            if (ketoTier > 0) AddLabel(cube, KetoDietLabel, L("ketoDiet" + ketoTier), DietExpansion.KetoValue(ketoTier));
+            if (ketoTier > 0 && makeup.Recipe == Nutrition.Recipe.Keto) cube.SetGameItemType("MEDICAL");
+            else cube.RemoveGameItemType("MEDICAL");
 
             if (toxicLevel > 0)
             {
@@ -109,8 +120,10 @@ namespace FoodPrinter
             }
         }
 
-        /// <summary>An information-only label, built like the dispenser's Bars.AddLabel but with no value modifier.</summary>
-        private static void AddLabel(GameItem cube, string id, string name)
+        /// <summary>A label built like the dispenser's Bars.AddLabel. percent 0 = information only (Food Cubes' labels,
+        /// owner 2026-11-28); otherwise the game lists "(value +N%)" and applies it to the base value, like the grade
+        /// label (Cubes.SetQualityLabel). The Diet Expansion labels (alcohol, Ketogenic Diet) carry its values.</summary>
+        private static void AddLabel(GameItem cube, string id, string name, int percent = 0)
         {
             if (string.IsNullOrEmpty(name)) return;
             var label = new ItemFeature(ItemFeature.FeatureType.Normale);
@@ -120,6 +133,11 @@ namespace FoodPrinter
             label.SetPublicDisplay(name);
             label.SetActualDisplay(name);
             label.isFeatureMatch = true;
+            if (percent != 0)
+            {
+                label.SetValueModifier(percent);
+                label.SetPreExposedValueMod(percent, true);
+            }
             cube.AddItemFeature(label);
         }
     }

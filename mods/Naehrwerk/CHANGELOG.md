@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-03
+
+### Changed
+- Translations updated for the new and changed texts (machine generated, like the others).
+- The representative no longer brings exactly the set number of items: the setting is now the average. Most visits bring about that many, some a little more or less. The settings window shows the spread next to the value. Setting it to 0 means the representative only brings the machines and their manuals.
+- Settings: every slider now goes from a tenth to five times its default (an uneven default such as 22 is rounded to 20 first, so 2 to 100). Counts and prices never go below 1, chances stop at 100 %. Settings outside the new range are moved to the nearest end.
+
+### Fixed
+- The sliders in the mod settings now show their current value, and have − and + buttons for small adjustments.
+
 ## [1.1.0] - 2026-12-01
 
 ### Changed

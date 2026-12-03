@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-03
+
+### Added
+- Nutrient blocks: sugar, protein, fat and mineral blocks, each 2 l of one printer nutrient pressed to the size of a metal ingot. Make them in the Chem Finisher from 2 l of the dry nutrient; use one on a liquid container, such as a Food Printer tank, to dissolve it, or put it through the Blender. Like other chemicals they get a purity grade: a Lab Pure block is worth the nutrient's price per litre times 2, lower grades less.
+- Sugar, protein and fat blocks are food: they show their calories (12,000 / 10,000 / 16,000 kcal when pure), sell as food and can be fed to animals through the Feed Dispenser. The protein block counts as meat. Like other dirty food, a block's contaminants count as trash feed in the Feed Dispenser (the Nutrient Bar Dispenser's diet rules).
+- Optional support for Nutrient Bars Diet Expansion (BLKCandy). While it is installed, cubes follow its rules the way its bars do:
+  - Alcohol has 5 kcal per ml and counts for a cube's calories and macro balance. Cubes with alcohol get an "Alcohol infused" label (Mild from 1.5 % of the calories, Medium from 3.5 %, Strong from 5.5 %); Strong makes the cube a Substance.
+  - Cubes with very few carbs get a "Ketogenic Diet" label (I up to 5.5 % of the calories from carbs, II up to 3.5 %, III up to 1.5 %).
+  - Cubes with at least 28.5 % protein and 24.5 % fat by calories, or half their calories from liquid meat, count as meat for animal feed.
+  - The Food Printer gets a recipe switch: ZuFeSa or Keto. Keto Cubes follow the FeSa purity law (two thirds protein and fat, one third salt, no sugar; the sugar tank is not used) and the macro balance 25 % protein, 75 % fat. A Keto Cube with a Ketogenic Diet label is a Medical item, and Deluxe and Gourmet Keto Cubes are Treats, like Diet Expansion's Keto Bars. Keto Cubes have their own look.
+  - Like Food Cubes' other labels, these are for information only and do not change a cube's value.
+  Without Diet Expansion nothing changes; saved Keto Cubes still load, and a printer set to Keto prints ZuFeSas again.
+
+### Changed
+- Translations updated for the new and changed texts (machine generated, like the others).
+- With Nutrient Bars Diet Expansion, its labels now raise a cube's value like on its bars: Ketogenic Diet +28 / +55 / +82 % (Diet I / II / III), alcohol infusion +10 / +19 / +28 % (Mild / Medium / Strong).
+- The Nährwerk AG representative now brings nutrient blocks instead of 2 l bottles and 6 l jugs. Bottles and jugs you already have keep working. The two bottle and jug weights in the settings are replaced by one block weight.
+- Settings: every slider now goes from a tenth to five times its default (an uneven default such as 22 is rounded to 20 first, so 2 to 100). Counts and prices never go below 1, chances stop at 100 %. Settings outside the new range are moved to the nearest end. Stock weights and printing power still go down to 0 (not in the stock, free).
+
+### Fixed
+- The sliders in the mod settings now show their current value, and have − and + buttons for small adjustments.
+
 ## [2.2.0] - 2026-12-01
 
 ### Changed

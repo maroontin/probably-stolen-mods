@@ -29,7 +29,7 @@ namespace Naehrwerk
         {
             var cfg = ModHelper.GetConfig(ModId);
             // Labels are lazy: GetLocalized is not safe in Init.
-            RepRolls = cfg.Define("repRolls", 6, "Nährwerk representative", () => L("optRepRolls"), 0, 20, () => L("optRepRollsTip"));
+            RepRolls = cfg.Define("repRolls", 6, "Nährwerk representative", () => L("optRepRolls"), 0, 30, () => L("optRepRollsTip"));   // 0 (machines and manuals only) to 5x
         }
 
         public void OnEnable()
@@ -37,6 +37,7 @@ namespace Naehrwerk
             if (InGame) RegisterUpgrade();          // in the main menu PlayerStore cannot be built yet (NRE in its ctor)
             ModHook.OnGameLoadedInit += RegisterUpgrade;
             ModHook.OnDifficultyApplied += RegisterUpgradeForNewGame;
+            SettingsSliders.Notes["repRolls"] = v => Representative.HaulNote((int)Math.Round(v));   // the haul's spread next to the value
             Representative.Enable();
             Representative.RegisterTables();        // before the machine mods (this mod is their prerequisite) add entries
             // Developer-only (F9 dev menu, needs dev.txt), like the dispenser's Waste Management entries.

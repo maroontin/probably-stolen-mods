@@ -3,7 +3,7 @@
   <ID>itemDuplicator</ID>
   <Name>Item Duplicator</Name>
   <Author>Dezimal</Author>
-  <ModVersion>1.2.0</ModVersion>
+  <ModVersion>1.2.1</ModVersion>
   <Description>Adds an endgame machine that makes exact copies of an item, contents included, for an energy cost that grows with its value. Sold occasionally by the Hypertech Smuggler.</Description>
   <GameVersions>
     <Version>1.0-1.*</Version>

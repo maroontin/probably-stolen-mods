@@ -20,5 +20,8 @@ repCooldown2,"Por favor, ligue novamente em {0} dia(s)."
 repName,Representante da Nährwerk AG
 rep1,Nährwerk AG. O senhor ligou; nós viemos.
 rep2,A seleção de hoje está na sua mesa. Preços de tabela. A Nährwerk AG não pechincha.
-optRepRolls,Itens sorteados por visita
-optRepRollsTip,"Quantos itens o representante da Nährwerk AG sorteia do catálogo a cada visita, de acordo com o peso (os mods de máquinas definem os pesos). As máquinas e seus manuais vêm em todas as visitas de qualquer forma."
+optRepRolls,Itens por visita em média
+optRepRollsTip,"Quantos itens o representante da Nährwerk AG sorteia do catálogo numa visita média, de acordo com o peso (os mods de máquinas definem os pesos). Algumas visitas trazem um pouco mais, outras um pouco menos. 0 significa nenhum: as máquinas e seus manuais continuam vindo em todas as visitas."
+optRepRollsSpread,"geralmente {0} a {1}, faixa de {2} a {3}"
+optRepRollsAlways,sempre {0}
+optRepRollsNone,só máquinas e manuais

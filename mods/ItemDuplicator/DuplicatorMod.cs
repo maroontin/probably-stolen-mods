@@ -19,15 +19,15 @@ namespace ItemDuplicator
             // Defaults: cost = 2x value up to a value of 160, then (value/160)^2 on top (intentionally steep):
             //   value 50 -> 100, 160 -> 320, 350 -> 1,530, 1000 -> 12,500 energy.
             Factor = cfg.Define("cost_factor", 2f, "Energy", () => ModHelper.GetLocalized(ModId, "opt_factor"),
-                0f, 100f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_factor_tip"));
+                0f, 10f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_factor_tip"));          // energy cost: 0 (free) to 5x
             Threshold = cfg.Define("threshold", 160f, "Energy", () => ModHelper.GetLocalized(ModId, "opt_threshold"),
-                1f, 100000f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_threshold_tip"));
+                20f, 1000f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_threshold_tip"));    // 160 -> 200: 0.1x to 5x
             Exponent = cfg.Define("exponent", 2f, "Energy", () => ModHelper.GetLocalized(ModId, "opt_exp"),
-                1f, 4f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_exp_tip"));
+                1f, 10f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_exp_tip"));             // up to 5x; below 1 is not steep
 
             // Share of Hypertech Smuggler visits that offer the Duplicator (it is an occasional endgame stock item).
             SmugglerChance = cfg.Define("smuggler_chance", 20f, "Shop", () => ModHelper.GetLocalized(ModId, "opt_smuggler"),
-                0f, 100f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_smuggler_tip"));
+                2f, 100f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_smuggler_tip"));       // 0.1x, percent
 
             // Item factories are registered when the game builds the mod item directory.
             ModHook.OnModItemDirectoryInit += dir => dir.Add(DuplicatorMachine.ItemId, DuplicatorMachine.Create);

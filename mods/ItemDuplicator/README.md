@@ -2,7 +2,7 @@
 
 ![Item Duplicator](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846821344) · version 1.2.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846821344) · version 1.2.1 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 An endgame machine that makes an exact copy of the item you put into it, including everything the item contains.
 

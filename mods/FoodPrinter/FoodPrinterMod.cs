@@ -36,17 +36,17 @@ namespace FoodPrinter
             // Labels/tooltips are lazy lambdas: GetLocalized is not safe in Init. `section` is plain text.
             // 100 per litre: 1x1 (0.15 l) 15, 2x2 (1.2 l) 120, 3x3 405, 4x4 (9.6 l) 960 - a disposable battery holds ~1000.
             EnergyPerLitre = cfg.Define("energy_per_litre", 100f, "Printing", () => ModHelper.GetLocalized(ModId, "opt_energy"),
-                0f, 1000f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_energy_tip"));
+                0f, 500f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_energy_tip"));         // 0 (free) to 5x
             // Price per ml before the grade. 0.18 = 27 per 150 ml, about what a pure 150 ml (~608 kcal) would be at the
             // dispenser's 22 credits per 500 kcal.
             ValuePer500Kcal = cfg.Define("value_per_500_kcal", 22f, "Printing", () => ModHelper.GetLocalized(ModId, "opt_value"),
-                0f, 10000f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_value_tip"));
+                2f, 100f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_value_tip"));          // 22 -> 20: 0.1x to 5x
             InventorChance = cfg.Define("inventor_chance", 40f, "Shop", () => ModHelper.GetLocalized(ModId, "opt_inventor"),
-                0f, 100f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_inventor_tip"));
+                4f, 100f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_inventor_tip"));       // 0.1x, percent
             // Coarse sieve capacity (owner, 2026-11-28): 400 like the vanilla water filter, i.e. ~300 ml of
             // Physical Contaminant per fill. Applies to newly made sieves; existing ones keep their saved maximum.
             SieveDurability = cfg.Define("sieve_durability", CoarseSieve.DefaultDurability, "Sieve", () => ModHelper.GetLocalized(ModId, "opt_sieve"),
-                50, 10000, tooltip: () => ModHelper.GetLocalized(ModId, "opt_sieve_tip"));
+                40, 2000, tooltip: () => ModHelper.GetLocalized(ModId, "opt_sieve_tip"));          // 0.1x to 5x
             RepStock.DefineOptions(cfg);                          // what the Nährwerk representative brings
             ModHook.OnModItemDirectoryInit += RegisterItems;
         }
@@ -55,6 +55,8 @@ namespace FoodPrinter
         {
             ModHook.OnPlaceInventorInventoryItemLate += OfferAtInventor;
             ModHook.OnGameLoadedInit += LiquidColors.Apply;
+            ModHook.OnGameLoadedInit += Blocks.AddRecipes;        // the Chem Finisher's nutrient block recipes
+            ModHook.OnDifficultyApplied += AddRecipesForNewGame;
             ModHook.OnCreateTooltipLate += AddTooltip;
             RepStock.Enable();                                    // what the Nährwerk representative brings
             // Developer-only spawn entries (F9 dev menu, needs dev.txt); plain English on purpose.
@@ -64,9 +66,14 @@ namespace FoodPrinter
                 () => SpawnAndPlace(Cubes.IdFor(2), () => ModHelper.SpawnItem(Cubes.IdFor(2))), false);
             ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn ZuFeSa Handbook",
                 () => SpawnAndPlace(HandbookId, CreateHandbook), false);
-            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn nutrient bottles",
-                () => { foreach (var n in new[] { "Sugar", "Protein", "Fat", "Mineral" })
-                            SpawnAndPlace("foodPrinterBottle" + n, () => ItemSpawner.Spawn("foodPrinterBottle" + n)); }, false);
+            // Nutrient blocks, one of each (owner, 2026-12-03; they replace the old bottles entry): pure = 100 % nutrient
+            // (Lab Pure), impure = always contaminated like the representative's (the heavy/bad chances still apply).
+            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn pure nutrient blocks",
+                () => { foreach (var n in Blocks.Nutrients) { string nutrient = n;
+                            SpawnAndPlace(Blocks.ItemId(nutrient), () => Blocks.Spawn(nutrient)); } }, false);
+            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn impure nutrient blocks",
+                () => { foreach (var n in Blocks.Nutrients) { string nutrient = n;
+                            SpawnAndPlace(Blocks.ItemId(nutrient), () => RepStock.CreateBlock(nutrient, true)); } }, false);
             ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Coarse Sieve",
                 () => SpawnAndPlace(CoarseSieve.ItemId, () => ModHelper.SpawnItem(CoarseSieve.ItemId)), false);
         }
@@ -75,6 +82,9 @@ namespace FoodPrinter
         {
             ModHook.OnPlaceInventorInventoryItemLate -= OfferAtInventor;
             ModHook.OnGameLoadedInit -= LiquidColors.Apply;
+            ModHook.OnGameLoadedInit -= Blocks.AddRecipes;
+            ModHook.OnDifficultyApplied -= AddRecipesForNewGame;
+            Blocks.RemoveRecipes();
             LiquidColors.Restore();
             ModHook.OnCreateTooltipLate -= AddTooltip;
             RepStock.Disable();
@@ -109,11 +119,14 @@ namespace FoodPrinter
 
         internal static GameItem CreateHandbook() => Brand(ModHelper.SpawnPaperItem(ModId, HandbookId));
 
+        private static void AddRecipesForNewGame(string difficultyId) => Blocks.AddRecipes();
+
         private static void RegisterItems(ModItemDirectory dir)
         {
             dir.Add(PrinterMachine.ItemId, PrinterMachine.Create);
             dir.Add(CoarseSieve.ItemId, CoarseSieve.Create);
             Cubes.Register(dir);
+            Blocks.Register(dir);                                 // nutrient blocks (Chem Finisher, representative)
         }
 
         // ---------------------------------------------------------------- shop
