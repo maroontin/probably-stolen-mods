@@ -2,7 +2,7 @@
 
 ![Food Cubes - a Nutrient Bars Addon](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) · version 2.3.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) · version 2.3.1 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *Nährwerk AG proudly presents the greatest leap in nutrition since the spoon: the ZuFeSa. Three pure ingredients, perfectly cubed, printed to order. Eat less often. Live more efficiently.*
 
@@ -49,6 +49,7 @@ With [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filed
 - Cubes low in carbs get its Ketogenic Diet label, and the value bonus that comes with it.
 - Cubes rich in protein and fat, or made from liquid meat, count as meat for animal feed.
 - The Food Printer gets a recipe switch: ZuFeSa or Keto. Keto Cubes follow the FeSa purity law: two thirds protein and fat, one third salt, no sugar at all.
+- The ZuFeSa Handbook gets two extra pages with the tables: Keto Cubes, alcohol and meat.
 
 ## Now available: the Meat Culture Lab
 

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-03
+
+### Fixed
+- Translations now actually show: since the last translation update the game read every translated text under a wrong name and fell back to English.
+
 ## [1.1.1] - 2026-12-03
 
 ### Changed

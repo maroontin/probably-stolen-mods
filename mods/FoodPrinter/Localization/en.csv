@@ -1,184 +1,211 @@
-opt_energy,Energy per litre
-opt_energy_tip,Energy drawn from the battery slot per litre of cube (1x1 is 0.15 l, 2x2 1.2 l, 3x3 4.05 l, 4x4 9.6 l). 0 makes printing free.
-opt_value,Value per 500 kcal
-opt_value_tip,Value of a cube per 500 kcal before its quality grade is applied (Gourmet +140% down to Gutter -60%), like Nutrient Bars (22). Calories are not capped.
-opt_inventor,Inventor stock chance (%)
-opt_inventor_tip,Chance per Inventor visit for each offer: the Coarse Sieve once Nutrient Bars are unlocked; the Food Printer with its handbook once Upper Levels Waste Management is unlocked too.
-opt_sieve,Coarse Sieve capacity
-opt_sieve_tip,Durability of a new Coarse Sieve. Physical Contaminant uses 2 per 1.5 ml, so 400 (like the water filter) holds about 300 ml before it clogs. Sieves you already have keep their capacity.
-machine_name,Food Printer
-machine_desc,Prints ZuFeSa cubes. Mixes its four tanks in fixed amounts whatever they hold: Sugar, Protein and Fat in the Ideal ratio, and as much Minerals as Sugar. Calories come from what is inside and set the price; the purity law (one third each of sugar, protein and fat, salt) sets the grade first, the macros second. Lower Utilization wastes material for a better grade.
-machine_flavor,Pure ingredients in, the ZuFeSa purity law out. Sugar, fat and salt, the holy trinity of Nährwerk AG.
-label_sugar,Sugar
-label_protein,Protein
-label_fat,Fat
-label_minerals,Minerals
-label_output,Output
-label_control,Control
-ui_print,Print
-ui_size,Volume: {0} ml ({1}x{1} cube)
-ui_util,Utilization: {0}%
-ui_uses,Uses ml: Sugar {0}  Protein {1}  Fat {2}  Minerals {3}
-ui_cube,Next cube: {0} kcal  {1}
-ui_mix,Protein {0}%  Carbs {1}%  Fat {2}%  Salt {3}%  Trash {4}%
-ui_balance,Purity law: {0}, Macros: {1}
-balance_0,Ideal
-balance_1,Rounded
-balance_2,Uneven
-balance_3,Lopsided
-balance_4,One-sided
-ui_energy,Energy: {0}
-ui_energy_free,Energy: none
-ui_done,Printed a {0} kcal ZuFeSa ({1}).
-ui_short_0,The Sugar tank needs {0} ml.
-ui_short_1,The Protein tank needs {0} ml.
-ui_short_2,The Fat tank needs {0} ml.
-ui_short_3,The Minerals tank needs {0} ml.
-ui_no_food,There is nothing edible in the tanks.
-ui_no_battery,Insert a power source.
-ui_no_energy,Not enough energy: needs {0}.
-ui_no_space,No room in the output.
-ui_failed,The cube could not be printed.
-cube_name,ZuFeSa Cube
-cube_desc,An industrially printed lump of only the best the food industry has to offer: one third sugar, one third protein and fat, one third salt (ZuFeSa purity law).
-cube_flavor,Invented by Nährwerk AG. The small print warns that ZuFeSas can shorten your life considerably. The large print says they are worth every bite.
-cube_flavor_gourmet,New: hand-printed organic ZuFeSas, for everyone who eats consciously and sustainably. Still one third salt.
-tip_next,Next cube: {0} ml at {1}% Utilization
-grade_trash,Trash Grade
-grade_0,Gutter Grade
-grade_1,Slop Grade
-grade_2,Mid Grade
-grade_3,Select Grade
-grade_4,Premium Grade
-grade_5,Deluxe Grade
-grade_6,Gourmet Grade
-caffeine_1,Caffeine: Mild
-caffeine_2,Caffeine: Strong
-caffeine_3,Caffeine: Extreme
-book_name,ZuFeSa Handbook
-book_desc,Nährwerk AG's handbook for the Food Printer: the purity law, filling the tanks, cube sizes and quality grades.
-p1_title,1. Quick Start
-p1_lead,ZuFeSa cubes are printed from four tanks: Sugar, Protein, Fat and Minerals.
+opt_energy,"Energy per litre"
+opt_energy_tip,"Energy drawn from the battery slot per litre of cube (1x1 is 0.15 l, 2x2 1.2 l, 3x3 4.05 l, 4x4 9.6 l). 0 makes printing free."
+opt_value,"Value per 500 kcal"
+opt_value_tip,"Value of a cube per 500 kcal before its quality grade is applied (Gourmet +140% down to Gutter -60%), like Nutrient Bars (22). Calories are not capped."
+opt_inventor,"Inventor stock chance (%)"
+opt_inventor_tip,"Chance per Inventor visit for each offer: the Coarse Sieve once Nutrient Bars are unlocked; the Food Printer with its handbook once Upper Levels Waste Management is unlocked too."
+opt_sieve,"Coarse Sieve capacity"
+opt_sieve_tip,"Durability of a new Coarse Sieve. Physical Contaminant uses 2 per 1.5 ml, so 400 (like the water filter) holds about 300 ml before it clogs. Sieves you already have keep their capacity."
+machine_name,"Food Printer"
+machine_desc,"Prints ZuFeSa cubes. Mixes its four tanks in fixed amounts whatever they hold: Sugar, Protein and Fat in the Ideal ratio, and as much Minerals as Sugar. Calories come from what is inside and set the price; the purity law (one third each of sugar, protein and fat, salt) sets the grade first, the macros second. Lower Utilization wastes material for a better grade."
+machine_flavor,"Pure ingredients in, the ZuFeSa purity law out. Sugar, fat and salt, the holy trinity of Nährwerk AG."
+label_sugar,"Sugar"
+label_protein,"Protein"
+label_fat,"Fat"
+label_minerals,"Minerals"
+label_output,"Output"
+label_control,"Control"
+ui_print,"Print"
+ui_size,"Volume: {0} ml ({1}x{1} cube)"
+ui_util,"Utilization: {0}%"
+ui_uses,"Uses ml: Sugar {0}  Protein {1}  Fat {2}  Minerals {3}"
+ui_cube,"Next cube: {0} kcal  {1}"
+ui_mix,"Protein {0}%  Carbs {1}%  Fat {2}%  Salt {3}%  Trash {4}%"
+ui_balance,"Purity law: {0}, Macros: {1}"
+balance_0,"Ideal"
+balance_1,"Rounded"
+balance_2,"Uneven"
+balance_3,"Lopsided"
+balance_4,"One-sided"
+ui_energy,"Energy: {0}"
+ui_energy_free,"Energy: none"
+ui_done,"Printed a {0} kcal ZuFeSa ({1})."
+ui_short_0,"The Sugar tank needs {0} ml."
+ui_short_1,"The Protein tank needs {0} ml."
+ui_short_2,"The Fat tank needs {0} ml."
+ui_short_3,"The Minerals tank needs {0} ml."
+ui_no_food,"There is nothing edible in the tanks."
+ui_no_battery,"Insert a power source."
+ui_no_energy,"Not enough energy: needs {0}."
+ui_no_space,"No room in the output."
+ui_failed,"The cube could not be printed."
+cube_name,"ZuFeSa Cube"
+cube_desc,"An industrially printed lump of only the best the food industry has to offer: one third sugar, one third protein and fat, one third salt (ZuFeSa purity law)."
+cube_flavor,"Invented by Nährwerk AG. The small print warns that ZuFeSas can shorten your life considerably. The large print says they are worth every bite."
+cube_flavor_gourmet,"New: hand-printed organic ZuFeSas, for everyone who eats consciously and sustainably. Still one third salt."
+tip_next,"Next cube: {0} ml at {1}% Utilization"
+grade_trash,"Trash Grade"
+grade_0,"Gutter Grade"
+grade_1,"Slop Grade"
+grade_2,"Mid Grade"
+grade_3,"Select Grade"
+grade_4,"Premium Grade"
+grade_5,"Deluxe Grade"
+grade_6,"Gourmet Grade"
+caffeine_1,"Caffeine: Mild"
+caffeine_2,"Caffeine: Strong"
+caffeine_3,"Caffeine: Extreme"
+book_name,"ZuFeSa Handbook"
+book_desc,"Nährwerk AG's handbook for the Food Printer: the purity law, filling the tanks, cube sizes and quality grades."
+p1_title,"1. Quick Start"
+p1_lead,"ZuFeSa cubes are printed from four tanks: Sugar, Protein, Fat and Minerals."
 p1_fluff,"Nährwerk AG proudly presents the greatest leap in nutrition since the spoon: the ZuFeSa. Three pure ingredients, perfectly cubed, printed to order. Eat less often. Live more efficiently."
 p1_body,"1. Put a liquid container into each of the four tank slots.\n2. Put a battery or current converter into the power slot.\n3. Set the Volume and the Utilization.\n4. Press Print."
 p1_note,"Every ZuFeSa follows the purity law: one third sugar, one third protein and fat, one third salt."
-p2_title,2. The Purity Law
+p2_title,"2. The Purity Law"
 p2_lead,"Every ZuFeSa is one third sugar, one third protein and fat, and one third salt, by volume."
-third_0,Sugar 1/3
-third_1,Protein + Fat 1/3
-third_2,Salt 1/3
+third_0,"Sugar 1/3"
+third_1,"Protein + Fat 1/3"
+third_2,"Salt 1/3"
 p2_body,"For every 150 ml of cube the printer draws the same amounts, whatever the tanks hold: Sugar 50 ml, Protein 30.8 ml, Fat 19.2 ml and Minerals 50 ml. Protein and fat are mixed 8 : 5, so both carry the same calories.\n\nStarch counts as sugar, meat (Mystery, Rat and Fish) as protein. Water, slush and anything else in a tank count against the purity law."
-p2_note,The purity law decides the grade. Keep your tanks pure!
-p3_title,3. Sizes and Calories
+p2_note,"The purity law decides the grade. Keep your tanks pure!"
+p3_title,"3. Sizes and Calories"
 p3_lead,"The Volume slider moves in 150 ml steps. The printer makes the smallest cube that holds it."
-sz_1,1x1: 150 ml
+sz_1,"1x1: 150 ml"
 sz_2,"2x2: 1,200 ml"
 sz_3,"3x3: 4,050 ml"
 sz_4,"4x4: 9,600 ml"
 p3_body,"Calories come from what is inside, with no cap: pure ingredients give about 608 kcal per 150 ml. Before its grade, a cube is worth 22 credits per 500 kcal, like a Nutrient Bar. Printing costs energy per litre."
-p3_note,Watered-down cubes have fewer calories and are worth less.
-p4_title,4. Grading
+p3_note,"Watered-down cubes have fewer calories and are worth less."
+p4_title,"4. Grading"
 p4_lead,"The purity law, the macros and Utilization set a cube's Quality. Trash caps it:"
-col_quality,Quality
-col_trash,Trash
-col_value,Value
-tr_0,< 0.2%
-tr_1,0.2-0.35%
-tr_2,0.35-1%
-tr_3,1-2.25%
-tr_4,2.25-5%
-tr_5,5-8%
-tr_6,8-15%
-tr_7,15%+
-val_0,+140%
-val_1,+100%
-val_2,+60%
-val_3,+25%
-val_4,+0%
-val_5,-50%
-val_6,-60%
-val_7,-75%
+col_quality,"Quality"
+col_trash,"Trash"
+col_value,"Value"
+tr_0,"< 0.2%"
+tr_1,"0.2-0.35%"
+tr_2,"0.35-1%"
+tr_3,"1-2.25%"
+tr_4,"2.25-5%"
+tr_5,"5-8%"
+tr_6,"8-15%"
+tr_7,"15%+"
+val_0,"+140%"
+val_1,"+100%"
+val_2,"+60%"
+val_3,"+25%"
+val_4,"+0%"
+val_5,"-50%"
+val_6,"-60%"
+val_7,"-75%"
 p4_note,"Over 15% Trash, a cube no longer counts as food."
-p4_body,The value comes on top of the calorie price. Gourmet cubes count as Luxury Items.
-p5_title,5. Purity Law and Utilization
+p4_body,"The value comes on top of the calorie price. Gourmet cubes count as Luxury Items."
+p5_title,"5. Purity Law and Utilization"
 p5_lead,"The purity law is the main factor. With Ideal macros, the grade is:"
-col_purity,Purity law
-util_70,70%
-util_80,80%
-util_90,90%
-util_100,100%
-gs_gourmet,Gourmet
-gs_deluxe,Deluxe
-gs_premium,Premium
-gs_select,Select
-gs_mid,Mid
-gs_slop,Slop
-gs_gutter,Gutter
+col_purity,"Purity law"
+util_70,"70%"
+util_80,"80%"
+util_90,"90%"
+util_100,"100%"
+gs_gourmet,"Gourmet"
+gs_deluxe,"Deluxe"
+gs_premium,"Premium"
+gs_select,"Select"
+gs_mid,"Mid"
+gs_slop,"Slop"
+gs_gutter,"Gutter"
 p5_body,"Lower Utilization draws more from the tanks and wastes the surplus. 75, 85 and 95% land between their neighbours: an Ideal purity law at 75% gives Deluxe."
 p5_note,"Gourmet needs an Ideal purity law, Ideal macros and 70% Utilization."
-p6_title,6. Macros
+p6_title,"6. Macros"
 p6_lead,"The calories should split like the dispenser's Ideal bar. Both ratings together, at 70% Utilization:"
-mac_protein,Protein 25%
-mac_carbs,Carbs 50%
-mac_fat,Fat 25%
-col_purity_macros,Purity / Macros
-mb_0,Ideal
-mb_1,Rounded
-mb_2,Uneven
-mb_3,Lopsided
-mb_4,One-sided
+mac_protein,"Protein 25%"
+mac_carbs,"Carbs 50%"
+mac_fat,"Fat 25%"
+col_purity_macros,"Purity / Macros"
+mb_0,"Ideal"
+mb_1,"Rounded"
+mb_2,"Uneven"
+mb_3,"Lopsided"
+mb_4,"One-sided"
 p6_body,"Rows are the purity law, columns the macros. The purity law weighs more: one row down costs more than one column right. Sugar and starch are carbs; swapped Protein and Fat tanks or slush in a tank throw the macros off."
 p6_note,"If the purity law is off as well, both penalties add up, down to Gutter."
-sieve_name,Coarse Sieve
-sieve_desc,A reusable metal sieve for pitchers and other filter containers. It only holds back Physical Contaminant and anything coarser; microbes, organic waste, minerals and everything finer pass through. When it is clogged everything passes: select it and use it on a liquid container to empty it.
-sieve_flavor,Nährwerk AG quality control: if it does not fit through the holes, it does not go in the ZuFeSa.
-tip_sieve_held,Holds {0} ml of grit. Use it on a liquid container to empty it.
-note_name,Food Printer quick guide
-note_short,Quick guide for the Food Printer.
+sieve_name,"Coarse Sieve"
+sieve_desc,"A reusable metal sieve for pitchers and other filter containers. It only holds back Physical Contaminant and anything coarser; microbes, organic waste, minerals and everything finer pass through. When it is clogged everything passes: select it and use it on a liquid container to empty it."
+sieve_flavor,"Nährwerk AG quality control: if it does not fit through the holes, it does not go in the ZuFeSa."
+tip_sieve_held,"Holds {0} ml of grit. Use it on a liquid container to empty it."
+note_name,"Food Printer quick guide"
+note_short,"Quick guide for the Food Printer."
 note_flavor,"Per 150 ml: Sugar 50, Protein 30.8, Fat 19.2, Minerals 50 ml. Pure tanks at 70 % Utilization print Gourmet cubes. Everything else: the ZuFeSa Handbook, sold by the Inventor."
-p7_title,7. Also from Nährwerk
+p7_title,"7. Also from Nährwerk"
 p7_lead,"Fresh meat overnight, from nothing but greens, salt and a little electricity."
-p7_lbl_disk,Culture disk
-p7_lbl_feed,Feed
-p7_lbl_flesh,No module: flesh
-p7_lbl_fish,Fish module: fillet
+p7_lbl_disk,"Culture disk"
+p7_lbl_feed,"Feed"
+p7_lbl_flesh,"No module: flesh"
+p7_lbl_fish,"Fish module: fillet"
 p7_body,"The Nährwerk AG Meat Culture Lab grows meat while you sleep: insert a culture disk, fill the feed tank with plant matter, water and minerals, and collect fresh cultured flesh every morning. With culture modules it grows fish fillets, rat meat, mystery meat or fat.\nThe Meat Culture Manual covers it all: feed, culture disks, meat samples, modules and the night shift. Ask Wild about Nährwerk AG: our representative brings the lab and its manual."
-p7_note,Protein, reimagined. Questions about the sample will not be answered.
-cover_sub,Operating handbook for the Nährwerk AG Food Printer and its ZuFeSa cubes
-cover_note,Property of Nährwerk AG. Unauthorised enjoyment is prohibited.
-repPriceSugar,Sugar price (credits per litre)
-repPriceProtein,Protein price (credits per litre)
-repPriceFat,Fat price (credits per litre)
-repPriceMineral,Minerals price (credits per litre)
+p7_note,"Protein, reimagined. Questions about the sample will not be answered."
+cover_sub,"Operating handbook for the Nährwerk AG Food Printer and its ZuFeSa cubes"
+cover_note,"Property of Nährwerk AG. Unauthorised enjoyment is prohibited."
+repPriceSugar,"Sugar price (credits per litre)"
+repPriceProtein,"Protein price (credits per litre)"
+repPriceFat,"Fat price (credits per litre)"
+repPriceMineral,"Minerals price (credits per litre)"
 repPriceTip,"What 1 l of this nutrient is worth in a Lab Pure nutrient block (2 l per block). Lower purity grades are worth less, on the game's usual chemical scale."
-contaminationChance,Contamination chance (%)
+contaminationChance,"Contamination chance (%)"
 contaminationChanceTip,"Chance that a nutrient block from the representative is contaminated at all. Contamination works like vanilla dirty water: organic waste, microbes, physical and chemical contaminant, minerals and heavy metal in vanilla proportions, plus microplastic and debris. Light (2-6 %, mixed like base water) unless it rolls heavy or bad."
-contaminationHeavyChance,Heavy contamination chance (%)
+contaminationHeavyChance,"Heavy contamination chance (%)"
 contaminationHeavyChanceTip,"Of the contaminated blocks: chance of heavy contamination, 6-15 % mixed like rust water."
-contaminationBadChance,Bad batch chance (%)
+contaminationBadChance,"Bad batch chance (%)"
 contaminationBadChanceTip,"Of the contaminated blocks: chance of a bad batch, 15-30 % mixed like gutterflow. Checked before heavy; together with heavy at most 100."
-uiRecipe,Recipe: {0}
-recipe0,ZuFeSa
-recipe1,Keto (FeSa)
-uiMixAlcohol,Protein {0}%  Carbs {1}%  Fat {2}%  Salt {3}%  Trash {4}%  Alcohol {5}%
-ketoCubeName,Keto Cube
+uiRecipe,"Recipe: {0}"
+recipe0,"ZuFeSa"
+recipe1,"Keto (FeSa)"
+uiMixAlcohol,"Protein {0}%  Carbs {1}%  Fat {2}%  Salt {3}%  Trash {4}%  Alcohol {5}%"
+ketoCubeName,"Keto Cube"
 ketoCubeDesc,"A printed lump for the carb-conscious: two thirds protein and fat, one third salt, no sugar at all (FeSa purity law, the keto edition of ZuFeSa)."
 ketoCubeFlavor,"Nährwerk AG took the Zucker out of ZuFeSa and kept everything that matters. Still one third salt."
 ketoCubeFlavorGourmet,"Hand-printed organic Keto Cubes for the discerning ketogenic diner. Doctors are divided; the salt is not."
-alcoholTier1,Alcohol infused - Mild
-alcoholTier2,Alcohol infused - Medium
-alcoholTier3,Alcohol infused - Strong
-ketoDiet1,Ketogenic Diet I
-ketoDiet2,Ketogenic Diet II
-ketoDiet3,Ketogenic Diet III
-repBlockWeight,Nutrient block weight
+alcoholTier1,"Alcohol infused - Mild"
+alcoholTier2,"Alcohol infused - Medium"
+alcoholTier3,"Alcohol infused - Strong"
+ketoDiet1,"Ketogenic Diet I"
+ketoDiet2,"Ketogenic Diet II"
+ketoDiet3,"Ketogenic Diet III"
+repBlockWeight,"Nutrient block weight"
 repBlockWeightTip,"Weight of each nutrient block (sugar, protein, fat, minerals) in the Nährwerk AG representative's stock: each visit draws a few items by weight. 0 means never. The Food Printer and the ZuFeSa Handbook come on every visit."
-blockSugarName,Sugar Block
-blockProteinName,Protein Block
-blockFatName,Fat Block
-blockMineralName,Mineral Block
+blockSugarName,"Sugar Block"
+blockProteinName,"Protein Block"
+blockFatName,"Fat Block"
+blockMineralName,"Mineral Block"
 blockDesc,"Two litres of a single printer nutrient, pressed solid. Use it on a liquid container, such as a Food Printer tank, to dissolve it; a container without enough room loses some of what it held. A Chem Finisher presses new blocks from 2 l of the dry nutrient. Sugar, protein and fat blocks are food and can be fed to animals; protein counts as meat. Its impurities go into an animal feeder as trash feed."
 blockSugarFlavor,"Nährwerk AG: a whole day's sweetness, squared away."
 blockProteinFlavor,"Nährwerk AG: protein you can build on. We checked."
 blockFatFlavor,"Nährwerk AG: a reserve for lean times. Keep away from radiators."
 blockMineralFlavor,"Nährwerk AG: everything your water forgot to bring."
+bookKetoTitle,"8. Keto Cubes"
+bookKetoLead,"The Food Printer's recipe switch prints Keto Cubes by the FeSa purity law: two thirds protein and fat, one third salt, no sugar. Ideal balance by calories: 25% protein, 75% fat."
+bookDietColLabel,"Label"
+bookDietColCarbs,"Carbs"
+bookDietColAlcohol,"Alcohol"
+bookDietColValue,"Value"
+bookKetoCarbs1,"< 5%"
+bookKetoCarbs2,"< 3%"
+bookKetoCarbs3,"< 1%"
+bookKetoValue1,"+28%"
+bookKetoValue2,"+55%"
+bookKetoValue3,"+82%"
+bookKetoNote,"Carbs are counted by calories. Every cube that earns the label gets its value, ZuFeSa or Keto."
+bookKetoBody,"The switch sits in the printer's control column. Keto Cubes leave the sugar tank alone; whatever is in the other three tanks still goes into the cube."
+bookKetoTreat,"A Keto Cube with the label counts as a Medical item. Keto Cubes of Deluxe or Gourmet Grade count as Treats."
+bookAlcoholTitle,"9. Alcohol and Meat"
+bookAlcoholLead,"Alcohol in a tank counts for a cube's calories, 5 kcal per ml. Its share of them earns an infusion label:"
+bookAlcoholShare1,"2-4%"
+bookAlcoholShare2,"4-6%"
+bookAlcoholShare3,"6%+"
+bookAlcoholValue1,"+10%"
+bookAlcoholValue2,"+19%"
+bookAlcoholValue3,"+28%"
+bookAlcoholNote,"Share of the total calories. A strong infusion makes the cube a Substance."
+bookAlcoholBody,"Alcohol counts in the macro balance too: a cube with a lot of it drifts away from Ideal."
+bookMeatTitle,"Meat for animals"
+bookMeatBody,"A cube counts as meat for animal feed with about 29% protein and 25% fat by calories or more, or with half its calories from liquid meat."

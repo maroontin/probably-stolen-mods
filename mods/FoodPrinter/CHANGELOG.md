@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-03
+
+### Added
+- ZuFeSa Handbook: two new pages for Nutrient Bars Diet Expansion, on Keto Cubes (recipe switch, purity law, Ketogenic Diet labels and their value) and on alcohol and meat (infusion labels and their value, when a cube counts as meat). They only appear while Diet Expansion is installed.
+
+### Changed
+- Translations updated for the new handbook pages (machine generated, like the others).
+
+### Fixed
+- Translations now actually show: since the last translation update the game read every translated text under a wrong name and fell back to English.
+
 ## [2.3.0] - 2026-12-03
 
 ### Added

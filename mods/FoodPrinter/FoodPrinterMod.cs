@@ -59,6 +59,7 @@ namespace FoodPrinter
             ModHook.OnDifficultyApplied += AddRecipesForNewGame;
             ModHook.OnCreateTooltipLate += AddTooltip;
             RepStock.Enable();                                    // what the Nährwerk representative brings
+            DietPages.Enable();                                   // handbook pages only while Diet Expansion runs
             // Developer-only spawn entries (F9 dev menu, needs dev.txt); plain English on purpose.
             ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Food Printer",
                 () => SpawnAndPlace("Food Printer", PrinterMachine.CreateWithNote), false);
@@ -88,6 +89,7 @@ namespace FoodPrinter
             LiquidColors.Restore();
             ModHook.OnCreateTooltipLate -= AddTooltip;
             RepStock.Disable();
+            DietPages.Disable();
             ModHelper.RemoveDebugFunctions(ModId);
         }
 
