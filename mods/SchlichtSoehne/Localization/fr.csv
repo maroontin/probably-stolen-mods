@@ -1,5 +1,5 @@
 optTraderChance,Chance d'offre des caisses (%)
-optTraderChanceTip,"Chance par visite, tirée pour chaque caisse séparément : le vendeur d'eau apporte un porte-canettes, une boîte à rations, une caisse consignée ou une caisse à bouteilles d'eau vide, le livreur du Diable carmin une caisse consignée vide. 0 signifie jamais."
+optTraderChanceTip,"Chance par visite, tirée pour chaque caisse séparément : le vendeur d'eau apporte un porte-canettes, une boîte à rations, une caisse consignée ou une caisse à bouteilles d'eau vide, le livreur du Diable carmin une caisse consignée vide."
 drinkCrateName,Porte-canettes
 drinkCrateDesc,"Contient huit canettes, deux de plus qu'un pack de six classique. N'accepte que les canettes qui vous appartiennent."
 drinkCrateFlavor,Schlicht & Söhne. Pourquoi se contenter de six ?
@@ -12,3 +12,25 @@ bottleCrateFlavor,"Schlicht & Söhne. Les vides vont dans la caisse, pas sur le 
 waterCrateName,Caisse à bouteilles d'eau
 waterCrateDesc,"Contient huit bouteilles d'eau en plastique de 750 ml ou 450 ml, seize de 250 ml ou quatre de 2 l, pleines ou vides. N'accepte que les bouteilles qui vous appartiennent."
 waterCrateFlavor,"Schlicht & Söhne. L'eau, debout et bien rangée."
+packName,"{0} ({1}, {2})"
+packEmptyName,"{0}, {1}"
+packRecipe,"{0}, {1} (toute substance)"
+packSizeMl,{0} ml
+packSizeL,{0} l
+packDesc,"Un emballage Schlicht & Söhne, rempli par un poste de finition à partir de n'importe quelle substance sèche. Il porte le nom de son ingrédient principal et est classé selon la part de cet ingrédient ; il vaut autant que cette substance sous sa forme habituelle. Utilisez-le sur un récipient de liquide pour le dissoudre, ou mettez-le dans un mixeur."
+packAmpoule,Ampoule
+packAmpouleFlavor,"Schlicht & Söhne. Un millilitre, dûment compté."
+packVial,Fiole
+packVialFlavor,Schlicht & Söhne. Les petites quantités méritent aussi un couvercle.
+packSampleJar,Pot d'échantillon
+packSampleJarFlavor,Schlicht & Söhne. Pour y regarder de plus près plus tard.
+packFlatTin,Boîte plate
+packFlatTinFlavor,"Schlicht & Söhne. S'empile à plat, s'ouvre à plat."
+packJar,Pot
+packJarFlavor,Schlicht & Söhne. L'étiquette dit ce qu'il y a dedans.
+packTin,Boîte
+packTinFlavor,"Schlicht & Söhne. Un demi-litre, debout."
+packLargeTin,Grande boîte
+packLargeTinFlavor,"Schlicht & Söhne. Un litre, et un couvercle qui tient."
+packSack,Sac
+packSackFlavor,"Schlicht & Söhne. Deux litres, cousu."

@@ -1,0 +1,344 @@
+using System;
+using System.Collections.Generic;
+using HarmonyLib;
+using static SchlichtSoehne.Common;
+
+namespace SchlichtSoehne
+{
+    /// <summary>
+    /// Schlicht &amp; Söhne packages (owner, 2026-12-03): the vanilla Chem Finisher packs whatever dry substance its
+    /// container holds into one of eight sizes, 1 ml to 2 l. Everything runs on vanilla systems:
+    ///   - One ChemFinisherRecipe per size in ChemFinisherRecipe.chemFinisherRecipes (the picker lists it by itself). The
+    ///     finisher's own check (ChemFinisherRecipe.CanOutput) asks only for the volume and a dry container, never for
+    ///     an ingredient, so every recipe takes any substance; its impurity is added as for every product.
+    ///   - A chemical product like the vanilla pills and dusts (ChemicalHelper.InitChemItem soluble + blendable,
+    ///     ChemicalProductHelper): dissolves on a liquid container, goes through the Blender.
+    ///   - Main ingredient = the largest part of its content. After every grading (GradePatch) it becomes the product's
+    ///     active ingredient, so the vanilla purity grade measures that ingredient's share, and the name follows it.
+    ///   - Value by the vanilla product (owner): a Chem Finisher recipe of another product with the same active
+    ///     ingredient (vanilla first, then other mods', e.g. Food Cubes' blocks) gives the value per ml (its base value /
+    ///     its volume); the package also takes over that product's item types and contraband level, so a buyer or a
+    ///     police check sees it like the product. No such product: the packaging's own small value, a material.
+    /// Names, value and types are not saved by the game; item.onLoaded sets them again from the saved content, as the
+    /// vanilla fish do (AquacultureHelper.UpdateNameAndSprite).
+    /// </summary>
+    internal static class Packages
+    {
+        internal sealed class Size
+        {
+            public string Id, Key, Audio;
+            public int Ml;
+            public long Packaging;                           // value of the empty container
+            public int VolumeUl => Ml * 1000;
+        }
+
+        /// <summary>Sizes, smallest first. Ids and sprite names are the same; the shape comes from the sprite.</summary>
+        public static readonly Size[] Sizes =
+        {
+            new Size { Id = "schlichtAmpoule",   Key = "packAmpoule",   Ml = 1,    Packaging = 1,  Audio = "glassVial" },
+            new Size { Id = "schlichtVial",      Key = "packVial",      Ml = 10,   Packaging = 2,  Audio = "glassVial" },
+            new Size { Id = "schlichtSampleJar", Key = "packSampleJar", Ml = 50,   Packaging = 3,  Audio = "plasticContainer" },
+            new Size { Id = "schlichtFlatTin",   Key = "packFlatTin",   Ml = 100,  Packaging = 4,  Audio = "tinyMetal" },
+            new Size { Id = "schlichtJar",       Key = "packJar",       Ml = 250,  Packaging = 6,  Audio = "plasticContainer" },
+            new Size { Id = "schlichtTin",       Key = "packTin",       Ml = 500,  Packaging = 8,  Audio = "can" },
+            new Size { Id = "schlichtLargeTin",  Key = "packLargeTin",  Ml = 1000, Packaging = 12, Audio = "can" },
+            new Size { Id = "schlichtSack",      Key = "packSack",      Ml = 2000, Packaging = 16, Audio = "softPlastic" },
+        };
+
+        private static Size SizeOf(GameItem item)
+        {
+            if (item?.identifier == null) return null;
+            foreach (var s in Sizes) if (s.Id == item.identifier) return s;
+            return null;
+        }
+
+        public static bool Is(GameItem item) => SizeOf(item) != null;
+
+        private static string SizeText(Size s) => s.Ml >= 1000 ? L("packSizeL", s.Ml / 1000) : L("packSizeMl", s.Ml);
+
+        public static void Register(ModItemDirectory dir)
+        {
+            foreach (var s in Sizes)
+            {
+                var size = s;
+                dir.Add(size.Id, () => Create(size));
+            }
+        }
+
+        /// <summary>The item factory: an empty package (no content yet). The Chem Finisher fills it and grades it.</summary>
+        private static GameItem Create(Size size)
+        {
+            var item = ItemDirectory.CreateEmptyItem(size.Id).SetSpriteAndShapeFromMod(SchlichtMod.ModId, size.Id);
+            Track(item);
+            switch (size.Audio)
+            {
+                case "glassVial": AudioHelper.InitGlassVial(item); break;
+                case "plasticContainer": AudioHelper.InitPlasticContainer(item); break;
+                case "tinyMetal": AudioHelper.InitTinyMetal(item); break;
+                case "can": AudioHelper.InitAluminumCan(item); break;
+                default: AudioHelper.InitSoftPlasticItem(item); break;
+            }
+            ChemicalHelper.InitChemItem(item, true, true);                     // soluble and blendable, like vanilla pills
+            ChemicalProductHelper.InitChemicalProduct(item, "mineral");        // placeholder until it holds something
+            // The label in the colour of the contents (owner, 2026-12-03), the way vanilla bottles show their liquid: an
+            // overlay in light greys ({id}Label.png), tinted with the mix colour (WaterHelper.GetLiquidContainerColor).
+            // Only the containers with a label have one; empty packages keep the plain cream label.
+            item.getItemSpriteModifierForItemFunc = LabelOverlay;
+            item.onLoaded += Refresh;
+            Refresh(item);
+            return item;
+        }
+
+        private static List<ItemSpriteModifier> LabelOverlay(GameItem item)
+        {
+            try
+            {
+                var sprites = SpriteComposer.ModSprites;
+                if (sprites == null || MainIngredient(item) == null) return null;
+                var color = MetaHelper.HexToColor(WaterHelper.GetLiquidContainerColor(item));
+                // Dark mixes (brightness under 0.25, vanilla's "dark" threshold in Liquid.GetColorBase) would turn the
+                // label black: they use the stronger-shaded {id}LabelDark and are lifted to a readable brightness,
+                // keeping their hue and saturation.
+                UnityEngine.Color.RGBToHSV(color, out float h, out float sat, out float v);
+                string key = item.identifier + "Label";
+                if (v < DarkThreshold)
+                {
+                    color = UnityEngine.Color.HSVToRGB(h, sat, DarkLift);
+                    if (sprites.ContainsKey(key + "Dark")) key += "Dark";
+                }
+                if (!sprites.TryGetValue(key, out var label)) return null;
+                return new List<ItemSpriteModifier> { new ItemSpriteModifier(label, UnityEngine.Vector2.zero, 0, false, 0, false, color) };
+            }
+            catch (Exception) { return null; }
+        }
+
+        private const float DarkThreshold = 0.25f, DarkLift = 0.4f;
+
+        /// <summary>The largest part of the content (liquid id), or null for an empty package.</summary>
+        public static string MainIngredient(GameItem item)
+        {
+            string best = null;
+            int most = 0;
+            foreach (var liquid in Liquid.Liquids)
+            {
+                int ul = item.GetTagReadonly(liquid.currentPart).GetInt();
+                if (ul > most) { most = ul; best = liquid.identifier; }
+            }
+            return best;
+        }
+
+        /// <summary>Name, value, item types and contraband from the content. Safe to call any time.</summary>
+        public static void Refresh(GameItem item)
+        {
+            var size = SizeOf(item);
+            if (size == null) return;
+            try
+            {
+                string main = MainIngredient(item);
+                RefreshTexts(item);
+
+                var reference = main == null ? null : Reference(main);
+                long value = size.Packaging;
+                if (reference != null)
+                    value += (long)Math.Round(reference.ValuePerUl * ChemicalHelper.GetTotalVolume(item), MidpointRounding.AwayFromZero);
+                item.unitValue = Math.Max(1, value);
+
+                // Types: the reference product's, or a plain material. Earlier ones (content changed) are dropped first.
+                foreach (var t in new List<string>(item.itemTypes ?? new List<string>())) item.RemoveGameItemType(t);
+                if (reference != null) foreach (var t in reference.Types) item.SetGameItemType(t);
+                else item.SetGameItemType("MATERIAL");
+                if (reference != null && reference.Contraband > 0) ContrabandHelper.InitContrabandItem(item, reference.Contraband);
+                else if (item.IsTag("CONTRABAND_ITEM_TAG")) ContrabandHelper.RemoveContrabandStatus(item);
+            }
+            catch (Exception e) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] package refresh failed: " + e.Message); }
+        }
+
+        /// <summary>Name, description and flavour in the current language. Cheap; called on every refresh, after the game
+        /// has finished loading and before each tooltip.</summary>
+        public static void RefreshTexts(GameItem item)
+        {
+            var size = SizeOf(item);
+            if (size == null) return;
+            string main = MainIngredient(item);
+            string container = L(size.Key);
+            item.name = main == null ? L("packEmptyName", container, SizeText(size))
+                                     : L("packName", IngredientName(main), container, SizeText(size));
+            item.shortDescription = L("packDesc");
+            item.flavorText = L(size.Key + "Flavor");
+        }
+
+        /// <summary>The ingredient's name in the current language: the game's own text (Mechanic table, liquid_{id}), read
+        /// now rather than Liquid.displayName, which the game localizes once at start-up. Liquids without such a text
+        /// (other mods') keep their displayName.</summary>
+        private static string IngredientName(string liquidId)
+        {
+            try
+            {
+                string text = LocHelper.GetLocalizedMechanic("liquid_" + liquidId);
+                if (!string.IsNullOrEmpty(text) && !LocHelper.TryParseMissingTranslation(text, out _, out _)
+                    && text != "liquid_" + liquidId)
+                    return text;
+            }
+            catch (Exception) { }
+            var liquid = Liquid.GetLiquidFromId(liquidId);
+            return string.IsNullOrEmpty(liquid?.displayName) ? liquidId : liquid.displayName;
+        }
+
+        // ---------------------------------------------------------------- texts after loading
+        //
+        // On the first load after starting the game, items are rebuilt (factory, onLoaded) while the selected language is
+        // still loading, so texts came out in the system language (owner, 2026-12-03: German names on first load). The
+        // texts are therefore set again once the game has loaded, and before every tooltip.
+
+        private static readonly List<WeakReference<GameItem>> live = new List<WeakReference<GameItem>>();
+
+        private static void Track(GameItem item)
+        {
+            if (live.Count > 256) live.RemoveAll(w => !w.TryGetTarget(out _));
+            live.Add(new WeakReference<GameItem>(item));
+        }
+
+        public static void RefreshAllTexts()
+        {
+            live.RemoveAll(w => !w.TryGetTarget(out _));
+            foreach (var w in live)
+                if (w.TryGetTarget(out var item))
+                    try { RefreshTexts(item); } catch (Exception) { }
+        }
+
+        public static void OnTooltip(RichTextBuilder builder, GameItem item)
+        {
+            if (Is(item)) try { RefreshTexts(item); } catch (Exception) { }
+        }
+
+        // ---------------------------------------------------------------- reference product (value and types)
+
+        private sealed class Ref
+        {
+            public double ValuePerUl;
+            public List<string> Types = new List<string>();
+            public int Contraband;
+        }
+
+        private static readonly Dictionary<string, Ref> refs = new Dictionary<string, Ref>();
+        private static int refsBuiltFor = -1;                                 // recipe count the cache was built for
+
+        /// <summary>The first other Chem Finisher product with this active ingredient (vanilla recipes come first in
+        /// the list), read once from a throwaway instance. Rebuilt when other mods add or remove recipes.</summary>
+        private static Ref Reference(string ingredient)
+        {
+            var list = ChemFinisherRecipe.chemFinisherRecipes;
+            if (list == null) return null;
+            if (refsBuiltFor != list.Count) { refs.Clear(); refsBuiltFor = list.Count; }
+            if (refs.TryGetValue(ingredient, out var cached)) return cached;
+
+            Ref found = null;
+            foreach (var recipe in list)
+            {
+                if (recipe == null || recipe.activeIngredientId != ingredient || recipe.requiredVolume <= 0) continue;
+                if (IsOurRecipe(recipe.identifier)) continue;
+                GameItem probe = null;
+                try
+                {
+                    probe = DirectoryMaster.Item(recipe.identifier, false);
+                    if (probe == null || probe.unitValue <= 0) continue;
+                    found = new Ref { ValuePerUl = (double)probe.unitValue / recipe.requiredVolume };
+                    if (probe.itemTypes != null)
+                        foreach (var t in probe.itemTypes) if (t != "CONTRABAND") found.Types.Add(t);
+                    if (probe.IsTag("CONTRABAND_ITEM_TAG"))
+                        found.Contraband = Math.Max(1, probe.GetTagReadonly("CONTRABAND_LEVEL").GetInt());
+                    break;
+                }
+                catch (Exception e) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] could not read '" + recipe.identifier + "': " + e.Message); }
+                finally { try { probe?.Destroy(); } catch (Exception) { } }
+            }
+            refs[ingredient] = found;
+            return found;
+        }
+
+        private static bool IsOurRecipe(string id)
+        {
+            foreach (var s in Sizes) if (s.Id == id) return true;
+            return false;
+        }
+
+        /// <summary>After every grading (the Chem Finisher grades each product it presses; DissolveInto and the Blender
+        /// leave packages alone): make the main ingredient the active one, grade again by it, then name and value.</summary>
+        [HarmonyPatch(typeof(ChemicalProductHelper), nameof(ChemicalProductHelper.GradeProduct))]
+        internal static class GradePatch
+        {
+            private static void Postfix(GameItem item)
+            {
+                if (!Is(item)) return;
+                try
+                {
+                    string main = MainIngredient(item);
+                    if (main != null && item.GetTagReadonly("ACTIVATE_INGREDIENT_TAG").GetString() != main)
+                    {
+                        item.ModifyTag("ACTIVATE_INGREDIENT_TAG", t => t.Enable().SetString(main));
+                        ChemicalProductHelper.GradeProduct(item);              // runs this postfix again, now settled
+                        return;
+                    }
+                    Refresh(item);
+                    if (item is GameItemElement element) element.HandleInnateModSprite();   // label colour, as for bottles
+                }
+                catch (Exception e) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] package grading failed: " + e.Message); }
+            }
+        }
+
+        // ---------------------------------------------------------------- Chem Finisher recipes
+
+        private static readonly List<ChemFinisherRecipe> added = new List<ChemFinisherRecipe>();
+
+        /// <summary>Adds the eight recipes (once; display names refreshed each time). Called from game-load hooks:
+        /// GetLocalized is not safe in OnEnable.</summary>
+        public static void AddRecipes()
+        {
+            try
+            {
+                var list = ChemFinisherRecipe.chemFinisherRecipes;
+                if (list == null) return;
+                foreach (var s in Sizes)
+                {
+                    string id = s.Id;
+                    var recipe = list.Find(r => r != null && r.identifier == id);
+                    if (recipe == null)
+                    {
+                        recipe = new ChemFinisherRecipe
+                        {
+                            identifier = id,
+                            requiredVolume = s.VolumeUl,
+                            isRequireDry = true,                               // like every vanilla recipe (owner: dry only)
+                            activeIngredientId = "",                           // any: the main ingredient decides
+                                                                               // ("" rather than null for other mods' lookups)
+                        };
+                        list.Add(recipe);
+                        added.Add(recipe);
+                    }
+                    recipe.displayName = L("packRecipe", L(s.Key), SizeText(s));
+                }
+            }
+            catch (Exception e) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] could not add the Chem Finisher recipes: " + e.Message); }
+        }
+
+        public static void RemoveRecipes()
+        {
+            try { foreach (var r in added) ChemFinisherRecipe.chemFinisherRecipes?.Remove(r); }
+            catch (Exception) { }
+            added.Clear();
+        }
+
+        // ---------------------------------------------------------------- dev menu
+
+        /// <summary>A package of the given size filled with `parts` (liquid id -> share in percent), graded.</summary>
+        public static GameItem Spawn(Size size, params (string id, int percent)[] parts)
+        {
+            var item = DirectoryMaster.Item(size.Id, true);                    // owned, like a pressed one
+            ChemicalHelper.RemoveAllLiquid(item);
+            foreach (var (id, percent) in parts)
+                ChemicalHelper.SetChemContentUL(item, id, (int)((long)size.VolumeUl * percent / 100));
+            ChemicalProductHelper.GradeProduct(item);
+            return item;
+        }
+    }
+}

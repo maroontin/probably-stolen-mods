@@ -1,5 +1,5 @@
 optTraderChance,箱子出售几率 (%)
-optTraderChanceTip,每次来访的几率，每种箱子单独判定：水贩会带来空的易拉罐提篮、配给箱、押金瓶箱或水瓶箱，红魔鬼快递员会带来空的押金瓶箱。0 表示从不。
+optTraderChanceTip,每次来访的几率，每种箱子单独判定：水贩会带来空的易拉罐提篮、配给箱、押金瓶箱或水瓶箱，红魔鬼快递员会带来空的押金瓶箱。
 drinkCrateName,易拉罐提篮
 drinkCrateDesc,可装八罐饮料，比传统六罐装多两罐。只接受你拥有的易拉罐。
 drinkCrateFlavor,Schlicht & Söhne。何必只满足于六罐？
@@ -12,3 +12,25 @@ bottleCrateFlavor,Schlicht & Söhne。空瓶放进箱子，别放在柜台上。
 waterCrateName,水瓶箱
 waterCrateDesc,可装八个 750 毫升或 450 毫升的塑料水瓶，十六个 250 毫升或四个 2 升的水瓶，满瓶空瓶均可。只接受你拥有的瓶子。
 waterCrateFlavor,Schlicht & Söhne。水瓶，直立成排。
+packName,{0}（{1}，{2}）
+packEmptyName,{0}，{1}
+packRecipe,{0}，{1}（任意物质）
+packSizeMl,{0} 毫升
+packSizeL,{0} 升
+packDesc,Schlicht & Söhne 包装，由化学制剂成型机用任意干燥物质灌装。以主要成分命名，并按该成分的占比定级；价值与该物质的常见形态相同。对液体容器使用即可溶解，也可放入搅拌机。
+packAmpoule,安瓿
+packAmpouleFlavor,Schlicht & Söhne。一毫升，记录在案。
+packVial,小药瓶
+packVialFlavor,Schlicht & Söhne。少量也该有个盖子。
+packSampleJar,样品罐
+packSampleJarFlavor,Schlicht & Söhne。留着以后细看。
+packFlatTin,扁铁盒
+packFlatTinFlavor,Schlicht & Söhne。平着叠，平着开。
+packJar,罐
+packJarFlavor,Schlicht & Söhne。标签写明里面装的是什么。
+packTin,铁罐
+packTinFlavor,Schlicht & Söhne。半升，立着放。
+packLargeTin,大铁罐
+packLargeTinFlavor,Schlicht & Söhne。一升，盖子盖得牢。
+packSack,袋
+packSackFlavor,Schlicht & Söhne。两升，缝得严实。

@@ -1,5 +1,5 @@
 optTraderChance,Szansa na ofertę skrzynek (%)
-optTraderChanceTip,"Szansa przy każdej wizycie, losowana osobno dla każdej skrzynki: Handlarz wodą przynosi puste nosidełko na puszki, puste pudełko na racje, pustą skrzynkę kaucyjną lub pustą skrzynkę na butelki wody, a Kurier Bordowego Biesa pustą skrzynkę kaucyjną. 0 oznacza nigdy."
+optTraderChanceTip,"Szansa przy każdej wizycie, losowana osobno dla każdej skrzynki: Handlarz wodą przynosi puste nosidełko na puszki, puste pudełko na racje, pustą skrzynkę kaucyjną lub pustą skrzynkę na butelki wody, a Kurier Bordowego Biesa pustą skrzynkę kaucyjną."
 drinkCrateName,Nosidełko na puszki
 drinkCrateDesc,"Mieści osiem puszek z napojami, o dwie więcej niż klasyczny sześciopak. Przyjmuje tylko puszki należące do ciebie."
 drinkCrateFlavor,Schlicht & Söhne. Po co poprzestawać na sześciu?
@@ -12,3 +12,25 @@ bottleCrateFlavor,"Schlicht & Söhne. Puste butelki do skrzynki, nie na ladę."
 waterCrateName,Skrzynka na butelki wody
 waterCrateDesc,"Mieści osiem plastikowych butelek wody 750 ml lub 450 ml, szesnaście 250 ml albo cztery 2 l, pełnych lub pustych. Przyjmuje tylko butelki należące do ciebie."
 waterCrateFlavor,Schlicht & Söhne. Woda – prosto i w rzędach.
+packName,"{0} ({1}, {2})"
+packEmptyName,"{0}, {1}"
+packRecipe,"{0}, {1} (dowolna substancja)"
+packSizeMl,{0} ml
+packSizeL,{0} l
+packDesc,"Opakowanie Schlicht & Söhne, napełniane przez wykańczacz chemiczny dowolną suchą substancją. Nosi nazwę głównego składnika i jest klasyfikowane według jego udziału; jest warte tyle, ile ta substancja w swojej zwykłej postaci. Użyj go na pojemniku z cieczą, aby je rozpuścić, albo włóż je do blendera."
+packAmpoule,Ampułka
+packAmpouleFlavor,"Schlicht & Söhne. Jeden mililitr, policzony."
+packVial,Fiolka
+packVialFlavor,Schlicht & Söhne. Małe ilości też zasługują na zakrętkę.
+packSampleJar,Słoiczek na próbki
+packSampleJarFlavor,Schlicht & Söhne. Żeby później przyjrzeć się dokładniej.
+packFlatTin,Płaska puszka
+packFlatTinFlavor,"Schlicht & Söhne. Układa się płasko, otwiera płasko."
+packJar,Słoik
+packJarFlavor,"Schlicht & Söhne. Etykieta mówi, co jest w środku."
+packTin,Puszka
+packTinFlavor,"Schlicht & Söhne. Pół litra, w pionie."
+packLargeTin,Duża puszka
+packLargeTinFlavor,"Schlicht & Söhne. Litr i wieczko, które trzyma."
+packSack,Worek
+packSackFlavor,"Schlicht & Söhne. Dwa litry, zaszyte."

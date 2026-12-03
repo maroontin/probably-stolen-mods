@@ -349,7 +349,9 @@ namespace SchlichtSoehne
             crate.unitValue = CrateValue;
             foreach (var t in itemTypes) crate.SetGameItemType(t);
             crate.EnableTag("PRE_CONTAINER_TAG");
-            AudioHelper.InitCartonBox(crate);
+            // Sounds: the carrier and the ration box are cardboard; the Deposit and Water Bottle Cases sound like the vanilla
+            // beer case, which sets no sound of its own (owner, 2026-12-03).
+            if (this != BottleCrate && this != WaterCrate) AudioHelper.InitCartonBox(crate);
 
             inv.mayInventoryAddItemFunc = (item, _) => Accepts(item);
 

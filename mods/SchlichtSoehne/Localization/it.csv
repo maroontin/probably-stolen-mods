@@ -1,5 +1,5 @@
 optTraderChance,Probabilità di offerta delle casse (%)
-optTraderChanceTip,"Probabilità per visita, tirata per ogni cassa separatamente: il venditore d'acqua porta un porta-lattine, una scatola per razioni, una cassa a rendere o una cassa per bottiglie d'acqua vuota, il corriere della Red Imp una cassa a rendere vuota. 0 significa mai."
+optTraderChanceTip,"Probabilità per visita, tirata per ogni cassa separatamente: il venditore d'acqua porta un porta-lattine, una scatola per razioni, una cassa a rendere o una cassa per bottiglie d'acqua vuota, il corriere della Red Imp una cassa a rendere vuota."
 drinkCrateName,Porta-lattine
 drinkCrateDesc,"Contiene otto lattine, due in più di una classica confezione da sei. Accetta solo lattine di tua proprietà."
 drinkCrateFlavor,Schlicht & Söhne. Perché accontentarsi di sei?
@@ -12,3 +12,25 @@ bottleCrateFlavor,"Schlicht & Söhne. I vuoti vanno nella cassa, non sul bancone
 waterCrateName,Cassa per bottiglie d'acqua
 waterCrateDesc,"Contiene otto bottiglie d'acqua di plastica da 750 ml o 450 ml, sedici da 250 ml o quattro da 2 l, piene o vuote. Accetta solo bottiglie di tua proprietà."
 waterCrateFlavor,"Schlicht & Söhne. Acqua, in piedi e in fila."
+packName,"{0} ({1}, {2})"
+packEmptyName,"{0}, {1}"
+packRecipe,"{0}, {1} (qualsiasi sostanza)"
+packSizeMl,{0} ml
+packSizeL,{0} l
+packDesc,"Una confezione Schlicht & Söhne, riempita da un finitore chimico con qualsiasi sostanza secca. Prende il nome dal suo ingrediente principale ed è classificata in base alla quota di quell’ingrediente; vale quanto quella sostanza nella sua forma abituale. Usala su un contenitore di liquido per scioglierla, oppure mettila in un frullatore."
+packAmpoule,Fiala
+packAmpouleFlavor,"Schlicht & Söhne. Un millilitro, messo a registro."
+packVial,Flaconcino
+packVialFlavor,Schlicht & Söhne. Anche le piccole quantità meritano un tappo.
+packSampleJar,Barattolino
+packSampleJarFlavor,Schlicht & Söhne. Per guardarci meglio più tardi.
+packFlatTin,Scatola piatta
+packFlatTinFlavor,"Schlicht & Söhne. Si impila piatta, si apre piatta."
+packJar,Barattolo
+packJarFlavor,Schlicht & Söhne. L'etichetta dice cosa c'è dentro.
+packTin,Latta
+packTinFlavor,"Schlicht & Söhne. Mezzo litro, in piedi."
+packLargeTin,Latta grande
+packLargeTinFlavor,"Schlicht & Söhne. Un litro, e un coperchio che resta chiuso."
+packSack,Sacco
+packSackFlavor,"Schlicht & Söhne. Due litri, cucito."

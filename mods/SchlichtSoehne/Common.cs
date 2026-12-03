@@ -41,9 +41,17 @@ namespace SchlichtSoehne
         /// </summary>
         public static void SpawnAndPlace(string id)
         {
+            GameItem item = null;
+            try { item = ModHelper.SpawnItem(id); }
+            catch (Exception e) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] spawn of '" + id + "' failed: " + e); return; }
+            Place(item, id);
+        }
+
+        /// <summary>Places an already created item like SpawnAndPlace does. Dev menu only.</summary>
+        public static void Place(GameItem item, string id)
+        {
             try
             {
-                var item = ModHelper.SpawnItem(id);
                 if (item == null) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] could not create '" + id + "'"); return; }
                 var shop = EmporiumEntry.Instance;
                 if (shop != null)

@@ -1,5 +1,5 @@
 optTraderChance,Probabilidad de oferta de cajas (%)
-optTraderChanceTip,"Probabilidad por visita, tirada para cada caja por separado: el aguador trae un portalatas, una caja de raciones, una caja retornable o una caja de botellas de agua vacía, el mensajero de El Diablillo Rojo una caja retornable vacía. 0 significa nunca."
+optTraderChanceTip,"Probabilidad por visita, tirada para cada caja por separado: el aguador trae un portalatas, una caja de raciones, una caja retornable o una caja de botellas de agua vacía, el mensajero de El Diablillo Rojo una caja retornable vacía."
 drinkCrateName,Portalatas
 drinkCrateDesc,"Lleva ocho latas, dos más que un pack de seis clásico. Solo acepta latas que te pertenecen."
 drinkCrateFlavor,Schlicht & Söhne. ¿Por qué conformarse con seis?
@@ -12,3 +12,25 @@ bottleCrateFlavor,"Schlicht & Söhne. Los cascos van en la caja, no en el mostra
 waterCrateName,Caja de botellas de agua
 waterCrateDesc,"Lleva ocho botellas de agua de plástico de 750 ml o 450 ml, dieciséis de 250 ml o cuatro de 2 l, llenas o vacías. Solo acepta botellas que te pertenecen."
 waterCrateFlavor,"Schlicht & Söhne. Agua, de pie y en fila."
+packName,"{0} ({1}, {2})"
+packEmptyName,"{0}, {1}"
+packRecipe,"{0}, {1} (cualquier sustancia)"
+packSizeMl,{0} ml
+packSizeL,{0} l
+packDesc,"Un envase de Schlicht & Söhne, llenado en una estación de acabado con cualquier sustancia seca. Lleva el nombre de su ingrediente principal y se clasifica según la proporción de ese ingrediente; vale lo mismo que esa sustancia en su forma habitual. Úsalo sobre un recipiente de líquido para disolverlo, o ponlo en una mezcladora."
+packAmpoule,Ampolla
+packAmpouleFlavor,"Schlicht & Söhne. Un mililitro, bien contado."
+packVial,Vial
+packVialFlavor,Schlicht & Söhne. Las cantidades pequeñas también merecen tapa.
+packSampleJar,Bote de muestra
+packSampleJarFlavor,Schlicht & Söhne. Para mirarlo con calma más tarde.
+packFlatTin,Lata plana
+packFlatTinFlavor,"Schlicht & Söhne. Se apila plana, se abre plana."
+packJar,Bote
+packJarFlavor,Schlicht & Söhne. La etiqueta dice lo que hay dentro.
+packTin,Lata
+packTinFlavor,"Schlicht & Söhne. Medio litro, de pie."
+packLargeTin,Lata grande
+packLargeTinFlavor,"Schlicht & Söhne. Un litro, y una tapa que no se mueve."
+packSack,Saco
+packSackFlavor,"Schlicht & Söhne. Dos litros, bien cosidos."

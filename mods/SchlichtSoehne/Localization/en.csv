@@ -1,14 +1,36 @@
 optTraderChance,Crate offer chance (%)
-optTraderChanceTip,"Chance per visit, rolled for each crate separately: the Water Trader brings an empty Can Carrier, Ration Box, Deposit Crate or Water Bottle Crate, the Red Imp courier an empty Deposit Crate. 0 means never."
+optTraderChanceTip,"Chance per visit, rolled for each crate separately: the Water Trader brings an empty Can Carrier, Ration Box, Deposit Case or Water Bottle Case, the Red Imp courier an empty Deposit Case."
 drinkCrateName,Can Carrier
 drinkCrateDesc,"Holds eight drink cans, two more than a traditional six-pack. Only accepts cans you own."
 drinkCrateFlavor,"Schlicht & Söhne. Why settle for six?"
 rationBoxName,Ration Box
 rationBoxDesc,"Holds eight standard sealed water rations, or sixteen small ones. Only accepts rations you own."
 rationBoxFlavor,"Schlicht & Söhne. Water belongs in order, not in heaps."
-bottleCrateName,Deposit Crate
+bottleCrateName,Deposit Case
 bottleCrateDesc,"Holds eight empty beer or wine bottles, like a beer case. Only accepts empty bottles you own."
-bottleCrateFlavor,"Schlicht & Söhne. Empties belong in the crate, not on the counter."
-waterCrateName,Water Bottle Crate
+bottleCrateFlavor,"Schlicht & Söhne. Empties belong in the case, not on the counter."
+waterCrateName,Water Bottle Case
 waterCrateDesc,"Holds eight 750 ml or 450 ml plastic water bottles, sixteen 250 ml ones or four 2 l ones, full or empty. Only accepts bottles you own."
 waterCrateFlavor,"Schlicht & Söhne. Water, upright and in rows."
+packName,"{0} ({1}, {2})"
+packEmptyName,"{0}, {1}"
+packRecipe,"{0}, {1} (any substance)"
+packSizeMl,{0} ml
+packSizeL,{0} l
+packDesc,"A Schlicht & Söhne package, filled by a Chem Finisher from any dry substance. It is named after its main ingredient and graded by that ingredient's share; it is worth as much as that substance is in its usual form. Use it on a liquid container to dissolve it, or put it in a Blender."
+packAmpoule,Ampoule
+packAmpouleFlavor,"Schlicht & Söhne. One millilitre, accounted for."
+packVial,Vial
+packVialFlavor,"Schlicht & Söhne. Small amounts deserve a lid too."
+packSampleJar,Sample Jar
+packSampleJarFlavor,"Schlicht & Söhne. For a closer look later."
+packFlatTin,Flat Tin
+packFlatTinFlavor,"Schlicht & Söhne. Stacks flat, opens flat."
+packJar,Jar
+packJarFlavor,"Schlicht & Söhne. The label says what is inside."
+packTin,Tin
+packTinFlavor,"Schlicht & Söhne. Half a litre, upright."
+packLargeTin,Large Tin
+packLargeTinFlavor,"Schlicht & Söhne. A litre, and a lid that stays on."
+packSack,Sack
+packSackFlavor,"Schlicht & Söhne. Two litres, sewn shut."

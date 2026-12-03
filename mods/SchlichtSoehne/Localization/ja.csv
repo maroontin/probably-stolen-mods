@@ -1,5 +1,5 @@
 optTraderChance,箱の入荷確率 (%)
-optTraderChanceTip,訪問ごとの確率で、箱ごとに個別に判定されます。水商人は空の缶キャリー、配給ボックス、デポジットケース、水ボトルケースを、レッド・インプの配達人は空のデポジットケースを持ってきます。0 は「なし」です。
+optTraderChanceTip,訪問ごとの確率で、箱ごとに個別に判定されます。水商人は空の缶キャリー、配給ボックス、デポジットケース、水ボトルケースを、レッド・インプの配達人は空のデポジットケースを持ってきます。
 drinkCrateName,缶キャリー
 drinkCrateDesc,飲料缶を8本収納できます。一般的な6缶パックより2本多く入ります。所有している缶のみ入れられます。
 drinkCrateFlavor,Schlicht & Söhne。6本で満足する理由は？
@@ -12,3 +12,25 @@ bottleCrateFlavor,Schlicht & Söhne。空き瓶はカウンターではなく、
 waterCrateName,水ボトルケース
 waterCrateDesc,750 mlまたは450 mlのプラスチック製水ボトルを8本、250 mlを16本、または2 Lを4本収納できます。中身の有無は問いません。所有しているボトルのみ入れられます。
 waterCrateFlavor,Schlicht & Söhne。水は、まっすぐ並べて。
+packName,{0}（{1}、{2}）
+packEmptyName,{0}、{1}
+packRecipe,{0}、{1}（任意の物質）
+packSizeMl,{0} ml
+packSizeL,{0} L
+packDesc,Schlicht & Söhne のパッケージ。化学フィニッシャーで任意の乾燥した物質を詰めたもの。主成分の名前がつき、その成分の割合で等級が決まります。価値はその物質のふつうの形と同じです。液体容器に使うと溶け、ブレンダーにも入れられます。
+packAmpoule,アンプル
+packAmpouleFlavor,Schlicht & Söhne。1ミリリットル、記帳済み。
+packVial,バイアル
+packVialFlavor,Schlicht & Söhne。少量にもふたは必要です。
+packSampleJar,サンプル容器
+packSampleJarFlavor,Schlicht & Söhne。あとでよく見るために。
+packFlatTin,平缶
+packFlatTinFlavor,Schlicht & Söhne。平らに積めて、平らに開く。
+packJar,ジャー
+packJarFlavor,Schlicht & Söhne。中身はラベルが教えてくれます。
+packTin,缶
+packTinFlavor,Schlicht & Söhne。半リットル、まっすぐ立てて。
+packLargeTin,大缶
+packLargeTinFlavor,Schlicht & Söhne。1リットル、外れないふた付き。
+packSack,袋
+packSackFlavor,Schlicht & Söhne。2リットル、縫い閉じ。

@@ -1,5 +1,5 @@
 optTraderChance,상자 제공 확률 (%)
-optTraderChanceTip,"방문마다 상자별로 따로 판정되는 확률입니다. 물 상인은 빈 캔 캐리어, 배급 상자, 공병 상자 또는 물병 상자를, 레드 임프 배달원은 빈 공병 상자를 가져옵니다. 0이면 가져오지 않습니다."
+optTraderChanceTip,"방문마다 상자별로 따로 판정되는 확률입니다. 물 상인은 빈 캔 캐리어, 배급 상자, 공병 상자 또는 물병 상자를, 레드 임프 배달원은 빈 공병 상자를 가져옵니다."
 drinkCrateName,캔 캐리어
 drinkCrateDesc,음료 캔 8개를 담을 수 있습니다. 일반 6개들이 팩보다 2개 더 많습니다. 내가 소유한 캔만 넣을 수 있습니다.
 drinkCrateFlavor,Schlicht & Söhne. 왜 6개로 만족하나요?
@@ -12,3 +12,25 @@ bottleCrateFlavor,Schlicht & Söhne. 빈 병은 카운터가 아니라 상자에
 waterCrateName,물병 상자
 waterCrateDesc,"750ml 또는 450ml 플라스틱 물병 8개, 250ml 물병 16개, 또는 2L 물병 4개를 담을 수 있습니다. 가득 찬 병도 빈 병도 됩니다. 내가 소유한 병만 넣을 수 있습니다."
 waterCrateFlavor,"Schlicht & Söhne. 물병은 똑바로, 줄 맞춰."
+packName,"{0} ({1}, {2})"
+packEmptyName,"{0}, {1}"
+packRecipe,"{0}, {1} (모든 물질)"
+packSizeMl,{0}ml
+packSizeL,{0}L
+packDesc,"Schlicht & Söhne 포장. 화학 마감기로 아무 건조 물질이나 채워 만듭니다. 주성분의 이름이 붙고 그 성분의 비율로 등급이 정해지며, 그 물질의 일반적인 형태와 같은 가치를 지닙니다. 액체 용기에 사용하면 녹고, 블렌더에도 넣을 수 있습니다."
+packAmpoule,앰플
+packAmpouleFlavor,"Schlicht & Söhne. 1밀리리터, 장부에 기록."
+packVial,바이알
+packVialFlavor,Schlicht & Söhne. 적은 양에도 뚜껑은 필요합니다.
+packSampleJar,샘플 통
+packSampleJarFlavor,Schlicht & Söhne. 나중에 자세히 보려고.
+packFlatTin,납작 캔
+packFlatTinFlavor,"Schlicht & Söhne. 납작하게 쌓고, 납작하게 엽니다."
+packJar,통
+packJarFlavor,Schlicht & Söhne. 라벨에 내용물이 적혀 있습니다.
+packTin,캔
+packTinFlavor,"Schlicht & Söhne. 반 리터, 똑바로 세워서."
+packLargeTin,대형 캔
+packLargeTinFlavor,"Schlicht & Söhne. 1리터, 잘 닫히는 뚜껑."
+packSack,자루
+packSackFlavor,"Schlicht & Söhne. 2리터, 꿰매어 봉함."

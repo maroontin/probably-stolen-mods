@@ -1,5 +1,5 @@
 optTraderChance,Angebotschance für Kisten (%)
-optTraderChanceTip,"Chance pro Besuch, für jede Kiste einzeln gewürfelt: Der Wasserhändler bringt einen leeren Dosenträger, eine leere Rationsbox, einen leeren Pfandkasten oder einen leeren Wasserflaschenkasten, der Red-Imp-Kurier einen leeren Pfandkasten. 0 bedeutet nie."
+optTraderChanceTip,"Chance pro Besuch, für jede Kiste einzeln gewürfelt: Der Wasserhändler bringt einen leeren Dosenträger, eine leere Rationsbox, einen leeren Pfandkasten oder einen leeren Wasserflaschenkasten, der Red-Imp-Kurier einen leeren Pfandkasten."
 drinkCrateName,Dosenträger
 drinkCrateDesc,"Fasst acht Getränkedosen, zwei mehr als ein klassisches Sixpack. Nimmt nur Dosen, die dir gehören."
 drinkCrateFlavor,Schlicht & Söhne. Warum sich mit sechs begnügen?
@@ -12,3 +12,25 @@ bottleCrateFlavor,"Schlicht & Söhne. Leergut gehört in den Kasten, nicht auf d
 waterCrateName,Wasserflaschenkasten
 waterCrateDesc,"Fasst acht Wasserflaschen aus Kunststoff zu 750 ml oder 450 ml, sechzehn zu 250 ml oder vier zu 2 l, voll oder leer. Nimmt nur Flaschen, die dir gehören."
 waterCrateFlavor,"Schlicht & Söhne. Wasser, aufrecht und in Reih und Glied."
+packName,"{0} ({1}, {2})"
+packEmptyName,"{0}, {1}"
+packRecipe,"{0}, {1} (beliebiger Stoff)"
+packSizeMl,{0} ml
+packSizeL,{0} l
+packDesc,"Eine Packung von Schlicht & Söhne, im Chemikalien-Konfektionsmodul aus einem beliebigen trockenen Stoff befüllt. Sie trägt den Namen ihres Hauptbestandteils und wird nach dessen Anteil eingestuft; sie ist so viel wert wie dieser Stoff in seiner üblichen Form. Auf einen Flüssigkeitsbehälter angewendet löst sie sich auf, oder sie kommt in den Mixer."
+packAmpoule,Ampulle
+packAmpouleFlavor,"Schlicht & Söhne. Ein Milliliter, ordentlich verbucht."
+packVial,Fläschchen
+packVialFlavor,Schlicht & Söhne. Auch kleine Mengen verdienen einen Deckel.
+packSampleJar,Probendöschen
+packSampleJarFlavor,Schlicht & Söhne. Für einen genaueren Blick später.
+packFlatTin,Flachdose
+packFlatTinFlavor,"Schlicht & Söhne. Stapelt flach, öffnet flach."
+packJar,Kunststoffdose
+packJarFlavor,"Schlicht & Söhne. Das Etikett sagt, was drin ist."
+packTin,Blechdose
+packTinFlavor,"Schlicht & Söhne. Ein halber Liter, aufrecht."
+packLargeTin,Große Blechdose
+packLargeTinFlavor,"Schlicht & Söhne. Ein Liter, und ein Deckel, der hält."
+packSack,Sack
+packSackFlavor,"Schlicht & Söhne. Zwei Liter, zugenäht."
