@@ -213,7 +213,7 @@ namespace SchlichtSoehne
 
         // ---------------------------------------------------------------- reference product (value and types)
 
-        private sealed class Ref
+        internal sealed class Ref
         {
             public double ValuePerUl;
             public List<string> Types = new List<string>();
@@ -252,8 +252,34 @@ namespace SchlichtSoehne
                 catch (Exception e) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] could not read '" + recipe.identifier + "': " + e.Message); }
                 finally { try { probe?.Destroy(); } catch (Exception) { } }
             }
+            if (found == null) found = SupplyReagent(ingredient);
             refs[ingredient] = found;
             return found;
+        }
+
+        /// <summary>Public view of the reference: value per µl, item types, contraband level (null: none).</summary>
+        internal static Ref ReferenceOf(string ingredient) => ingredient == null ? null : Reference(ingredient);
+
+        /// <summary>
+        /// The reagents of the vanilla chemical supplies (MaterialDirectory: Common Chemical Supplies, value 50, unpack
+        /// into 2 x 175 ml alcohol, 150 ml lipobond agent, 250 ml acid, 250 ml base = 1 l; Restricted Chemical Supplies,
+        /// value 100, contraband 2, into 2 x 250 ml fanta precursor (methylol and stabilizing agent) and 250 ml reducing
+        /// agent = 750 ml). No Chem Finisher product has them as active ingredient, so a package of one is priced, typed
+        /// and classed like its supply crate per ml (owner, 2026-12-04). The crate's price is for chemicals as pure as its
+        /// bottles (2 to 8 % impurity, PreBuildChemHelper.SetImpurity: Pharma Grade), so the price per ml is divided by
+        /// Pharma Grade's +85 %: a Pharma Grade package then holds as much value per ml as the crate.
+        /// </summary>
+        private const double PharmaFactor = 1.85;
+        internal static readonly string[] CommonReagents = { "acid", "base", "lipobond_agent" };
+        internal static readonly string[] RestrictedReagents = { "methylol", "stabilizing_agent", "reducing_agent" };
+
+        private static Ref SupplyReagent(string ingredient)
+        {
+            bool common = Array.IndexOf(CommonReagents, ingredient) >= 0;
+            if (!common && Array.IndexOf(RestrictedReagents, ingredient) < 0) return null;
+            var r = new Ref { ValuePerUl = (common ? 50.0 / 1000000 : 100.0 / 750000) / PharmaFactor, Contraband = common ? 0 : 2 };
+            r.Types.Add("CHEMICAL_SUPPLIES");
+            return r;
         }
 
         private static bool IsOurRecipe(string id)
@@ -279,11 +305,41 @@ namespace SchlichtSoehne
                         ChemicalProductHelper.GradeProduct(item);              // runs this postfix again, now settled
                         return;
                     }
+                    if (main != null && MixPartner.TryGetValue(main, out string partner)) GradeAsOne(item, main, partner);
                     Refresh(item);
                     if (item is GameItemElement element) element.HandleInnateModSprite();   // label colour, as for bottles
                 }
                 catch (Exception e) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] package grading failed: " + e.Message); }
             }
+        }
+
+        /// <summary>
+        /// Substances that only come together (owner, 2026-12-04): the vanilla Fanta Precursor is methylol and
+        /// stabilizing agent half and half (PreBuildChemHelper.CreateFantaPrecusorBottle). A package of it is graded by
+        /// both together, as one ingredient, instead of by the main one's half share (which made it Cut Product).
+        /// </summary>
+        internal static readonly Dictionary<string, string> MixPartner = new Dictionary<string, string>
+        {
+            ["methylol"] = "stabilizing_agent",
+            ["stabilizing_agent"] = "methylol",
+        };
+
+        /// <summary>The vanilla grading (ChemicalProductHelper.GradeProduct: purity tag and grade by the same
+        /// thresholds), with the share of main and partner together.</summary>
+        private static void GradeAsOne(GameItem item, string main, string partner)
+        {
+            int total = ChemicalHelper.GetTotalVolume(item);
+            int part = item.GetTagReadonly(Liquid.GetCurrentPartFromId(partner)).GetInt();
+            if (total <= 0 || part <= 0) return;
+            double ratio = 100.0 * (item.GetTagReadonly(Liquid.GetCurrentPartFromId(main)).GetInt() + (long)part) / total;
+            item.ModifyTag("CHEMICAL_PRODUCT_PURITY_TAG", t => t.Enable().SetDouble(ratio));
+            ChemicalProductHelper.SetPurityFeature(item,
+                ratio >= 99.0 ? ItemConditionList.CreateLabPure() :
+                ratio >= 90.0 ? ItemConditionList.CreatePharmaGrade() :
+                ratio >= 80.0 ? ItemConditionList.CreateNearPharma() :
+                ratio >= 60.0 ? ItemConditionList.CreateStreetStandard() :
+                ratio >= 45.0 ? ItemConditionList.CreateCutProduct() :
+                ratio >= 30.0 ? ItemConditionList.CreateJunkGrade() : ItemConditionList.CreateStarchGrade());
         }
 
         // ---------------------------------------------------------------- Chem Finisher recipes
@@ -333,10 +389,18 @@ namespace SchlichtSoehne
         /// <summary>A package of the given size filled with `parts` (liquid id -> share in percent), graded.</summary>
         public static GameItem Spawn(Size size, params (string id, int percent)[] parts)
         {
+            var ul = new Dictionary<string, int>();
+            foreach (var (id, percent) in parts) ul[id] = (int)((long)size.VolumeUl * percent / 100);
+            return SpawnUl(size, ul);
+        }
+
+        /// <summary>A package of the given size filled with `parts` (liquid id -> µl), graded.</summary>
+        public static GameItem SpawnUl(Size size, Dictionary<string, int> parts)
+        {
             var item = DirectoryMaster.Item(size.Id, true);                    // owned, like a pressed one
             ChemicalHelper.RemoveAllLiquid(item);
-            foreach (var (id, percent) in parts)
-                ChemicalHelper.SetChemContentUL(item, id, (int)((long)size.VolumeUl * percent / 100));
+            foreach (var kv in parts)
+                if (kv.Value > 0) ChemicalHelper.SetChemContentUL(item, kv.Key, kv.Value);
             ChemicalProductHelper.GradeProduct(item);
             return item;
         }

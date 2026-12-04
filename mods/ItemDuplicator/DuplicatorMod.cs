@@ -28,6 +28,7 @@ namespace ItemDuplicator
             // Share of Hypertech Smuggler visits that offer the Duplicator (it is an occasional endgame stock item).
             SmugglerChance = cfg.Define("smuggler_chance", 20f, "Shop", () => ModHelper.GetLocalized(ModId, "opt_smuggler"),
                 2f, 100f, tooltip: () => ModHelper.GetLocalized(ModId, "opt_smuggler_tip"));       // 0.1x, percent
+            SmugglerChance.OnChanged += _ => WriteMerchantStock();
 
             // Item factories are registered when the game builds the mod item directory.
             ModHook.OnModItemDirectoryInit += dir => dir.Add(DuplicatorMachine.ItemId, DuplicatorMachine.Create);
@@ -35,6 +36,7 @@ namespace ItemDuplicator
 
         public void OnEnable()
         {
+            WriteMerchantStock();                     // Better Merchants' night shops (see MerchantTables)
             // Developer-only spawn entry (F9 dev menu, needs dev.txt); plain English on purpose.
             ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Duplicator",
                 () => SpawnAndPlace(DuplicatorMachine.ItemId), false);
@@ -61,6 +63,14 @@ namespace ItemDuplicator
         }
 
         public void OnDisable() { }
+
+        /// <summary>
+        /// With Better Merchants, its Hypertech night shop offers the Duplicator at the Smuggler's chance (weight 1000 =
+        /// one copy a night), and having a table keeps the Duplicator out of its auto-stock everywhere else.
+        /// </summary>
+        private static void WriteMerchantStock() =>
+            MerchantTables.Set(ModId, "hypertech", DuplicatorMachine.ItemId,
+                (float)Math.Round(Math.Max(0f, Math.Min(100f, SmugglerChance.Value))) * 10f);
 
         /// <summary>Energy needed to copy `item` (and everything inside it) under the current settings.</summary>
         public static int CostFor(GameItem item)

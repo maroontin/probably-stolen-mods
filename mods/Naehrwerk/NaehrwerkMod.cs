@@ -40,6 +40,7 @@ namespace Naehrwerk
             SettingsSliders.Notes["repRolls"] = v => Representative.HaulNote((int)Math.Round(v));   // the haul's spread next to the value
             Representative.Enable();
             Representative.RegisterTables();        // before the machine mods (this mod is their prerequisite) add entries
+            MerchantTables.Register(ModId, "market");   // Better Merchants: opt out of its auto-stock (see MerchantTables)
             // Developer-only (F9 dev menu, needs dev.txt), like the dispenser's Waste Management entries.
             ModHelper.AddDebugFunction(ModId, "Modding", "Nährwerk: contact unlocked",
                 () => { NetworkUpgrade.MarkUnlockedSilently(ContactUpgrade); Representative.Unlock(); }, false);

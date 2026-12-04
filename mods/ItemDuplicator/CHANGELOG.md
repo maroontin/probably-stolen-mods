@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- With [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042), the Duplicator also turns up at its Hypertech night shop, at the Hypertech Smuggler's chance from the settings, and no longer at any other of its shops.
+
 ## [1.2.1] - 2026-12-03
 
 ### Changed

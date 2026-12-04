@@ -34,3 +34,14 @@ packLargeTin,大铁罐
 packLargeTinFlavor,Schlicht & Söhne。一升，盖子盖得牢。
 packSack,袋
 packSackFlavor,Schlicht & Söhne。两升，缝得严实。
+merchantWeightMedicine,"Better Merchants：药品权重（Ashvin Clinic）"
+merchantWeightChemical,"Better Merchants：化学品权重（Underground Chemist）"
+merchantWeightRestricted,"Better Merchants：管制化学品权重（Underground Chemist）"
+merchantWeightDrug,"Better Merchants：非法药物权重（Underground Chemist）"
+merchantWeightTip,"仅在安装 Better Merchants 模组时有效：此商店出售装有这些化学品的 Schlicht & Söhne 包装的频率（活性成分为安瓿至样品罐，其他最大到铁罐）。1000 为每晚一个，500 为平均每两晚一个，2000 为每晚两个。0 表示从不。活性成分为街头品质，其他与化学用品中的化学品一样纯。"
+sellerPackageChance,"卖家带来包装的几率 (%)"
+sellerPackageChanceTip,"每次来访、每种化学品，来访卖家带来一个 Schlicht & Söhne 包装的几率：低级化学家、可疑药剂师、拾荒者和小偷药品卖家，以及化学和药品快递员。活性成分为街头品质，其他与化学用品中的化学品一样纯。日用品卖家和废品商按“箱子出售几率”带来空箱子。"
+cutProductChance,"掺兑级活性成分 (%)"
+cutProductChanceTip,"来自化学家或来访卖家的包装活性成分（咖啡因、芬太、奥克莫吸等）为掺兑级（45% 至 60% 活性成分）的几率。其余为街头标准，除非判定为近药用级。0 表示从不。"
+nearPharmaChance,"近药用级活性成分 (%)"
+nearPharmaChanceTip,"来自化学家或来访卖家的包装活性成分为近药用级（80% 至 90% 活性成分）的几率。其余为街头标准，除非判定为掺兑级。0 表示从不。"

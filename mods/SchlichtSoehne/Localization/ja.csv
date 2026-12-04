@@ -34,3 +34,14 @@ packLargeTin,大缶
 packLargeTinFlavor,Schlicht & Söhne。1リットル、外れないふた付き。
 packSack,袋
 packSackFlavor,Schlicht & Söhne。2リットル、縫い閉じ。
+merchantWeightMedicine,"Better Merchants：医薬品の重み（Ashvin Clinic）"
+merchantWeightChemical,"Better Merchants：化学薬品の重み（Underground Chemist）"
+merchantWeightRestricted,"Better Merchants：規制化学薬品の重み（Underground Chemist）"
+merchantWeightDrug,"Better Merchants：違法薬物の重み（Underground Chemist）"
+merchantWeightTip,"Better Merchants MOD 導入時のみ：この店がこれらの化学薬品の Schlicht & Söhne パッケージを並べる頻度（有効成分はアンプル～サンプル容器、その他は缶まで）。1000 で毎晩 1 個、500 で平均 2 晩に 1 個、2000 で毎晩 2 個。0 で入荷しません。有効成分は路上品質、その他は化学用品の化学薬品と同じ純度です。"
+sellerPackageChance,"売り手のパッケージ確率 (%)"
+sellerPackageChanceTip,"訪問ごと・化学薬品の種類ごとに、訪れた売り手が Schlicht & Söhne パッケージを持ってくる確率。対象は下級ケミスト、怪しい薬剤師、スカベンジャーと泥棒の医薬品売り、化学・医薬品の配達人です。有効成分は路上品質、その他は化学用品の化学薬品と同じ純度です。日用品売りとジャンク屋は「箱の入荷確率」で空の箱を持ってきます。"
+cutProductChance,"希釈製品の有効成分 (%)"
+cutProductChanceTip,"ケミストや訪れた売り手のパッケージ入り有効成分（カフェイン、ファンタ、Nomore など）が希釈製品（有効成分 45～60 %）になる確率。ほぼ医薬品が出なければ、残りは路上基準です。0 で発生しません。"
+nearPharmaChance,"ほぼ医薬品の有効成分 (%)"
+nearPharmaChanceTip,"ケミストや訪れた売り手のパッケージ入り有効成分がほぼ医薬品（有効成分 80～90 %）になる確率。希釈製品が出なければ、残りは路上基準です。0 で発生しません。"

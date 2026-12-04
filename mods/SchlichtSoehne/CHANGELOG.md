@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Visiting sellers now and then bring Schlicht & Söhne goods: chemicals in packages from the Lower Level Chemists, the Shady Pharmacist, the scavenger and thief med sellers and the chem and pharma couriers (medicines, chemicals, restricted chemicals or drugs, depending on who), and an empty case from the scavenger and thief household sellers and the Junker. Thieves' and the Shady Pharmacist's goods are stolen. The package chance is in the mod settings; cases use the trader chance.
+- With [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042), its chemists sell chemicals in Schlicht & Söhne packages: the Ashvin Clinic medicines (Caffeine, Contraceptive Hormones, Nomore), the Underground Chemist chemicals (Acid, Base, Lipobond Agent), restricted chemicals (Zyanide, Nightmare Extract, Reducing Agent, and Methylol mixed half and half with Stabilizing Agent, as in the Phanta precursor) and illegal drugs (Dream Cap Extract, Phanta). Active ingredients come in Ampoules, Vials and Sample Jars at street quality (mostly Street Standard, now and then Cut Product, sometimes Near Pharma; both chances are in the mod settings), the other chemicals up to the Tin and as pure as the ones from chemical supplies. How often is set per group in the mod settings (by default one of each a night).
+
+### Changed
+- Packages of the chemical supply reagents (Acid, Base, Lipobond Agent; Methylol, Stabilizing Agent, Reducing Agent) are now worth per litre what their supply crate is at the same purity (a Pharma Grade package), and the restricted ones count as contraband like it. Before, they were worth only their packaging.
+- A package of Methylol and Stabilizing Agent (the Phanta precursor) is graded by both together, like one ingredient, instead of by the larger half alone.
+
+### Fixed
+- With [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042), its night shops no longer sell empty, unlabelled packages (packages only come filled from a Chem Finisher). Instead its water shop offers the four empty cases and its Red Imp shop the Deposit Case, at the trader chance from the settings.
+
 ## [0.2.0] - 2026-12-03
 
 ### Added

@@ -28,6 +28,11 @@ namespace FoodPrinter
         public static ConfigEntry<float> ValuePer500Kcal;
         public static ConfigEntry<float> InventorChance;
         public static ConfigEntry<int> SieveDurability;
+        /// <summary>Better Merchants: weight of each nutrient block at its night shop (1000 = one a night, 0 = never).</summary>
+        public static ConfigEntry<int>[] MerchantBlockWeight;
+        /// <summary>Where each block sells with Better Merchants (owner, 2026-12-04), in MerchantBlockWeight order.</summary>
+        private static readonly (string nutrient, string slot)[] MerchantShops =
+            { ("mineral", "mining"), ("fat", "market"), ("protein", "market"), ("sugar", "farm") };
 
         public void Init(ModManifest manifest)
         {
@@ -48,6 +53,16 @@ namespace FoodPrinter
             SieveDurability = cfg.Define("sieve_durability", CoarseSieve.DefaultDurability, "Sieve", () => ModHelper.GetLocalized(ModId, "opt_sieve"),
                 40, 2000, tooltip: () => ModHelper.GetLocalized(ModId, "opt_sieve_tip"));          // 0.1x to 5x
             RepStock.DefineOptions(cfg);                          // what the Nährwerk representative brings
+            SellerStock.DefineOptions(cfg);                       // cubes from visiting food sellers
+            // Better Merchants' night shops (MerchantTables): weight 1000 = one block a night; 0 (never) to 5x.
+            MerchantBlockWeight = new ConfigEntry<int>[MerchantShops.Length];
+            for (int i = 0; i < MerchantShops.Length; i++)
+            {
+                string key = "merchantWeight" + char.ToUpperInvariant(MerchantShops[i].nutrient[0]) + MerchantShops[i].nutrient.Substring(1);
+                MerchantBlockWeight[i] = cfg.Define(key, 1000, "Better Merchants", () => ModHelper.GetLocalized(ModId, key),
+                    0, 5000, () => ModHelper.GetLocalized(ModId, "merchantWeightTip"));
+                MerchantBlockWeight[i].OnChanged += _ => WriteMerchantStock();
+            }
             ModHook.OnModItemDirectoryInit += RegisterItems;
         }
 
@@ -60,11 +75,14 @@ namespace FoodPrinter
             ModHook.OnCreateTooltipLate += AddTooltip;
             RepStock.Enable();                                    // what the Nährwerk representative brings
             DietPages.Enable();                                   // handbook pages only while Diet Expansion runs
+            WriteMerchantStock();                                 // Better Merchants' night shops (see MerchantTables)
             // Developer-only spawn entries (F9 dev menu, needs dev.txt); plain English on purpose.
             ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Food Printer",
                 () => SpawnAndPlace("Food Printer", PrinterMachine.CreateWithNote), false);
             ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn ZuFeSa Cube 2x2",
                 () => SpawnAndPlace(Cubes.IdFor(2), () => ModHelper.SpawnItem(Cubes.IdFor(2))), false);
+            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn 4 seller cubes (random size, purity, utilisation)",
+                () => { for (int i = 0; i < 4; i++) SpawnAndPlace("seller cube", SellerStock.SellerCube); }, false);
             ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn ZuFeSa Handbook",
                 () => SpawnAndPlace(HandbookId, CreateHandbook), false);
             // Nutrient blocks, one of each (owner, 2026-12-03; they replace the old bottles entry): pure = 100 % nutrient
@@ -122,6 +140,20 @@ namespace FoodPrinter
         internal static GameItem CreateHandbook() => Brand(ModHelper.SpawnPaperItem(ModId, HandbookId));
 
         private static void AddRecipesForNewGame(string difficultyId) => Blocks.AddRecipes();
+
+        /// <summary>
+        /// With Better Merchants, its night shops sell the nutrient blocks where the nutrient comes from (owner,
+        /// 2026-12-04): GP Mining the mineral block, the Gutter Market (and the retired rancher there) fat and protein,
+        /// the greenhouse (and the retired farmer) sugar; weights from the settings, 1000 = one a night. Spawned blocks go through the
+        /// representative's prebuilt entry (RepStock), so they come filled and contaminated like his. Having tables also
+        /// keeps every other item of this mod out of its auto-stock.
+        /// </summary>
+        private static void WriteMerchantStock()
+        {
+            for (int i = 0; i < MerchantShops.Length; i++)
+                MerchantTables.Set(ModId, MerchantShops[i].slot, Blocks.ItemId(MerchantShops[i].nutrient),
+                                   MerchantBlockWeight == null ? 1000f : Math.Max(0, MerchantBlockWeight[i].Value));
+        }
 
         private static void RegisterItems(ModItemDirectory dir)
         {

@@ -42,6 +42,7 @@ namespace NaehrwerkMeatLab
             ModHook.OnGameLoadedInit += WriteStockOnLoad;
             ModHook.OnDifficultyApplied += WriteStockForNewGame;
             WriteStock();
+            MerchantTables.Register(ModId, "market");   // Better Merchants: opt out of its auto-stock (see MerchantTables)
 
             // Developer-only spawn entries (F9 dev menu, needs dev.txt); plain English on purpose.
             ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Meat Culture Lab",

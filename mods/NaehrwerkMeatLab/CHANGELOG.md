@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- With [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042), its night shops leave this mod's items to the Nährwerk AG representative.
+
 ## [1.1.2] - 2026-12-03
 
 ### Fixed
