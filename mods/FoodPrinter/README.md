@@ -2,16 +2,16 @@
 
 ![Food Cubes - a Nutrient Bars Addon](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) · version 2.3.1 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) · version 2.4.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *Nährwerk AG proudly presents the greatest leap in nutrition since the spoon: the ZuFeSa. Three pure ingredients, perfectly cubed, printed to order. Eat less often. Live more efficiently.*
 
 **Food Cubes** is the official Nährwerk AG expansion for the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237). Why press a bar when you can print a cube?
 
-## New in 2.3
+## New in 2.4
 
-- **Works with [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3848551152)**: install it and your cubes follow its rules like its bars do. Alcohol infusions, Ketogenic Diet labels with their value bonus, meat cubes for your animals, and a new Keto Cube recipe for the Food Printer. Optional: Food Cubes runs fine without it.
-- **Nutrient blocks**: sugar, protein, fat and minerals, pressed in the Chem Finisher. Edible ones feed you and your animals.
+- **Cubes from passing sellers**: scavenger and thief food sellers now and then bring a ZuFeSa of their own pressing, 1x1 to 3x3, no two alike. Nährwerk AG cannot vouch for their hygiene. The thief's are stolen, naturally.
+- **Works with [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042)**: its night shops sell nutrient blocks where the nutrient comes from: minerals at GP Mining, fat and protein at the Gutter Market, sugar at the greenhouse. The rest of the range stays with our representative.
 
 ## The Nährwerk AG Food Printer
 
@@ -57,15 +57,15 @@ With [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filed
 
 ## Availability
 
-The Inventor stocks the Coarse Sieve once Nutrient Bars are unlocked, and the Food Printer with its handbook once Upper Levels Waste Management is unlocked as well. With the Nährwerk AG contact (Wild, after Upper Levels Waste Management) the Nährwerk AG representative brings the printer and the handbook on every visit, and nutrient blocks now and then, at supplier prices. Each block costs what its nutrient is worth; contamination comes free of charge.
+The Inventor stocks the Coarse Sieve once Nutrient Bars are unlocked, and the Food Printer with its handbook once Upper Levels Waste Management is unlocked as well. With the Nährwerk AG contact (Wild, after Upper Levels Waste Management) the Nährwerk AG representative brings the printer and the handbook on every visit, and nutrient blocks now and then, at supplier prices. Each block costs what its nutrient is worth; contamination comes free of charge. Scavenger and thief food sellers sometimes bring a cube, and with Better Merchants its night shops sell nutrient blocks.
 
 ## Settings
 
-Energy per litre, value per 500 kcal, the Inventor's stock chance, the Coarse Sieve's capacity, how often the representative brings nutrient blocks, what each nutrient is worth per litre and how contaminated his blocks are can be changed in the mod settings.
+Energy per litre, value per 500 kcal, the Inventor's stock chance, the Coarse Sieve's capacity, how often the representative brings nutrient blocks, what each nutrient is worth per litre, how contaminated his blocks are, the food sellers' cube chance and how often each Better Merchants shop sells its block can be changed in the mod settings.
 
 ## Requirements
 
-Needs the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237) and the [Nährwerk AG](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) framework mod. Steam does not subscribe you to them automatically, so subscribe to both. Optional: [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3848551152) (see above). No special permissions needed.
+Needs the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237) and the [Nährwerk AG](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) framework mod. Steam does not subscribe you to them automatically, so subscribe to both. Optional: [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3848551152) (see above) and [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042). No special permissions needed.
 
 ## Source code
 

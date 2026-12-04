@@ -2,7 +2,7 @@
 
 ![Nährwerk AG](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) · version 1.2.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) · version 1.2.1 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *Nährwerk AG feeds the future: standardised, efficient, without waste. Our machines bring that future into your back room. Please have payment ready.*
 

@@ -2,7 +2,7 @@
 
 ![Nährwerk Meat Culture Lab](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847588030) · version 1.1.2 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847588030) · version 1.1.3 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *No pasture. No slaughter. No questions. Nährwerk AG grows tomorrow's protein from yesterday's salad, one chunk at a time.*
 

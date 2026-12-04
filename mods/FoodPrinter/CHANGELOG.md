@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-04
+
 ### Added
 - Scavenger and thief food sellers now and then bring a ZuFeSa, 1x1 to 3x3, printed at any utilisation from ingredients as contaminated as the Nährwerk AG representative's, so no two are alike (the thief's are stolen). The chance per visit is in the mod settings.
 - With [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042), its night shops sell nutrient blocks where their nutrient comes from: GP Mining the mineral block, the Gutter Market fat and protein, the greenhouse sugar, contaminated like the representative's. How often is set per block in the mod settings (by default one of each a night).
