@@ -5,7 +5,7 @@ namespace SchlichtSoehne
 {
     /// <summary>
     /// Optional support for Kuon's medicine crafting and certification mod (`MedicineCraftingbyKuon`, Workshop
-    /// 3847108241; owner, 2026-12-05). It adds Chem Finisher recipes for its medicines, so a package of one of their
+    /// 3847108241, source https://github.com/NstzJC/MedicineCraftingbyKuon; owner, 2026-12-05). It adds Chem Finisher recipes for its medicines, so a package of one of their
     /// active ingredients takes that medicine's value and types (Packages.Reference). Its own self-made doses are
     /// "Uncertified" until they go through its certifier: −50 % value (its Balance.json PendingPricePercent) and a
     /// contraband level per medicine. A package skipped all of that and sold like a certified original.

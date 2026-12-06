@@ -49,7 +49,7 @@ Two more Chem Finisher recipes: **Nutrient Tablets** from 15 ml of dry minerals 
 
 - [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042): its night shops pack their goods too, and its chemists sell chemicals in packages.
 - [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237) and [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3848551152): their bars in the kraft Display Box.
-- [Kuon's medicine crafting](https://steamcommunity.com/sharedfiles/filedetails/?id=3847108241): packages of its medicines count as uncertified, like its self-made doses.
+- [Kuon's medicine crafting](https://steamcommunity.com/sharedfiles/filedetails/?id=3847108241) ([GitHub](https://github.com/NstzJC/MedicineCraftingbyKuon)): packages of its medicines count as uncertified, like its self-made doses.
 
 ## Settings
 
