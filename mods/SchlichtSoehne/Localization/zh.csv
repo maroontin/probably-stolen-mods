@@ -1,17 +1,17 @@
-optTraderChance,箱子出售几率 (%)
-optTraderChanceTip,每次来访的几率，每种箱子单独判定：水贩会带来空的易拉罐提篮、配给箱、押金瓶箱或水瓶箱，红魔鬼快递员会带来空的押金瓶箱。
+optEmptyCaseChance,空容器几率（%）
+optEmptyCaseChanceTip,每次来访时，家居用品商贩带来一个空的 Schlicht & Söhne 容器的几率：易拉罐提篮、陈列盒、食品储藏箱、分拣包或瓶箱。其他商贩只会带装着货物的容器。
 drinkCrateName,易拉罐提篮
-drinkCrateDesc,可装八罐饮料，比传统六罐装多两罐。只接受你拥有的易拉罐。
-drinkCrateFlavor,Schlicht & Söhne。何必只满足于六罐？
-rationBoxName,配给箱
-rationBoxDesc,可装八份标准密封水配给，或十六份小份。只接受你拥有的配给。
-rationBoxFlavor,Schlicht & Söhne。水要整齐摆放，而不是堆成一堆。
-bottleCrateName,押金瓶箱
-bottleCrateDesc,可装八个空啤酒瓶或空葡萄酒瓶，就像啤酒箱。只接受你拥有的空瓶。
-bottleCrateFlavor,Schlicht & Söhne。空瓶放进箱子，别放在柜台上。
-waterCrateName,水瓶箱
-waterCrateDesc,可装八个 750 毫升或 450 毫升的塑料水瓶，十六个 250 毫升或四个 2 升的水瓶，满瓶空瓶均可。只接受你拥有的瓶子。
-waterCrateFlavor,Schlicht & Söhne。水瓶，直立成排。
+drinkCrateDesc,可装十二罐饮料或任何同样大小的物品，分三排直立。可随意混装。
+drinkCrateFlavor,Schlicht & Söhne。一打任何能站直的东西。
+drinkCrateCreamFlavor,Schlicht & Söhne。十二位站得笔直的公民。
+displayBoxName,陈列盒
+displayBoxDesc,可装能量棒、零食、密封水配给以及任何同样大小的物品，平放成两摞。可随意混装。
+rationBoxFlavor,Schlicht & Söhne。两摞。里面放什么是你的事。
+bottleCaseName,瓶箱
+bottleCaseDesc,可直立装八个瓶子，满瓶空瓶均可，或四个 2 升瓶这样的大瓶。任何同样大小的物品也能放。可随意混装。
+bottleCrateFlavor,Schlicht & Söhne。满的空的，瓶子就是瓶子。
+waterCrateFlavor,Schlicht & Söhne。八个瓶颈，不问来路。
+barCartonFlavor,Schlicht & Söhne。平放，平存。
 packName,{0}（{1}，{2}）
 packEmptyName,{0}，{1}
 packRecipe,{0}，{1}（任意物质）
@@ -34,14 +34,27 @@ packLargeTin,大铁罐
 packLargeTinFlavor,Schlicht & Söhne。一升，盖子盖得牢。
 packSack,袋
 packSackFlavor,Schlicht & Söhne。两升，缝得严实。
-merchantWeightMedicine,"Better Merchants：药品权重（Ashvin Clinic）"
-merchantWeightChemical,"Better Merchants：化学品权重（Underground Chemist）"
-merchantWeightRestricted,"Better Merchants：管制化学品权重（Underground Chemist）"
-merchantWeightDrug,"Better Merchants：非法药物权重（Underground Chemist）"
-merchantWeightTip,"仅在安装 Better Merchants 模组时有效：此商店出售装有这些化学品的 Schlicht & Söhne 包装的频率（活性成分为安瓿至样品罐，其他最大到铁罐）。1000 为每晚一个，500 为平均每两晚一个，2000 为每晚两个。0 表示从不。活性成分为街头品质，其他与化学用品中的化学品一样纯。"
-sellerPackageChance,"卖家带来包装的几率 (%)"
-sellerPackageChanceTip,"每次来访、每种化学品，来访卖家带来一个 Schlicht & Söhne 包装的几率：低级化学家、可疑药剂师、拾荒者和小偷药品卖家，以及化学和药品快递员。活性成分为街头品质，其他与化学用品中的化学品一样纯。日用品卖家和废品商按“箱子出售几率”带来空箱子。"
-cutProductChance,"掺兑级活性成分 (%)"
-cutProductChanceTip,"来自化学家或来访卖家的包装活性成分（咖啡因、芬太、奥克莫吸等）为掺兑级（45% 至 60% 活性成分）的几率。其余为街头标准，除非判定为近药用级。0 表示从不。"
-nearPharmaChance,"近药用级活性成分 (%)"
-nearPharmaChanceTip,"来自化学家或来访卖家的包装活性成分为近药用级（80% 至 90% 活性成分）的几率。其余为街头标准，除非判定为掺兑级。0 表示从不。"
+merchantWeightMedicine,Better Merchants：药品权重（Ashvin Clinic）
+merchantWeightChemical,Better Merchants：化学品权重（Underground Chemist）
+merchantWeightRestricted,Better Merchants：管制化学品权重（Underground Chemist）
+merchantWeightDrug,Better Merchants：非法药物权重（Underground Chemist）
+merchantWeightTip,仅在安装 Better Merchants 模组时有效：此商店出售装有这些化学品的 Schlicht & Söhne 包装的频率（活性成分为安瓿至样品罐，其他最大到铁罐）。1000 为每晚一个，500 为平均每两晚一个，2000 为每晚两个。0 表示从不。活性成分为街头品质，其他与化学用品中的化学品一样纯。
+sellerPackageShare,商贩的包装货（%）
+sellerPackageShareTip,摆出化学精制机产品或化学用品箱的商贩，带来同类 Schlicht & Söhne 包装货的频率：药品随咖啡因药片、避孕药和奥克莫吸注射器出现，毒品随一小瓶“梦尘”和芬太片出现，管制化学品随一小瓶“梦魇尘”、山奈德片和管制化学用品出现，化学品随普通化学用品出现。100 表示每次都带，包装货出现得和这些物品一样频繁。0 表示从不。有效成分为街头品质，其余与化学用品箱中的化学品一样纯。
+cutProductChance,掺兑级活性成分 (%)
+cutProductChanceTip,来自化学家或来访卖家的包装活性成分（咖啡因、芬太、奥克莫吸等）为掺兑级（45% 至 60% 活性成分）的几率。其余为街头标准，除非判定为近药用级。0 表示从不。
+nearPharmaChance,近药用级活性成分 (%)
+nearPharmaChanceTip,来自化学家或来访卖家的包装活性成分为近药用级（80% 至 90% 活性成分）的几率。其余为街头标准，除非判定为掺兑级。0 表示从不。
+uncertified,未认证
+uncertifiedCut,未认证药品降价（%）
+uncertifiedCutTip,仅限安装 Kuon 的药品制作模组时：其药品（Phagimycin、Oxymo、Immunivax、Naloxgone、Synaprest、Blue Blood）的包装货未经认证，与该模组自制的剂量相同。包装货无法认证。它带有“未认证”标签，按此比例降低价值，并像未认证剂量一样属于违禁品。
+pantryName,食品储藏箱
+pantryDesc,可装果汁和牛奶盒、罐头、速食拉面以及任何同样大小的物品，分三排直立。可随意混装。
+pantryCrateFlavor,Schlicht & Söhne。三排。提把手，别提里面的东西。
+pantryCrateCreamFlavor,Schlicht & Söhne。全都站着，没有乱滚。
+optPackChance,打包出售几率（%）
+optPackChanceTip,商贩一起摆出的两件或更多物品装在 Schlicht & Söhne 容器里出售的几率，每次报价每种容器掷一次：饮料罐装进易拉罐提篮，瓶子装进瓶箱，食品和家居用品装进陈列盒或食品储藏箱，小型药品、种子和药片装进分拣包，每包只装一种。容器价格为内容物加容器本身。
+sortingPackName,分拣包
+sortingPackDesc,可装十二件小物品，种子、药丸、安瓿或任何同样大小的物品，分四层每层三件。可随意混装。
+sortingPackFlavor,Schlicht & Söhne。小事，已归档。
+sortingPackCreamFlavor,Schlicht & Söhne。所有会滚的东西都有个位置。

@@ -1,17 +1,17 @@
-optTraderChance,Szansa na ofertę skrzynek (%)
-optTraderChanceTip,"Szansa przy każdej wizycie, losowana osobno dla każdej skrzynki: Handlarz wodą przynosi puste nosidełko na puszki, puste pudełko na racje, pustą skrzynkę kaucyjną lub pustą skrzynkę na butelki wody, a Kurier Bordowego Biesa pustą skrzynkę kaucyjną."
+optEmptyCaseChance,Szansa na puste pojemniki (%)
+optEmptyCaseChanceTip,"Szansa na wizytę, że sprzedawca artykułów domowych przyniesie pusty pojemnik Schlicht & Söhne: nosidełko na puszki, pudełko ekspozycyjne, skrzynię spiżarnianą, pakiet sortujący lub skrzynkę na butelki. Inni sprzedawcy przynoszą pojemniki tylko z towarem w środku."
 drinkCrateName,Nosidełko na puszki
-drinkCrateDesc,"Mieści osiem puszek z napojami, o dwie więcej niż klasyczny sześciopak. Przyjmuje tylko puszki należące do ciebie."
-drinkCrateFlavor,Schlicht & Söhne. Po co poprzestawać na sześciu?
-rationBoxName,Pudełko na racje
-rationBoxDesc,Mieści osiem standardowych zapieczętowanych racji wody lub szesnaście małych. Przyjmuje tylko racje należące do ciebie.
-rationBoxFlavor,"Schlicht & Söhne. Woda ma stać w porządku, a nie leżeć na kupie."
-bottleCrateName,Skrzynka kaucyjna
-bottleCrateDesc,"Mieści osiem pustych butelek po piwie lub winie, jak skrzynka na piwo. Przyjmuje tylko puste butelki należące do ciebie."
-bottleCrateFlavor,"Schlicht & Söhne. Puste butelki do skrzynki, nie na ladę."
-waterCrateName,Skrzynka na butelki wody
-waterCrateDesc,"Mieści osiem plastikowych butelek wody 750 ml lub 450 ml, szesnaście 250 ml albo cztery 2 l, pełnych lub pustych. Przyjmuje tylko butelki należące do ciebie."
-waterCrateFlavor,Schlicht & Söhne. Woda – prosto i w rzędach.
+drinkCrateDesc,"Mieści dwanaście puszek z napojami lub cokolwiek innego tego rozmiaru, stojące w trzech rzędach. Dowolna mieszanka."
+drinkCrateFlavor,"Schlicht & Söhne. Tuzin wszystkiego, co stoi prosto."
+drinkCrateCreamFlavor,Schlicht & Söhne. Dwunastu prawych obywateli.
+displayBoxName,Pudełko ekspozycyjne
+displayBoxDesc,"Mieści batony, przekąski, zapieczętowane racje wody i cokolwiek innego tego rozmiaru, leżące w dwóch stosach. Dowolna mieszanka."
+rationBoxFlavor,"Schlicht & Söhne. Dwa stosy. Co do nich trafi, to już twoja sprawa."
+bottleCaseName,Skrzynka na butelki
+bottleCaseDesc,"Mieści osiem butelek, pełnych lub pustych, albo cztery duże, jak butelki 2 l, stojące. Pasuje też cokolwiek innego tego rozmiaru. Dowolna mieszanka."
+bottleCrateFlavor,"Schlicht & Söhne. Pełna czy pusta, butelka to butelka."
+waterCrateFlavor,"Schlicht & Söhne. Osiem szyjek, żadnych pytań."
+barCartonFlavor,"Schlicht & Söhne. Położone płasko, trzymane płasko."
 packName,"{0} ({1}, {2})"
 packEmptyName,"{0}, {1}"
 packRecipe,"{0}, {1} (dowolna substancja)"
@@ -34,14 +34,27 @@ packLargeTin,Duża puszka
 packLargeTinFlavor,"Schlicht & Söhne. Litr i wieczko, które trzyma."
 packSack,Worek
 packSackFlavor,"Schlicht & Söhne. Dwa litry, zaszyte."
-merchantWeightMedicine,"Better Merchants: waga leków (Ashvin Clinic)"
-merchantWeightChemical,"Better Merchants: waga chemikaliów (Underground Chemist)"
-merchantWeightRestricted,"Better Merchants: waga chemikaliów objętych ograniczeniami (Underground Chemist)"
-merchantWeightDrug,"Better Merchants: waga nielegalnych narkotyków (Underground Chemist)"
+merchantWeightMedicine,Better Merchants: waga leków (Ashvin Clinic)
+merchantWeightChemical,Better Merchants: waga chemikaliów (Underground Chemist)
+merchantWeightRestricted,Better Merchants: waga chemikaliów objętych ograniczeniami (Underground Chemist)
+merchantWeightDrug,Better Merchants: waga nielegalnych narkotyków (Underground Chemist)
 merchantWeightTip,"Tylko z modem Better Merchants: jak często ten sklep oferuje opakowanie Schlicht & Söhne z tymi chemikaliami (substancje czynne od ampułki do słoiczka na próbki, pozostałe do puszki). 1000 to jedno opakowanie na noc, 500 średnio co drugą noc, 2000 dwa na noc. 0 oznacza nigdy. Substancje czynne mają jakość uliczną, pozostałe są tak czyste jak chemikalia z zaopatrzenia chemicznego."
-sellerPackageChance,"Szansa na opakowanie u sprzedawców (%)"
-sellerPackageChanceTip,"Szansa przy każdej wizycie i dla każdego rodzaju chemikaliów, że odwiedzający sprzedawca przyniesie opakowanie Schlicht & Söhne: chemicy niskiego szczebla, podejrzany farmaceuta, sprzedawcy leków – zbieracze i złodzieje – oraz kurierzy chemiczni i farmaceutyczni. Substancje czynne mają jakość uliczną, pozostałe są tak czyste jak chemikalia z zaopatrzenia chemicznego. Sprzedawcy artykułów domowych i złomiarz przynoszą puste skrzynki według „Szansy na ofertę skrzynek”."
-cutProductChance,"Substancje czynne Produkt wymieszany (%)"
+sellerPackageShare,Opakowania sprzedawców (%)
+sellerPackageShareTip,"Jak często sprzedawca, który wykłada produkt finiszera chemicznego lub skrzynkę zaopatrzenia chemicznego, przynosi opakowanie Schlicht & Söhne tego samego rodzaju: leki z Tabletkami kofeinowymi, Tabletkami antykoncepcyjnymi i Strzykawkami Nomore, narkotyki z Fiolkami „Proszku Snów” i Tabletkami Fenty, chemikalia z ograniczeniami z Fiolkami „Proszku Koszmarów”, Tabletkami zyjanku i chemikaliami z ograniczeniami, chemikalia ze zwykłymi chemikaliami. 100 oznacza za każdym razem, więc opakowania pojawiają się tak często jak te przedmioty. 0 oznacza nigdy. Substancje czynne mają jakość uliczną, pozostałe są tak czyste jak chemikalia z zaopatrzenia."
+cutProductChance,Substancje czynne Produkt wymieszany (%)
 cutProductChanceTip,"Szansa, że zapakowana substancja czynna (Kofeina, Fenta, Nomore itp.) od chemika lub odwiedzającego sprzedawcy ma stopień Produkt wymieszany (45–60% substancji czynnej). Reszta to Jakość uliczna, chyba że wypadnie Jakość bliska farmaceutycznej. 0 oznacza nigdy."
-nearPharmaChance,"Substancje czynne Jakość bliska farmaceutycznej (%)"
+nearPharmaChance,Substancje czynne Jakość bliska farmaceutycznej (%)
 nearPharmaChanceTip,"Szansa, że zapakowana substancja czynna od chemika lub odwiedzającego sprzedawcy ma stopień Jakość bliska farmaceutycznej (80–90% substancji czynnej). Reszta to Jakość uliczna, chyba że wypadnie Produkt wymieszany. 0 oznacza nigdy."
+uncertified,Bez certyfikatu
+uncertifiedCut,Obniżka ceny leków bez certyfikatu (%)
+uncertifiedCutTip,"Tylko z modem Kuona do wytwarzania leków: opakowanie jednego z jego leków (Phagimycin, Oxymo, Immunivax, Naloxgone, Synaprest, Blue Blood) jest bez certyfikatu, jak domowe dawki z tego moda. Opakowań nie da się certyfikować. Ma etykietę Bez certyfikatu, która odejmuje tyle od jego wartości, i jest kontrabandą jak dawka bez certyfikatu."
+pantryName,Skrzynia spiżarniana
+pantryDesc,"Mieści kartony soku i mleka, konserwy, ramen instant i cokolwiek innego tego rozmiaru, stojące w trzech rzędach. Dowolna mieszanka."
+pantryCrateFlavor,"Schlicht & Söhne. Trzy rzędy. Noś za uchwyty, nie za zawartość."
+pantryCrateCreamFlavor,"Schlicht & Söhne. Wszystko stoi, nic się nie toczy."
+optPackChance,Szansa na zapakowane oferty (%)
+optPackChanceTip,"Szansa, że dwa lub więcej przedmiotów wyłożonych razem przez sprzedawcę przyjdzie zapakowanych w pojemnik Schlicht & Söhne, losowana raz na ofertę i rodzaj pojemnika: puszki w nosidełku na puszki, butelki w skrzynce na butelki, jedzenie i artykuły domowe w pudełku ekspozycyjnym lub skrzyni spiżarnianej, małe leki, nasiona i tabletki w pakiecie sortującym, jeden rodzaj na pakiet. Pojemnik kosztuje tyle, co jego zawartość plus on sam."
+sortingPackName,Pakiet sortujący
+sortingPackDesc,"Mieści dwanaście małych przedmiotów, nasiona, tabletki, ampułki lub cokolwiek innego tego rozmiaru, na czterech stopniach po trzy. Dowolna mieszanka."
+sortingPackFlavor,"Schlicht & Söhne. Drobne sprawy, uporządkowane."
+sortingPackCreamFlavor,"Schlicht & Söhne. Miejsce na wszystko, co się toczy."

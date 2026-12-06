@@ -1,17 +1,17 @@
-optTraderChance,상자 제공 확률 (%)
-optTraderChanceTip,"방문마다 상자별로 따로 판정되는 확률입니다. 물 상인은 빈 캔 캐리어, 배급 상자, 공병 상자 또는 물병 상자를, 레드 임프 배달원은 빈 공병 상자를 가져옵니다."
+optEmptyCaseChance,빈 용기 확률 (%)
+optEmptyCaseChanceTip,"방문마다 생활용품 판매자가 빈 Schlicht & Söhne 용기를 가져올 확률: 캔 캐리어, 진열 상자, 식료품 크레이트, 분류 팩 또는 병 케이스. 다른 판매자는 물건이 든 용기만 가져옵니다."
 drinkCrateName,캔 캐리어
-drinkCrateDesc,음료 캔 8개를 담을 수 있습니다. 일반 6개들이 팩보다 2개 더 많습니다. 내가 소유한 캔만 넣을 수 있습니다.
-drinkCrateFlavor,Schlicht & Söhne. 왜 6개로 만족하나요?
-rationBoxName,배급 상자
-rationBoxDesc,표준 밀봉 물 배급 8개 또는 작은 배급 16개를 담을 수 있습니다. 내가 소유한 배급만 넣을 수 있습니다.
-rationBoxFlavor,Schlicht & Söhne. 물은 쌓아 두지 말고 가지런히.
-bottleCrateName,공병 상자
-bottleCrateDesc,빈 맥주병이나 와인병 8개를 담을 수 있습니다. 맥주 상자와 같은 크기입니다. 내가 소유한 빈 병만 넣을 수 있습니다.
-bottleCrateFlavor,Schlicht & Söhne. 빈 병은 카운터가 아니라 상자에.
-waterCrateName,물병 상자
-waterCrateDesc,"750ml 또는 450ml 플라스틱 물병 8개, 250ml 물병 16개, 또는 2L 물병 4개를 담을 수 있습니다. 가득 찬 병도 빈 병도 됩니다. 내가 소유한 병만 넣을 수 있습니다."
-waterCrateFlavor,"Schlicht & Söhne. 물병은 똑바로, 줄 맞춰."
+drinkCrateDesc,음료 캔 12개 또는 같은 크기의 물건을 세 줄로 세워서 담습니다. 자유롭게 섞어 담을 수 있습니다.
+drinkCrateFlavor,Schlicht & Söhne. 똑바로 서는 건 뭐든 한 다스.
+drinkCrateCreamFlavor,Schlicht & Söhne. 꼿꼿한 시민 열두 명.
+displayBoxName,진열 상자
+displayBoxDesc,"바, 간식, 밀봉된 물 배급품 및 같은 크기의 물건을 두 더미로 눕혀서 담습니다. 자유롭게 섞어 담을 수 있습니다."
+rationBoxFlavor,Schlicht & Söhne. 두 더미. 무엇을 넣을지는 당신 마음.
+bottleCaseName,병 케이스
+bottleCaseDesc,병 8개(가득 찬 병이든 빈 병이든) 또는 2 L 병 같은 큰 병 4개를 세워서 담습니다. 같은 크기의 다른 물건도 들어갑니다. 자유롭게 섞어 담을 수 있습니다.
+bottleCrateFlavor,"Schlicht & Söhne. 가득 차든 비든, 병은 병."
+waterCrateFlavor,"Schlicht & Söhne. 병목 여덟 개, 질문 없음."
+barCartonFlavor,"Schlicht & Söhne. 평평하게 놓고, 평평하게 보관."
 packName,"{0} ({1}, {2})"
 packEmptyName,"{0}, {1}"
 packRecipe,"{0}, {1} (모든 물질)"
@@ -34,14 +34,27 @@ packLargeTin,대형 캔
 packLargeTinFlavor,"Schlicht & Söhne. 1리터, 잘 닫히는 뚜껑."
 packSack,자루
 packSackFlavor,"Schlicht & Söhne. 2리터, 꿰매어 봉함."
-merchantWeightMedicine,"Better Merchants: 의약품 가중치 (Ashvin Clinic)"
-merchantWeightChemical,"Better Merchants: 화학약품 가중치 (Underground Chemist)"
-merchantWeightRestricted,"Better Merchants: 규제 화학약품 가중치 (Underground Chemist)"
-merchantWeightDrug,"Better Merchants: 불법 약물 가중치 (Underground Chemist)"
+merchantWeightMedicine,Better Merchants: 의약품 가중치 (Ashvin Clinic)
+merchantWeightChemical,Better Merchants: 화학약품 가중치 (Underground Chemist)
+merchantWeightRestricted,Better Merchants: 규제 화학약품 가중치 (Underground Chemist)
+merchantWeightDrug,Better Merchants: 불법 약물 가중치 (Underground Chemist)
 merchantWeightTip,"Better Merchants 모드가 있을 때만: 이 상점이 이 화학약품들의 Schlicht & Söhne 포장을 내놓는 빈도입니다(유효 성분은 앰플~샘플 통, 나머지는 캔까지). 1000이면 매일 밤 1개, 500이면 평균 이틀에 1개, 2000이면 매일 밤 2개입니다. 0이면 나오지 않습니다. 유효 성분은 길거리 품질이며, 나머지는 화학 용품의 화학약품만큼 순수합니다."
-sellerPackageChance,"판매상의 포장 확률 (%)"
-sellerPackageChanceTip,"방문마다, 화학약품 종류마다 찾아온 판매상이 Schlicht & Söhne 포장을 가져올 확률입니다. 대상은 하급 화학자, 수상한 약사, 약탈자와 도둑 의약품 판매상, 화학 및 제약 배달원입니다. 유효 성분은 길거리 품질이며, 나머지는 화학 용품의 화학약품만큼 순수합니다. 생활용품 판매상과 고물상은 '상자 제공 확률'에 따라 빈 상자를 가져옵니다."
-cutProductChance,"희석 제품 유효 성분 (%)"
+sellerPackageShare,판매자의 포장품 (%)
+sellerPackageShareTip,"화학 마감기 제품이나 화학 보급 상자를 진열하는 판매자가 같은 종류의 Schlicht & Söhne 포장품을 함께 가져오는 빈도: 의약품은 카페인 알약, 피임약, Nomore 주사기와 함께, 마약은 드림 더스트 바이알과 판타 알약과 함께, 규제 화학물질은 나이트메어 더스트 바이알, 자이아나이드 알약, 규제 화학물질과 함께, 화학물질은 일반 화학물질과 함께. 100은 매번이며, 포장품이 그 물건들만큼 자주 나옵니다. 0은 절대 안 나옵니다. 유효 성분은 길거리 품질이고, 나머지는 보급 상자의 화학물질만큼 순수합니다."
+cutProductChance,희석 제품 유효 성분 (%)
 cutProductChanceTip,"화학자나 찾아온 판매상의 포장된 유효 성분(카페인, 판타, Nomore 등)이 희석 제품 등급(유효 성분 45~60%)일 확률입니다. 준의약품급이 나오지 않으면 나머지는 거리 표준입니다. 0이면 나오지 않습니다."
-nearPharmaChance,"준의약품급 유효 성분 (%)"
-nearPharmaChanceTip,"화학자나 찾아온 판매상의 포장된 유효 성분이 준의약품급(유효 성분 80~90%)일 확률입니다. 희석 제품이 나오지 않으면 나머지는 거리 표준입니다. 0이면 나오지 않습니다."
+nearPharmaChance,준의약품급 유효 성분 (%)
+nearPharmaChanceTip,화학자나 찾아온 판매상의 포장된 유효 성분이 준의약품급(유효 성분 80~90%)일 확률입니다. 희석 제품이 나오지 않으면 나머지는 거리 표준입니다. 0이면 나오지 않습니다.
+uncertified,미인증
+uncertifiedCut,미인증 의약품 가격 인하 (%)
+uncertifiedCutTip,"Kuon의 의약품 제작 모드가 있을 때만: 그 의약품(Phagimycin, Oxymo, Immunivax, Naloxgone, Synaprest, Blue Blood)의 포장품은 그 모드의 자가 제조 용량처럼 미인증입니다. 포장품은 인증할 수 없습니다. 미인증 라벨이 붙어 이만큼 가치가 깎이고, 미인증 용량처럼 밀수품입니다."
+pantryName,식료품 크레이트
+pantryDesc,"주스와 우유 팩, 통조림, 인스턴트 라면 및 같은 크기의 물건을 세 줄로 세워서 담습니다. 자유롭게 섞어 담을 수 있습니다."
+pantryCrateFlavor,Schlicht & Söhne. 세 줄. 내용물 말고 손잡이를 잡고 드세요.
+pantryCrateCreamFlavor,"Schlicht & Söhne. 모두 서 있고, 굴러다니는 건 없음."
+optPackChance,포장된 상품 확률 (%)
+optPackChanceTip,"판매자가 함께 진열한 물건 둘 이상이 Schlicht & Söhne 용기에 포장되어 올 확률로, 제안마다 용기 종류별로 한 번 굴립니다: 음료 캔은 캔 캐리어에, 병은 병 케이스에, 음식과 생활용품은 진열 상자나 식료품 크레이트에, 작은 의약품, 씨앗, 정제는 분류 팩에(팩마다 한 종류만). 용기 가격은 내용물에 용기 자체를 더한 값입니다."
+sortingPackName,분류 팩
+sortingPackDesc,"작은 물건 12개(씨앗, 알약, 앰플 또는 같은 크기의 물건)를 세 개씩 네 단에 담습니다. 자유롭게 섞어 담을 수 있습니다."
+sortingPackFlavor,"Schlicht & Söhne. 작은 일들, 정리 완료."
+sortingPackCreamFlavor,Schlicht & Söhne. 굴러가는 모든 것에 자리를.

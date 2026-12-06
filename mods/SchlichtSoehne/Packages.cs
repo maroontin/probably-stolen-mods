@@ -147,8 +147,12 @@ namespace SchlichtSoehne
                 foreach (var t in new List<string>(item.itemTypes ?? new List<string>())) item.RemoveGameItemType(t);
                 if (reference != null) foreach (var t in reference.Types) item.SetGameItemType(t);
                 else item.SetGameItemType("MATERIAL");
-                if (reference != null && reference.Contraband > 0) ContrabandHelper.InitContrabandItem(item, reference.Contraband);
+                // Kuon's medicines: an uncertified label and at least its uncertified contraband level (MedicineCrafting).
+                int uncertified = reference == null ? -1 : MedicineCrafting.Level(main);
+                int contraband = Math.Max(reference?.Contraband ?? 0, uncertified);
+                if (contraband > 0) ContrabandHelper.InitContrabandItem(item, contraband);
                 else if (item.IsTag("CONTRABAND_ITEM_TAG")) ContrabandHelper.RemoveContrabandStatus(item);
+                MedicineCrafting.Apply(item, uncertified >= 0);
             }
             catch (Exception e) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] package refresh failed: " + e.Message); }
         }
@@ -206,6 +210,14 @@ namespace SchlichtSoehne
                     try { RefreshTexts(item); } catch (Exception) { }
         }
 
+        /// <summary>Value, types and labels of every live package again (a setting changed).</summary>
+        public static void RefreshAll()
+        {
+            live.RemoveAll(w => !w.TryGetTarget(out _));
+            foreach (var w in live)
+                if (w.TryGetTarget(out var item)) Refresh(item);
+        }
+
         public static void OnTooltip(RichTextBuilder builder, GameItem item)
         {
             if (Is(item)) try { RefreshTexts(item); } catch (Exception) { }
@@ -233,7 +245,11 @@ namespace SchlichtSoehne
             if (refs.TryGetValue(ingredient, out var cached)) return cached;
 
             Ref found = null;
-            foreach (var recipe in list)
+            // Our tablet recipes (Tablets) only when no other product has the ingredient, so mineral packages keep the
+            // price of another mod's product (Food Cubes' mineral block) where there is one.
+            var candidates = list.FindAll(r => r != null && !Tablets.IsTabletRecipe(r.identifier));
+            candidates.AddRange(list.FindAll(r => r != null && Tablets.IsTabletRecipe(r.identifier)));
+            foreach (var recipe in candidates)
             {
                 if (recipe == null || recipe.activeIngredientId != ingredient || recipe.requiredVolume <= 0) continue;
                 if (IsOurRecipe(recipe.identifier)) continue;

@@ -1,17 +1,17 @@
-optTraderChance,Probabilidad de oferta de cajas (%)
-optTraderChanceTip,"Probabilidad por visita, tirada para cada caja por separado: el aguador trae un portalatas, una caja de raciones, una caja retornable o una caja de botellas de agua vacía, el mensajero de El Diablillo Rojo una caja retornable vacía."
+optEmptyCaseChance,Probabilidad de envases vacíos (%)
+optEmptyCaseChanceTip,"Probabilidad por visita de que un vendedor de artículos domésticos traiga un envase vacío de Schlicht & Söhne: un portalatas, una caja expositora, un cajón de despensa, un paquete clasificador o un botellero. Los demás vendedores solo traen envases con mercancía dentro."
 drinkCrateName,Portalatas
-drinkCrateDesc,"Lleva ocho latas, dos más que un pack de seis clásico. Solo acepta latas que te pertenecen."
-drinkCrateFlavor,Schlicht & Söhne. ¿Por qué conformarse con seis?
-rationBoxName,Caja de raciones
-rationBoxDesc,"Lleva ocho raciones de agua selladas estándar, o dieciséis pequeñas. Solo acepta raciones que te pertenecen."
-rationBoxFlavor,"Schlicht & Söhne. El agua va en orden, no amontonada."
-bottleCrateName,Caja retornable
-bottleCrateDesc,"Lleva ocho botellas vacías de cerveza o vino, como una caja de cerveza. Solo acepta botellas vacías que te pertenecen."
-bottleCrateFlavor,"Schlicht & Söhne. Los cascos van en la caja, no en el mostrador."
-waterCrateName,Caja de botellas de agua
-waterCrateDesc,"Lleva ocho botellas de agua de plástico de 750 ml o 450 ml, dieciséis de 250 ml o cuatro de 2 l, llenas o vacías. Solo acepta botellas que te pertenecen."
-waterCrateFlavor,"Schlicht & Söhne. Agua, de pie y en fila."
+drinkCrateDesc,"Lleva doce latas de bebida o cualquier otra cosa de su tamaño, de pie en tres filas. Mezcla libre."
+drinkCrateFlavor,Schlicht & Söhne. Una docena de todo lo que se mantenga erguido.
+drinkCrateCreamFlavor,Schlicht & Söhne. Doce ciudadanos rectos.
+displayBoxName,Caja expositora
+displayBoxDesc,"Lleva barritas, tentempiés, raciones de agua selladas y cualquier otra cosa de su tamaño, tumbadas en dos pilas. Mezcla libre."
+rationBoxFlavor,Schlicht & Söhne. Dos pilas. Lo que va dentro es asunto suyo.
+bottleCaseName,Botellero
+bottleCaseDesc,"Lleva ocho botellas, llenas o vacías, o cuatro grandes como las de 2 l, de pie. Cualquier otra cosa de su tamaño también cabe. Mezcla libre."
+bottleCrateFlavor,"Schlicht & Söhne. Llena o vacía, una botella es una botella."
+waterCrateFlavor,"Schlicht & Söhne. Ocho cuellos, ninguna pregunta."
+barCartonFlavor,"Schlicht & Söhne. Puesto plano, guardado plano."
 packName,"{0} ({1}, {2})"
 packEmptyName,"{0}, {1}"
 packRecipe,"{0}, {1} (cualquier sustancia)"
@@ -34,14 +34,27 @@ packLargeTin,Lata grande
 packLargeTinFlavor,"Schlicht & Söhne. Un litro, y una tapa que no se mueve."
 packSack,Saco
 packSackFlavor,"Schlicht & Söhne. Dos litros, bien cosidos."
-merchantWeightMedicine,"Better Merchants: peso de medicamentos (Ashvin Clinic)"
-merchantWeightChemical,"Better Merchants: peso de productos químicos (Underground Chemist)"
-merchantWeightRestricted,"Better Merchants: peso de químicos restringidos (Underground Chemist)"
-merchantWeightDrug,"Better Merchants: peso de drogas ilegales (Underground Chemist)"
+merchantWeightMedicine,Better Merchants: peso de medicamentos (Ashvin Clinic)
+merchantWeightChemical,Better Merchants: peso de productos químicos (Underground Chemist)
+merchantWeightRestricted,Better Merchants: peso de químicos restringidos (Underground Chemist)
+merchantWeightDrug,Better Merchants: peso de drogas ilegales (Underground Chemist)
 merchantWeightTip,"Solo con el mod Better Merchants: con qué frecuencia esta tienda ofrece un envase de Schlicht & Söhne con estos químicos (principios activos de ampolla a bote de muestra, los demás hasta la lata). 1000 es un envase por noche, 500 uno cada dos noches de media, 2000 dos por noche. 0 significa nunca. Los principios activos tienen calidad callejera; los demás, la misma pureza que los químicos de los suministros químicos."
-sellerPackageChance,"Probabilidad de envase de los vendedores (%)"
-sellerPackageChanceTip,"Probabilidad por visita y tipo de químico de que un vendedor de paso traiga un envase de Schlicht & Söhne: los químicos de bajo nivel, el farmacéutico turbio, los vendedores de medicinas carroñeros y ladrones y los mensajeros de química y farmacia. Los principios activos tienen calidad callejera; los demás, la misma pureza que los químicos de los suministros químicos. Los vendedores de artículos del hogar y el chatarrero traen cajas vacías según la «Probabilidad de oferta de cajas»."
-cutProductChance,"Principios activos Cortada (%)"
+sellerPackageShare,Paquetes de los vendedores (%)
+sellerPackageShareTip,"Con qué frecuencia un vendedor que expone un producto del finalizador químico o una caja de suministros químicos trae un paquete de Schlicht & Söhne del mismo tipo: medicamentos con las Pastillas de cafeína, las Píldoras anticonceptivas y los Inyectores de Noplús, drogas con el Vial de onírica y las Píldoras de Phanta, químicos restringidos con el Vial de onírica sombría, las Píldoras de zianirina y los químicos restringidos, químicos con los químicos comunes. 100 significa siempre, así los paquetes aparecen tan a menudo como esos artículos. 0 significa nunca. Los principios activos tienen calidad callejera, los demás son tan puros como los químicos de los suministros."
+cutProductChance,Principios activos Cortada (%)
 cutProductChanceTip,"Probabilidad de que un principio activo envasado (Cafeína, Phanta, Noplus, etc.) de un químico o vendedor de paso sea de grado Cortada (45 a 60 % de activo). El resto es Aceptable salvo que salga Pseudofarmacéutica. 0 significa nunca."
-nearPharmaChance,"Principios activos Pseudofarmacéutica (%)"
-nearPharmaChanceTip,"Probabilidad de que un principio activo envasado de un químico o vendedor de paso sea de grado Pseudofarmacéutica (80 a 90 % de activo). El resto es Aceptable salvo que salga Cortada. 0 significa nunca."
+nearPharmaChance,Principios activos Pseudofarmacéutica (%)
+nearPharmaChanceTip,Probabilidad de que un principio activo envasado de un químico o vendedor de paso sea de grado Pseudofarmacéutica (80 a 90 % de activo). El resto es Aceptable salvo que salga Cortada. 0 significa nunca.
+uncertified,Sin certificar
+uncertifiedCut,Rebaja de medicamentos sin certificar (%)
+uncertifiedCutTip,"Solo con el mod de fabricación de medicamentos de Kuon: un paquete de uno de sus medicamentos (Phagimycin, Oxymo, Immunivax, Naloxgone, Synaprest, Blue Blood) no está certificado, como las dosis caseras de ese mod. Los paquetes no se pueden certificar. Lleva la etiqueta Sin certificar, que le quita este porcentaje de valor, y es contrabando como la dosis sin certificar."
+pantryName,Cajón de despensa
+pantryDesc,"Lleva briks de zumo y leche, conservas, ramen instantáneo y cualquier otra cosa de su tamaño, de pie en tres filas. Mezcla libre."
+pantryCrateFlavor,"Schlicht & Söhne. Tres filas. Llévelo por las asas, no por el contenido."
+pantryCrateCreamFlavor,"Schlicht & Söhne. Todo de pie, nada rueda."
+optPackChance,Probabilidad de ofertas empaquetadas (%)
+optPackChanceTip,"Probabilidad de que dos o más artículos que un vendedor expone juntos lleguen empaquetados en un envase de Schlicht & Söhne, tirada una vez por oferta y tipo de envase: latas en un portalatas, botellas en un botellero, comida y artículos domésticos en una caja expositora o un cajón de despensa, medicamentos pequeños, semillas y pastillas en un paquete clasificador, un solo tipo por paquete. El envase cuesta su contenido más el propio envase."
+sortingPackName,Paquete clasificador
+sortingPackDesc,"Lleva doce objetos pequeños, semillas, pastillas, ampollas o cualquier otra cosa de su tamaño, en cuatro gradas de tres. Mezcla libre."
+sortingPackFlavor,"Schlicht & Söhne. Asuntos pequeños, archivados."
+sortingPackCreamFlavor,Schlicht & Söhne. Un sitio para todo lo que rueda.

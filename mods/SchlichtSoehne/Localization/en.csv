@@ -1,17 +1,17 @@
-optTraderChance,Crate offer chance (%)
-optTraderChanceTip,"Chance per visit, rolled for each crate separately: the Water Trader brings an empty Can Carrier, Ration Box, Deposit Case or Water Bottle Case, the Red Imp courier an empty Deposit Case."
+optEmptyCaseChance,Empty case chance (%)
+optEmptyCaseChanceTip,"Chance per visit that a household seller brings an empty Schlicht & Söhne case: a Can Carrier, Display Box, Pantry Crate, Sorting Pack or bottle case. Other sellers only bring cases with goods in them."
 drinkCrateName,Can Carrier
-drinkCrateDesc,"Holds eight drink cans, two more than a traditional six-pack. Only accepts cans you own."
-drinkCrateFlavor,"Schlicht & Söhne. Why settle for six?"
-rationBoxName,Ration Box
-rationBoxDesc,"Holds eight standard sealed water rations, or sixteen small ones. Only accepts rations you own."
-rationBoxFlavor,"Schlicht & Söhne. Water belongs in order, not in heaps."
-bottleCrateName,Deposit Case
-bottleCrateDesc,"Holds eight empty beer or wine bottles, like a beer case. Only accepts empty bottles you own."
-bottleCrateFlavor,"Schlicht & Söhne. Empties belong in the case, not on the counter."
-waterCrateName,Water Bottle Case
-waterCrateDesc,"Holds eight 750 ml or 450 ml plastic water bottles, sixteen 250 ml ones or four 2 l ones, full or empty. Only accepts bottles you own."
-waterCrateFlavor,"Schlicht & Söhne. Water, upright and in rows."
+drinkCrateDesc,"Holds twelve drink cans or anything else of their size, standing in three rows. Any mix."
+drinkCrateFlavor,"Schlicht & Söhne. A dozen of anything that stands up straight."
+drinkCrateCreamFlavor,"Schlicht & Söhne. Twelve upright citizens."
+displayBoxName,Display Box
+displayBoxDesc,"Holds bars, snacks, sealed water rations and anything else of their size, lying in two stacks. Any mix."
+rationBoxFlavor,"Schlicht & Söhne. Two stacks. What goes in them is your business."
+bottleCaseName,Bottle Case
+bottleCaseDesc,"Holds eight bottles, full or empty, or four large ones such as 2 l bottles, standing. Anything else of their size fits too. Any mix."
+bottleCrateFlavor,"Schlicht & Söhne. Full or empty, a bottle is a bottle."
+waterCrateFlavor,"Schlicht & Söhne. Eight necks, no questions."
+barCartonFlavor,"Schlicht & Söhne. Laid flat, kept flat."
 packName,"{0} ({1}, {2})"
 packEmptyName,"{0}, {1}"
 packRecipe,"{0}, {1} (any substance)"
@@ -39,9 +39,22 @@ merchantWeightChemical,"Better Merchants: chemicals weight (Underground Chemist)
 merchantWeightRestricted,"Better Merchants: restricted chemicals weight (Underground Chemist)"
 merchantWeightDrug,"Better Merchants: illegal drugs weight (Underground Chemist)"
 merchantWeightTip,"Only with the Better Merchants mod: how often this shop offers a Schlicht & Söhne package of these chemicals (active ingredients Ampoule to Sample Jar, others up to the Tin). 1000 is one package a night, 500 one every other night on average, 2000 two a night. 0 means never. Active ingredients are street quality, the others as pure as the chemicals from chemical supplies."
-sellerPackageChance,"Sellers' package chance (%)"
-sellerPackageChanceTip,"Chance per visit and kind of chemical that a visiting seller brings a Schlicht & Söhne package: the Lower Level Chemists, the Shady Pharmacist, the scavenger and thief med sellers and the chem and pharma couriers. Active ingredients are street quality, the others as pure as the chemicals from chemical supplies. Household sellers and the Junker bring empty cases at the trader chance."
+sellerPackageShare,"Sellers' packages (%)"
+sellerPackageShareTip,"How often a visiting seller who lays out a Chem Finisher product or a chemical supply crate brings a Schlicht & Söhne package of the same kind with it: medicines with Caffeine Pills, Birth Control Pills and Pink Alt Injectors, drugs with Dream Dust and Phanta Pills, restricted chemicals with Nightmare Dust, Zyanide Pills and Restricted Chemicals, chemicals with Common Chemicals. 100 means every time, so packages turn up as often as those items. 0 means never. Active ingredients are street quality, the others as pure as the chemicals from chemical supplies."
 cutProductChance,"Cut Product actives (%)"
 cutProductChanceTip,"Chance that a packaged active ingredient (Caffeine, Phanta, Nomore and so on) from a chemist or visiting seller is Cut Product grade (45 to 60 % active). The rest is Street Standard unless it rolls Near Pharma. 0 means never."
 nearPharmaChance,"Near Pharma actives (%)"
 nearPharmaChanceTip,"Chance that a packaged active ingredient from a chemist or visiting seller is Near Pharma grade (80 to 90 % active). The rest is Street Standard unless it rolls Cut Product. 0 means never."
+uncertified,"Uncertified"
+uncertifiedCut,"Uncertified medicine price cut (%)"
+uncertifiedCutTip,"Only with Kuon's medicine crafting mod: a package of one of its medicines (Phagimycin, Oxymo, Immunivax, Naloxgone, Synaprest, Blue Blood) is uncertified, like that mod's self-made doses. Packages can't be certified. It carries the Uncertified label, which takes this much off its value, and is contraband like the uncertified dose."
+pantryName,Pantry Crate
+pantryDesc,"Holds juice and milk cartons, canned food, instant ramen and anything else of their size, standing in three rows. Any mix."
+pantryCrateFlavor,"Schlicht & Söhne. Three rows. Carry it by the grips, not the contents."
+pantryCrateCreamFlavor,"Schlicht & Söhne. Everything standing, nothing rolling."
+optPackChance,Packed offer chance (%)
+optPackChanceTip,"Chance that two or more items a seller lays out together come packed in a Schlicht & Söhne case, rolled once per offer and kind of case: drink cans in a Can Carrier, bottles in a bottle case, food and household goods in a Display Box or Pantry Crate, small medicines, seeds and tablets in a Sorting Pack, one kind of item per pack. The case costs what is inside plus the case."
+sortingPackName,Sorting Pack
+sortingPackDesc,"Holds twelve small items, seeds, pills, ampoules or anything else of their size, in four tiers of three. Any mix."
+sortingPackFlavor,"Schlicht & Söhne. Small matters, filed."
+sortingPackCreamFlavor,"Schlicht & Söhne. A place for everything that rolls."

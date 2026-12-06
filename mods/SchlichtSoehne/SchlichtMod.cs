@@ -10,25 +10,34 @@ namespace SchlichtSoehne
     {
         public const string ModId = "schlichtSoehne";
 
-        public static ConfigEntry<float> TraderChance;
+        public static ConfigEntry<float> EmptyCaseChance;
 
         public void Init(ModManifest manifest)
         {
             var cfg = ModHelper.GetConfig(ModId);
 
             // Labels and tooltips are lazy lambdas: GetLocalized is not safe in Init.
-            TraderChance = cfg.Define("traderChance", 50f, "Shop", () => ModHelper.GetLocalized(ModId, "optTraderChance"),
-                5f, 100f, tooltip: () => ModHelper.GetLocalized(ModId, "optTraderChanceTip"));     // 0.1x, percent
-            TraderChance.OnChanged += _ => WriteMerchantStock();
+            // Household sellers' empty cases (owner, 2026-12-05): 10 % by default -> 1 to 50 %. A new key: the old
+            // "traderChance" (50 %) was rolled per case at the Water Trader and meant something else.
+            EmptyCaseChance = cfg.Define("emptyCaseChance", 10f, "Shop", () => ModHelper.GetLocalized(ModId, "optEmptyCaseChance"),
+                1f, 50f, tooltip: () => ModHelper.GetLocalized(ModId, "optEmptyCaseChanceTip"));
             ChemistStock.DefineOptions(cfg, WriteMerchantStock);      // Better Merchants' chemists (see ChemistStock)
             SellerStock.DefineOptions(cfg);                           // packages from visiting sellers
+            MedicineCrafting.DefineOptions(cfg);                      // Kuon's medicine mod: uncertified packages
+            Packing.DefineOptions(cfg);                               // offers that come packed in a case
 
             ModHook.OnModItemDirectoryInit += dir =>
             {
                 dir.Add(Crates.DrinkCrate.Id, Crates.DrinkCrate.Create);
+                dir.Add(Crates.DrinkCrateCream.Id, Crates.DrinkCrateCream.Create);
                 dir.Add(Crates.RationBox.Id, Crates.RationBox.Create);
                 dir.Add(Crates.BottleCrate.Id, Crates.BottleCrate.Create);
                 dir.Add(Crates.WaterCrate.Id, Crates.WaterCrate.Create);
+                dir.Add(Crates.BarCarton.Id, Crates.BarCarton.Create);
+                dir.Add(Crates.PantryCrate.Id, Crates.PantryCrate.Create);
+                dir.Add(Crates.PantryCrateCream.Id, Crates.PantryCrateCream.Create);
+                dir.Add(Crates.SortingPack.Id, Crates.SortingPack.Create);
+                dir.Add(Crates.SortingPackCream.Id, Crates.SortingPackCream.Create);
                 Packages.Register(dir);
             };
         }
@@ -39,66 +48,64 @@ namespace SchlichtSoehne
             WriteMerchantStock();                     // Better Merchants' night shops (see MerchantTables)
             // The Chem Finisher's package recipes: on load, and for a new game once the difficulty is applied.
             ModHook.OnGameLoadedInit += Packages.AddRecipes;
+            ModHook.OnGameLoadedInit += Tablets.AddRecipes;
             ModHook.OnDifficultyApplied += AddRecipesForNewGame;
             // Package texts again once the language is surely loaded, and before each tooltip (see Packages).
             ModHook.OnGameLoadedLate += Packages.RefreshAllTexts;
             ModHook.OnCreateTooltipEarly += Packages.OnTooltip;
 
             // Developer-only spawn entries (F9 dev menu, needs dev.txt); plain English on purpose.
-            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Drink Crate",
-                () => Common.SpawnAndPlace(Crates.DrinkCrate.Id), false);
-            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Ration Box",
-                () => Common.SpawnAndPlace(Crates.RationBox.Id), false);
-            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Deposit Crate",
-                () => Common.SpawnAndPlace(Crates.BottleCrate.Id), false);
-            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn 4 empty beer + 4 wine bottles",
-                () => { for (int i = 0; i < 4; i++) { Common.SpawnAndPlace("empty_beer_bottle"); Common.SpawnAndPlace("wine_bottle"); } }, false);
-            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn Water Bottle Crate",
-                () => Common.SpawnAndPlace(Crates.WaterCrate.Id), false);
-            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn 750/450/250 ml bottles",
-                () => { for (int i = 0; i < 3; i++) { Common.SpawnAndPlace("bottled_water"); Common.SpawnAndPlace("small_bottled_water"); Common.SpawnAndPlace("mini_bottle"); } }, false);
-            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn packages: caffeine, every size",
+            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn every case (both looks)",
+                () => { foreach (var c in Crates.All) Common.SpawnAndPlace(c.Id); }, false);
+            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn case contents (cans, food, bottles, small items)",
+                () =>
+                {
+                    foreach (var id in new[]
+                    {
+                        "soda_red", "soda_red", "energy_drink", "energy_drink", "mini_bottle",                   // carrier
+                        "water_ration", "water_ration_small", "water_ration_small", "li_eat_snackbar", "cat_bar",        // display box
+                        "nb_nutrient_bar", "nb_candy_bar",                                                       // (Nutrient Bar Dispenser)
+                        "processed_juice", "processed_milk", "processed_meat", "cup_noodle",                     // pantry crate
+                        "empty_beer_bottle", "wine_bottle", "bottled_water", "small_bottled_water", "large_bottled_water", // bottle case
+                        "caffeine_pill", "caffeine_pill", "water_tablet", "dream_cap_seed", "bloomberry_seed", "coffee_bean", // sorting pack
+                    })
+                        Common.SpawnAndPlace(id);
+                }, false);
+            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn packages (caffeine, every size)",
                 () => { foreach (var s in Packages.Sizes) Common.Place(Packages.Spawn(s, ("caffeine", 100)), s.Id); }, false);
-            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn packages: 50 ml street dream dust + 1 l cut mineral",
+            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn special packages (street, cut, Kuon, chemist stock)",
                 () =>
                 {
                     Common.Place(Packages.Spawn(Packages.Sizes[2], ("dream_cap_extract", 70), ("physical_contaminant", 30)), Packages.Sizes[2].Id);
                     Common.Place(Packages.Spawn(Packages.Sizes[6], ("mineral", 50), ("sugar", 30), ("physical_contaminant", 20)), Packages.Sizes[6].Id);
-                }, false);
-            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn chemist stock (one package per group)",
-                () => { foreach (var g in ChemistStock.Groups) Common.Place(ItemSpawner.Spawn(g.StockId), g.StockId); }, false);
-            ModHelper.AddDebugFunction(ModId, ModHelper.DEBUG_CATEGORY_SPAWN, "Spawn 12 cans + 6 rations",
-                () =>
-                {
-                    for (int i = 0; i < 6; i++) { Common.SpawnAndPlace("soda_red"); Common.SpawnAndPlace("energy_drink"); }
-                    for (int i = 0; i < 6; i++) Common.SpawnAndPlace(i % 2 == 0 ? "water_ration" : "water_ration_small");
+                    foreach (var id in new[] { "synaprest", "pe_oxymo", "pe_naloxgone" })
+                        Common.Place(Packages.Spawn(Packages.Sizes[1], (id, 100)), Packages.Sizes[1].Id);
+                    foreach (var g in ChemistStock.Groups) Common.Place(ItemSpawner.Spawn(g.StockId), g.StockId);
                 }, false);
         }
 
         public void OnDisable()
         {
             ModHook.OnGameLoadedInit -= Packages.AddRecipes;
+            ModHook.OnGameLoadedInit -= Tablets.AddRecipes;
             ModHook.OnDifficultyApplied -= AddRecipesForNewGame;
             ModHook.OnGameLoadedLate -= Packages.RefreshAllTexts;
             ModHook.OnCreateTooltipEarly -= Packages.OnTooltip;
             Packages.RemoveRecipes();
+            Tablets.RemoveRecipes();
             ChemistStock.Disable();
         }
 
-        private static void AddRecipesForNewGame(string difficultyId) => Packages.AddRecipes();
+        private static void AddRecipesForNewGame(string difficultyId) { Packages.AddRecipes(); Tablets.AddRecipes(); }
 
         /// <summary>
-        /// With Better Merchants, its night shops offer the empty cases where our sellers do: the Water Trader's shop
-        /// all four, the Red Imp's the Deposit Case, at the trader chance (weight 1000 = one copy a night); its chemists
-        /// filled packages (ChemistStock), by their weights. Having tables also keeps the packages out of its
-        /// auto-stock, which would make them empty.
+        /// With Better Merchants, its chemists sell filled packages (ChemistStock), by their weights (weight 1000 = one
+        /// copy a night). Its night shops offer no empty cases (owner, 2026-12-05: only household sellers do, and Better
+        /// Merchants has no household shop); having tables keeps all our items out of its auto-stock, which would make
+        /// packages empty and sell cases anywhere.
         /// </summary>
         private static void WriteMerchantStock()
         {
-            float weight = Common.TraderChance * 10f;
-            foreach (var id in new[] { Crates.DrinkCrate.Id, Crates.RationBox.Id, Crates.BottleCrate.Id, Crates.WaterCrate.Id })
-                MerchantTables.Set(ModId, "water", id, weight);
-            MerchantTables.Set(ModId, "redimp", Crates.BottleCrate.Id, weight);
             foreach (var g in ChemistStock.Groups)
                 MerchantTables.Set(ModId, g.Slot, g.StockId, g.Weight == null ? 1000f : Math.Max(0, g.Weight.Value));
         }

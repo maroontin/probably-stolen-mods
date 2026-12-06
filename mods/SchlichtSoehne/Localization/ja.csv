@@ -1,17 +1,17 @@
-optTraderChance,箱の入荷確率 (%)
-optTraderChanceTip,訪問ごとの確率で、箱ごとに個別に判定されます。水商人は空の缶キャリー、配給ボックス、デポジットケース、水ボトルケースを、レッド・インプの配達人は空のデポジットケースを持ってきます。
+optEmptyCaseChance,空の容器の確率（%）
+optEmptyCaseChanceTip,訪問ごとに、日用品の売り手が空の Schlicht & Söhne 容器を持ってくる確率：缶キャリー、ディスプレイボックス、パントリークレート、仕分けパック、ボトルケースのいずれか。ほかの売り手は商品入りの容器しか持ってこない。
 drinkCrateName,缶キャリー
-drinkCrateDesc,飲料缶を8本収納できます。一般的な6缶パックより2本多く入ります。所有している缶のみ入れられます。
-drinkCrateFlavor,Schlicht & Söhne。6本で満足する理由は？
-rationBoxName,配給ボックス
-rationBoxDesc,標準の密封水配給を8個、または小サイズを16個収納できます。所有している配給のみ入れられます。
-rationBoxFlavor,Schlicht & Söhne。水は山積みではなく、整然と。
-bottleCrateName,デポジットケース
-bottleCrateDesc,空のビール瓶またはワイン瓶を8本収納できます。ビールケースと同じ大きさです。所有している空き瓶のみ入れられます。
-bottleCrateFlavor,Schlicht & Söhne。空き瓶はカウンターではなく、ケースへ。
-waterCrateName,水ボトルケース
-waterCrateDesc,750 mlまたは450 mlのプラスチック製水ボトルを8本、250 mlを16本、または2 Lを4本収納できます。中身の有無は問いません。所有しているボトルのみ入れられます。
-waterCrateFlavor,Schlicht & Söhne。水は、まっすぐ並べて。
+drinkCrateDesc,飲料缶12本、または同じサイズのものを3列に立てて収納。組み合わせ自由。
+drinkCrateFlavor,Schlicht & Söhne。まっすぐ立つものなら何でも1ダース。
+drinkCrateCreamFlavor,Schlicht & Söhne。直立した12名の市民。
+displayBoxName,ディスプレイボックス
+displayBoxDesc,バー、スナック、密封された水の配給、または同じサイズのものを2つの山に寝かせて収納。組み合わせ自由。
+rationBoxFlavor,Schlicht & Söhne。2つの山。何を入れるかはあなた次第。
+bottleCaseName,ボトルケース
+bottleCaseDesc,ボトル8本（満でも空でも）、または2 Lボトルのような大きなもの4本を立てて収納。同じサイズのものなら何でも入る。組み合わせ自由。
+bottleCrateFlavor,Schlicht & Söhne。満でも空でも、ボトルはボトル。
+waterCrateFlavor,Schlicht & Söhne。8本の首、質問なし。
+barCartonFlavor,Schlicht & Söhne。平らに置いて、平らに保つ。
 packName,{0}（{1}、{2}）
 packEmptyName,{0}、{1}
 packRecipe,{0}、{1}（任意の物質）
@@ -34,14 +34,27 @@ packLargeTin,大缶
 packLargeTinFlavor,Schlicht & Söhne。1リットル、外れないふた付き。
 packSack,袋
 packSackFlavor,Schlicht & Söhne。2リットル、縫い閉じ。
-merchantWeightMedicine,"Better Merchants：医薬品の重み（Ashvin Clinic）"
-merchantWeightChemical,"Better Merchants：化学薬品の重み（Underground Chemist）"
-merchantWeightRestricted,"Better Merchants：規制化学薬品の重み（Underground Chemist）"
-merchantWeightDrug,"Better Merchants：違法薬物の重み（Underground Chemist）"
-merchantWeightTip,"Better Merchants MOD 導入時のみ：この店がこれらの化学薬品の Schlicht & Söhne パッケージを並べる頻度（有効成分はアンプル～サンプル容器、その他は缶まで）。1000 で毎晩 1 個、500 で平均 2 晩に 1 個、2000 で毎晩 2 個。0 で入荷しません。有効成分は路上品質、その他は化学用品の化学薬品と同じ純度です。"
-sellerPackageChance,"売り手のパッケージ確率 (%)"
-sellerPackageChanceTip,"訪問ごと・化学薬品の種類ごとに、訪れた売り手が Schlicht & Söhne パッケージを持ってくる確率。対象は下級ケミスト、怪しい薬剤師、スカベンジャーと泥棒の医薬品売り、化学・医薬品の配達人です。有効成分は路上品質、その他は化学用品の化学薬品と同じ純度です。日用品売りとジャンク屋は「箱の入荷確率」で空の箱を持ってきます。"
-cutProductChance,"希釈製品の有効成分 (%)"
-cutProductChanceTip,"ケミストや訪れた売り手のパッケージ入り有効成分（カフェイン、ファンタ、Nomore など）が希釈製品（有効成分 45～60 %）になる確率。ほぼ医薬品が出なければ、残りは路上基準です。0 で発生しません。"
-nearPharmaChance,"ほぼ医薬品の有効成分 (%)"
-nearPharmaChanceTip,"ケミストや訪れた売り手のパッケージ入り有効成分がほぼ医薬品（有効成分 80～90 %）になる確率。希釈製品が出なければ、残りは路上基準です。0 で発生しません。"
+merchantWeightMedicine,Better Merchants：医薬品の重み（Ashvin Clinic）
+merchantWeightChemical,Better Merchants：化学薬品の重み（Underground Chemist）
+merchantWeightRestricted,Better Merchants：規制化学薬品の重み（Underground Chemist）
+merchantWeightDrug,Better Merchants：違法薬物の重み（Underground Chemist）
+merchantWeightTip,Better Merchants MOD 導入時のみ：この店がこれらの化学薬品の Schlicht & Söhne パッケージを並べる頻度（有効成分はアンプル～サンプル容器、その他は缶まで）。1000 で毎晩 1 個、500 で平均 2 晩に 1 個、2000 で毎晩 2 個。0 で入荷しません。有効成分は路上品質、その他は化学用品の化学薬品と同じ純度です。
+sellerPackageShare,売り手のパッケージ（%）
+sellerPackageShareTip,ケミカルフィニッシャーの製品や化学品の補給箱を並べる売り手が、同じ種類の Schlicht & Söhne パッケージを持ってくる頻度：医薬品はカフェイン錠剤、避妊薬、Nomoreの注射器と一緒に、ドラッグは「ドリームダスト」の小瓶とファンタ錠剤と一緒に、規制化学品は「ナイトメアダスト」の小瓶、ジアン化物錠剤、規制化学品と一緒に、化学品は一般化学品と一緒に。100は毎回で、パッケージはそれらの品と同じ頻度で現れる。0は一度もなし。有効成分はストリート品質、それ以外は補給箱の化学品と同じ純度。
+cutProductChance,希釈製品の有効成分 (%)
+cutProductChanceTip,ケミストや訪れた売り手のパッケージ入り有効成分（カフェイン、ファンタ、Nomore など）が希釈製品（有効成分 45～60 %）になる確率。ほぼ医薬品が出なければ、残りは路上基準です。0 で発生しません。
+nearPharmaChance,ほぼ医薬品の有効成分 (%)
+nearPharmaChanceTip,ケミストや訪れた売り手のパッケージ入り有効成分がほぼ医薬品（有効成分 80～90 %）になる確率。希釈製品が出なければ、残りは路上基準です。0 で発生しません。
+uncertified,未認証
+uncertifiedCut,未認証医薬品の値引き（%）
+uncertifiedCutTip,Kuonの医薬品製造Modがある場合のみ：その医薬品（Phagimycin、Oxymo、Immunivax、Naloxgone、Synaprest、Blue Blood）のパッケージは、そのModの自家製の投与分と同じく未認証。パッケージは認証できない。「未認証」ラベルが付き、この割合だけ価値が下がり、未認証の投与分と同じく禁制品になる。
+pantryName,パントリークレート
+pantryDesc,ジュースや牛乳のパック、缶詰、インスタントラーメン、または同じサイズのものを3列に立てて収納。組み合わせ自由。
+pantryCrateFlavor,Schlicht & Söhne。3列。中身ではなく持ち手を持って運ぶこと。
+pantryCrateCreamFlavor,Schlicht & Söhne。すべて立てて、何も転がさない。
+optPackChance,梱包された品の確率（%）
+optPackChanceTip,売り手が一緒に並べた2つ以上の品が Schlicht & Söhne の容器に梱包されて届く確率。提示ごと、容器の種類ごとに1回判定：飲料缶は缶キャリー、ボトルはボトルケース、食品と日用品はディスプレイボックスかパントリークレート、小さな医薬品・種・錠剤は仕分けパック（1パックにつき1種類）。容器の価格は中身と容器自体の合計。
+sortingPackName,仕分けパック
+sortingPackDesc,小さなもの12個（種、錠剤、アンプル、または同じサイズのもの）を3個ずつ4段に収納。組み合わせ自由。
+sortingPackFlavor,Schlicht & Söhne。小さな用件、整理済み。
+sortingPackCreamFlavor,Schlicht & Söhne。転がるものすべてに居場所を。

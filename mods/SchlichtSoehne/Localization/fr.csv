@@ -1,17 +1,17 @@
-optTraderChance,Chance d'offre des caisses (%)
-optTraderChanceTip,"Chance par visite, tirée pour chaque caisse séparément : le vendeur d'eau apporte un porte-canettes, une boîte à rations, une caisse consignée ou une caisse à bouteilles d'eau vide, le livreur du Diable carmin une caisse consignée vide."
+optEmptyCaseChance,Chance de contenants vides (%)
+optEmptyCaseChanceTip,"Chance par visite qu'un vendeur d'articles ménagers apporte un contenant Schlicht & Söhne vide : un porte-canettes, une boîte de présentation, une caisse à provisions, un pack de tri ou un casier à bouteilles. Les autres vendeurs n'apportent des contenants qu'avec des marchandises dedans."
 drinkCrateName,Porte-canettes
-drinkCrateDesc,"Contient huit canettes, deux de plus qu'un pack de six classique. N'accepte que les canettes qui vous appartiennent."
-drinkCrateFlavor,Schlicht & Söhne. Pourquoi se contenter de six ?
-rationBoxName,Boîte à rations
-rationBoxDesc,"Contient huit rations d'eau scellées standard, ou seize petites. N'accepte que les rations qui vous appartiennent."
-rationBoxFlavor,"Schlicht & Söhne. L'eau se range, elle ne s'entasse pas."
-bottleCrateName,Caisse consignée
-bottleCrateDesc,"Contient huit bouteilles de bière ou de vin vides, comme une caisse de bière. N'accepte que les bouteilles vides qui vous appartiennent."
-bottleCrateFlavor,"Schlicht & Söhne. Les vides vont dans la caisse, pas sur le comptoir."
-waterCrateName,Caisse à bouteilles d'eau
-waterCrateDesc,"Contient huit bouteilles d'eau en plastique de 750 ml ou 450 ml, seize de 250 ml ou quatre de 2 l, pleines ou vides. N'accepte que les bouteilles qui vous appartiennent."
-waterCrateFlavor,"Schlicht & Söhne. L'eau, debout et bien rangée."
+drinkCrateDesc,"Contient douze canettes ou tout autre objet de leur taille, debout sur trois rangées. Mélange libre."
+drinkCrateFlavor,Schlicht & Söhne. Une douzaine de tout ce qui se tient droit.
+drinkCrateCreamFlavor,Schlicht & Söhne. Douze citoyens bien droits.
+displayBoxName,Boîte de présentation
+displayBoxDesc,"Contient barres, en-cas, rations d'eau scellées et tout autre objet de leur taille, couchés en deux piles. Mélange libre."
+rationBoxFlavor,Schlicht & Söhne. Deux piles. Ce que vous y mettez vous regarde.
+bottleCaseName,Casier à bouteilles
+bottleCaseDesc,"Contient huit bouteilles, pleines ou vides, ou quatre grandes comme les bouteilles de 2 l, debout. Tout autre objet de leur taille rentre aussi. Mélange libre."
+bottleCrateFlavor,"Schlicht & Söhne. Pleine ou vide, une bouteille reste une bouteille."
+waterCrateFlavor,"Schlicht & Söhne. Huit goulots, aucune question."
+barCartonFlavor,"Schlicht & Söhne. Posé à plat, gardé à plat."
 packName,"{0} ({1}, {2})"
 packEmptyName,"{0}, {1}"
 packRecipe,"{0}, {1} (toute substance)"
@@ -34,14 +34,27 @@ packLargeTin,Grande boîte
 packLargeTinFlavor,"Schlicht & Söhne. Un litre, et un couvercle qui tient."
 packSack,Sac
 packSackFlavor,"Schlicht & Söhne. Deux litres, cousu."
-merchantWeightMedicine,"Better Merchants : poids des médicaments (Ashvin Clinic)"
-merchantWeightChemical,"Better Merchants : poids des produits chimiques (Underground Chemist)"
-merchantWeightRestricted,"Better Merchants : poids des produits chimiques réglementés (Underground Chemist)"
-merchantWeightDrug,"Better Merchants : poids des drogues illégales (Underground Chemist)"
+merchantWeightMedicine,Better Merchants : poids des médicaments (Ashvin Clinic)
+merchantWeightChemical,Better Merchants : poids des produits chimiques (Underground Chemist)
+merchantWeightRestricted,Better Merchants : poids des produits chimiques réglementés (Underground Chemist)
+merchantWeightDrug,Better Merchants : poids des drogues illégales (Underground Chemist)
 merchantWeightTip,"Uniquement avec le mod Better Merchants : fréquence à laquelle cette boutique propose un emballage Schlicht & Söhne de ces produits (principes actifs de l’ampoule au pot d’échantillon, les autres jusqu’à la boîte). 1000 = un emballage par nuit, 500 = une nuit sur deux en moyenne, 2000 = deux par nuit. 0 = jamais. Les principes actifs sont de qualité de rue, les autres aussi purs que les produits des fournitures chimiques."
-sellerPackageChance,"Chance d’emballage des vendeurs (%)"
-sellerPackageChanceTip,"Chance par visite et par type de produit qu’un vendeur de passage apporte un emballage Schlicht & Söhne : les chimistes de bas niveau, le pharmacien louche, les vendeurs de médicaments récupérateurs et voleurs et les coursiers chimie et pharmacie. Les principes actifs sont de qualité de rue, les autres aussi purs que les produits des fournitures chimiques. Les vendeurs d’articles ménagers et le ferrailleur apportent des caisses vides selon la « Chance d’offre des caisses »."
-cutProductChance,"Principes actifs Produit coupé (%)"
+sellerPackageShare,Paquets des vendeurs (%)
+sellerPackageShareTip,"À quelle fréquence un vendeur qui expose un produit du finisseur chimique ou une caisse de produits chimiques apporte un paquet Schlicht & Söhne du même genre : médicaments avec la Caféine, les Pilules contraceptives et les Injecteurs de Zéromore, drogues avec la Poussière onirique et le Fantyl, produits chimiques réglementés avec la Poussière cauchemardesque, le Zyanide et les produits chimiques réglementés, produits chimiques avec les produits chimiques courants. 100 signifie à chaque fois, les paquets arrivent alors aussi souvent que ces articles. 0 signifie jamais. Les principes actifs sont de qualité de rue, les autres aussi purs que ceux des caisses de produits chimiques."
+cutProductChance,Principes actifs Produit coupé (%)
 cutProductChanceTip,"Chance qu’un principe actif emballé (Caféine, Fantyl, Zéromore, etc.) d’un chimiste ou d’un vendeur de passage soit de qualité Produit coupé (45 à 60 % d’actif). Le reste est Basique, sauf s’il tombe sur Quasi-labo. 0 = jamais."
-nearPharmaChance,"Principes actifs Quasi-labo (%)"
+nearPharmaChance,Principes actifs Quasi-labo (%)
 nearPharmaChanceTip,"Chance qu’un principe actif emballé d’un chimiste ou d’un vendeur de passage soit de qualité Quasi-labo (80 à 90 % d’actif). Le reste est Basique, sauf s’il tombe sur Produit coupé. 0 = jamais."
+uncertified,Non certifié
+uncertifiedCut,Réduction des médicaments non certifiés (%)
+uncertifiedCutTip,"Seulement avec le mod de fabrication de médicaments de Kuon : un paquet de l'un de ses médicaments (Phagimycin, Oxymo, Immunivax, Naloxgone, Synaprest, Blue Blood) n'est pas certifié, comme les doses faites maison de ce mod. Les paquets ne peuvent pas être certifiés. Il porte l'étiquette Non certifié, qui retire ce pourcentage de sa valeur, et c'est de la contrebande comme la dose non certifiée."
+pantryName,Caisse à provisions
+pantryDesc,"Contient briques de jus et de lait, conserves, ramen instantanés et tout autre objet de leur taille, debout sur trois rangées. Mélange libre."
+pantryCrateFlavor,"Schlicht & Söhne. Trois rangées. Portez-la par les poignées, pas par le contenu."
+pantryCrateCreamFlavor,"Schlicht & Söhne. Tout debout, rien qui roule."
+optPackChance,Chance d'offres emballées (%)
+optPackChanceTip,"Chance que deux objets ou plus exposés ensemble par un vendeur arrivent emballés dans un contenant Schlicht & Söhne, tirée une fois par offre et par type de contenant : canettes dans un porte-canettes, bouteilles dans un casier à bouteilles, nourriture et articles ménagers dans une boîte de présentation ou une caisse à provisions, petits médicaments, graines et comprimés dans un pack de tri, une seule sorte par pack. Le contenant coûte son contenu plus lui-même."
+sortingPackName,Pack de tri
+sortingPackDesc,"Contient douze petits objets, graines, pilules, ampoules ou tout autre objet de leur taille, sur quatre gradins de trois. Mélange libre."
+sortingPackFlavor,"Schlicht & Söhne. Les petites affaires, classées."
+sortingPackCreamFlavor,Schlicht & Söhne. Une place pour tout ce qui roule.

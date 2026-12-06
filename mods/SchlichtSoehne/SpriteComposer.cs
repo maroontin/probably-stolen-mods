@@ -40,6 +40,9 @@ namespace SchlichtSoehne
             public Piece Piece;
             public int X, Y;
             public GameItem Layers;
+            /// <summary>Depth: lower is drawn first (further back). Crates that stack items in rows set the row; the rest
+            /// leave 0 and are drawn by Y, then X.</summary>
+            public int Z;
         }
 
         // ---------------------------------------------------------------- pieces
@@ -71,13 +74,21 @@ namespace SchlichtSoehne
             return result;
         }
 
-        /// <summary>An item as it looks right now (a bottle at its fill level); null if its sprite is not available.</summary>
+        /// <summary>An item as it looks right now (a bottle at its fill level, another mod's bar or cube); null if its
+        /// sprite is not available. Other mods' items: the game keeps the mod's id in spriteAtlasPath and the sprite's
+        /// name in spritePath (GameItem.SetSpriteAndShapeFromMod), so the sprite comes from that mod's loaded list.</summary>
         public static Piece ForItem(GameItem item)
         {
-            if (item == null || item.useSpriteFromMod) return null;
+            if (item == null) return null;
             try
             {
-                var s = RenderHandler.TryLoadFromAtlas(item.spriteAtlasPath, item.spritePath);
+                Sprite s;
+                if (item.useSpriteFromMod)
+                {
+                    var owner = ModLoader.Mods.Find(m => m?.Manifest != null && m.Manifest.ID == item.spriteAtlasPath);
+                    if (owner == null || owner.Sprites == null || !owner.Sprites.TryGetValue(item.spritePath ?? "", out s)) return null;
+                }
+                else s = RenderHandler.TryLoadFromAtlas(item.spriteAtlasPath, item.spritePath);
                 return s == null ? null : Opaque(s);
             }
             catch (Exception e)
@@ -105,13 +116,28 @@ namespace SchlichtSoehne
                 var at = new Vector2(p.X - p.Piece.X0, -(p.Y - p.Piece.Top));
                 Add(list, p.Piece.Sprite, at, 0, false, priority++, false, Color.white, bw, bh);
                 if (p.Layers == null) continue;
+                bool isTurned = turnedFrom.TryGetValue(p.Piece.Sprite, out int srcW);       // the item's own sprite width
                 List<ItemSpriteModifier> own = null;
                 try { own = p.Layers.getItemSpriteModifierForItemFunc?.Invoke(p.Layers); }
                 catch (Exception e) { Debug.LogWarning("[SchlichtSoehne] could not read the layers of '" + p.Layers.identifier + "': " + e.Message); }
                 if (own == null) continue;
                 foreach (var m in own)                                    // the bottle's liquid, moved with the bottle
-                    if (m.sprite != null)
-                        Add(list, m.sprite, at + m.position, m.orientation, m.isFlipped, priority++, m.haveMask, m.color, bw, bh);
+                {
+                    if (m.sprite == null) continue;
+                    var sprite = m.sprite;
+                    var pos = m.position;
+                    if (isTurned)
+                    {
+                        // Turned like the piece (a quarter counter-clockwise): a layer at (dx, dt) from the item's top-left,
+                        // ow wide, lands at (dt, srcW - dx - ow) in the turned sprite (y down).
+                        if (m.orientation % 4 != 0 || m.isFlipped) continue;
+                        int ow = (int)sprite.rect.width;
+                        sprite = TurnSprite(sprite);
+                        if (sprite == null) continue;
+                        pos = new Vector2(-m.position.y, -(srcW - m.position.x - ow));
+                    }
+                    Add(list, sprite, at + pos, m.orientation, m.isFlipped, priority++, m.haveMask, m.color, bw, bh);
+                }
             }
             if (list.Count > 0)
                 list.Add(new ItemSpriteModifier(front.Sprite, Vector2.zero, 0, false, priority));
@@ -263,7 +289,48 @@ namespace SchlichtSoehne
             return new Piece { Sprite = ToSprite(dst, m.W, m.H), W = m.W, H = m.H };
         }
 
-        /// <summary>A sprite's pixels (bottom row first, as Unity stores them). Works for atlas sprites too.</summary>
+        private static readonly Dictionary<Sprite, Piece> turned = new Dictionary<Sprite, Piece>();
+        /// <summary>Turned sprite -> width of the sprite it was turned from (to turn its item's layers the same way).</summary>
+        private static readonly Dictionary<Sprite, int> turnedFrom = new Dictionary<Sprite, int>();
+        private static readonly Dictionary<Sprite, Sprite> turnedSprites = new Dictionary<Sprite, Sprite>();
+
+        /// <summary>The piece turned a quarter counter-clockwise (its top to the left): the small water ration lying on
+        /// its side in the Ration Box. A new texture once per sprite, measured again.</summary>
+        public static Piece Turned(Piece p)
+        {
+            if (p?.Sprite == null) return null;
+            if (turned.TryGetValue(p.Sprite, out var cached)) return cached;
+            Piece result = null;
+            var s = TurnSprite(p.Sprite);
+            if (s != null)
+            {
+                result = Measure(s);
+                turnedFrom[s] = (int)p.Sprite.rect.width;
+            }
+            turned[p.Sprite] = result;
+            return result;
+        }
+
+        /// <summary>A sprite turned a quarter counter-clockwise, as a new texture (cached); null if it cannot be read.</summary>
+        private static Sprite TurnSprite(Sprite sprite)
+        {
+            if (turnedSprites.TryGetValue(sprite, out var done)) return done;
+            Sprite result = null;
+            try
+            {
+                int w = (int)sprite.rect.width, h = (int)sprite.rect.height;
+                var src = Read(sprite);
+                var dst = new Color32[w * h];                             // h wide, w tall; rows bottom first
+                for (int y = 0; y < h; y++)
+                    for (int x = 0; x < w; x++)
+                        dst[x * h + (h - 1 - y)] = src[y * w + x];
+                result = ToSprite(dst, h, w);
+            }
+            catch (Exception e) { Debug.LogWarning("[SchlichtSoehne] could not turn a sprite: " + e.Message); }
+            turnedSprites[sprite] = result;
+            return result;
+        }
+
         internal static Color32[] Read(Sprite s)
         {
             var r = s.rect;

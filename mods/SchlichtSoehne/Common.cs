@@ -7,8 +7,18 @@ namespace SchlichtSoehne
     {
         public static string L(string key, params object[] args) => ModHelper.GetLocalized(SchlichtMod.ModId, key, args);
 
-        /// <summary>The "trader chance" setting as a whole percentage, 0 to 100.</summary>
-        public static int TraderChance => (int)Math.Round(Math.Max(0f, Math.Min(100f, SchlichtMod.TraderChance.Value)));
+        /// <summary>Whether a mod is installed and enabled. Read each time: a mod can be switched off in the Mods menu.</summary>
+        public static bool ModOn(string id)
+        {
+            try { return ModLoader.Mods.Exists(m => m?.Manifest != null && m.Manifest.ID == id && m.IsEnabled); }
+            catch (Exception) { return false; }
+        }
+
+        /// <summary>Nutrient Bar Dispenser: the kraft Display Box is only sold while it runs.</summary>
+        public static bool BarsOn => ModOn("nutrient_bar_dispenser");
+
+        /// <summary>The empty case chance of household sellers as a whole percentage, 0 to 100.</summary>
+        public static int EmptyCaseChance => (int)Math.Round(Math.Max(0f, Math.Min(100f, SchlichtMod.EmptyCaseChance.Value)));
 
         /// <summary>
         /// Grid size (in cells) of a vanilla item, read from a throwaway instance. Vanilla shapes come from the sprite,

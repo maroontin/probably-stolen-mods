@@ -1,17 +1,17 @@
-optTraderChance,Angebotschance für Kisten (%)
-optTraderChanceTip,"Chance pro Besuch, für jede Kiste einzeln gewürfelt: Der Wasserhändler bringt einen leeren Dosenträger, eine leere Rationsbox, einen leeren Pfandkasten oder einen leeren Wasserflaschenkasten, der Red-Imp-Kurier einen leeren Pfandkasten."
+optEmptyCaseChance,Chance auf leere Behälter (%)
+optEmptyCaseChanceTip,"Chance pro Besuch, dass ein Haushaltswarenhändler einen leeren Behälter von Schlicht & Söhne mitbringt: einen Dosenträger, Auslagekarton, Vorratskiste, Sortierpack oder Flaschenkasten. Andere Händler bringen Behälter nur mit Ware darin."
 drinkCrateName,Dosenträger
-drinkCrateDesc,"Fasst acht Getränkedosen, zwei mehr als ein klassisches Sixpack. Nimmt nur Dosen, die dir gehören."
-drinkCrateFlavor,Schlicht & Söhne. Warum sich mit sechs begnügen?
-rationBoxName,Rationsbox
-rationBoxDesc,"Fasst acht versiegelte Standard-Wasserrationen oder sechzehn kleine. Nimmt nur Rationen, die dir gehören."
-rationBoxFlavor,"Schlicht & Söhne. Wasser gehört in Ordnung, nicht auf Haufen."
-bottleCrateName,Pfandkasten
-bottleCrateDesc,"Fasst acht leere Bier- oder Weinflaschen, wie ein Bierkasten. Nimmt nur leere Flaschen, die dir gehören."
-bottleCrateFlavor,"Schlicht & Söhne. Leergut gehört in den Kasten, nicht auf die Theke."
-waterCrateName,Wasserflaschenkasten
-waterCrateDesc,"Fasst acht Wasserflaschen aus Kunststoff zu 750 ml oder 450 ml, sechzehn zu 250 ml oder vier zu 2 l, voll oder leer. Nimmt nur Flaschen, die dir gehören."
-waterCrateFlavor,"Schlicht & Söhne. Wasser, aufrecht und in Reih und Glied."
+drinkCrateDesc,"Fasst zwölf Getränkedosen oder alles andere ihrer Größe, stehend in drei Reihen. Beliebig gemischt."
+drinkCrateFlavor,"Schlicht & Söhne. Ein Dutzend von allem, was gerade steht."
+drinkCrateCreamFlavor,Schlicht & Söhne. Zwölf aufrechte Bürger.
+displayBoxName,Auslagekarton
+displayBoxDesc,"Fasst Riegel, Snacks, versiegelte Wasserrationen und alles andere ihrer Größe, liegend in zwei Stapeln. Beliebig gemischt."
+rationBoxFlavor,"Schlicht & Söhne. Zwei Stapel. Was hineinkommt, ist Ihre Sache."
+bottleCaseName,Flaschenkasten
+bottleCaseDesc,"Fasst acht Flaschen, voll oder leer, oder vier große wie 2-l-Flaschen, stehend. Alles andere ihrer Größe passt auch. Beliebig gemischt."
+bottleCrateFlavor,"Schlicht & Söhne. Voll oder leer, Flasche ist Flasche."
+waterCrateFlavor,"Schlicht & Söhne. Acht Hälse, keine Fragen."
+barCartonFlavor,"Schlicht & Söhne. Flach gelegt, flach gehalten."
 packName,"{0} ({1}, {2})"
 packEmptyName,"{0}, {1}"
 packRecipe,"{0}, {1} (beliebiger Stoff)"
@@ -34,14 +34,27 @@ packLargeTin,Große Blechdose
 packLargeTinFlavor,"Schlicht & Söhne. Ein Liter, und ein Deckel, der hält."
 packSack,Sack
 packSackFlavor,"Schlicht & Söhne. Zwei Liter, zugenäht."
-merchantWeightMedicine,"Better Merchants: Gewicht Medikamente (Ashvin Clinic)"
-merchantWeightChemical,"Better Merchants: Gewicht Chemikalien (Underground Chemist)"
-merchantWeightRestricted,"Better Merchants: Gewicht eingeschränkte Chemikalien (Underground Chemist)"
-merchantWeightDrug,"Better Merchants: Gewicht illegale Drogen (Underground Chemist)"
+merchantWeightMedicine,Better Merchants: Gewicht Medikamente (Ashvin Clinic)
+merchantWeightChemical,Better Merchants: Gewicht Chemikalien (Underground Chemist)
+merchantWeightRestricted,Better Merchants: Gewicht eingeschränkte Chemikalien (Underground Chemist)
+merchantWeightDrug,Better Merchants: Gewicht illegale Drogen (Underground Chemist)
 merchantWeightTip,"Nur mit dem Mod Better Merchants: Wie oft dieser Laden eine Schlicht-&-Söhne-Packung dieser Chemikalien anbietet (Wirkstoffe Ampulle bis Probendöschen, andere bis zur Blechdose). 1000 ist eine Packung pro Nacht, 500 im Schnitt jede zweite Nacht, 2000 zwei pro Nacht. 0 bedeutet nie. Wirkstoffe haben Straßenqualität, die anderen sind so rein wie die Chemikalien aus Chemiebedarf."
-sellerPackageChance,"Packungschance der Händler (%)"
-sellerPackageChanceTip,"Chance pro Besuch und Art von Chemikalie, dass ein vorbeikommender Händler eine Schlicht-&-Söhne-Packung mitbringt: die einfachen Chemiker, der zwielichtige Apotheker, die Plünderer- und Diebes-Medizinhändler und die Chemie- und Pharmakuriere. Wirkstoffe haben Straßenqualität, die anderen sind so rein wie die Chemikalien aus Chemiebedarf. Haushaltswarenhändler und der Schrotthändler bringen leere Kisten nach der „Angebotschance für Kisten“."
-cutProductChance,"Wirkstoffe Gepanschtes Produkt (%)"
+sellerPackageShare,Packungen der Händler (%)
+sellerPackageShareTip,"Wie oft ein Händler, der ein Produkt des Chemie-Finishers oder eine Kiste Chemikalien auslegt, eine Packung von Schlicht & Söhne derselben Art mitbringt: Medikamente zu Koffeinpillen, Antibabypillen und NoMore-Injektoren, Drogen zu Traumstaub und Phanta-Pillen, eingeschränkte Chemikalien zu Albtraumstaub, Zyanid-Pillen und eingeschränkten Chemikalien, Chemikalien zu gewöhnlichen Chemikalien. 100 heißt jedes Mal, Packungen kommen dann so oft wie diese Waren. 0 heißt nie. Wirkstoffe haben Straßenqualität, die übrigen sind so rein wie die Chemikalien aus den Chemiekisten."
+cutProductChance,Wirkstoffe Gepanschtes Produkt (%)
 cutProductChanceTip,"Chance, dass ein verpackter Wirkstoff (Koffein, Phanta, NoMore usw.) von einem Chemiker oder vorbeikommenden Händler die Stufe Gepanschtes Produkt hat (45 bis 60 % Wirkstoff). Der Rest ist Straßenstandard, außer es wird Beinahe pharmazeutische Qualität gewürfelt. 0 bedeutet nie."
-nearPharmaChance,"Wirkstoffe Beinahe pharmazeutische Qualität (%)"
+nearPharmaChance,Wirkstoffe Beinahe pharmazeutische Qualität (%)
 nearPharmaChanceTip,"Chance, dass ein verpackter Wirkstoff von einem Chemiker oder vorbeikommenden Händler die Stufe Beinahe pharmazeutische Qualität hat (80 bis 90 % Wirkstoff). Der Rest ist Straßenstandard, außer es wird Gepanschtes Produkt gewürfelt. 0 bedeutet nie."
+uncertified,Unzertifiziert
+uncertifiedCut,Preisabschlag unzertifizierter Medikamente (%)
+uncertifiedCutTip,"Nur mit Kuons Mod zur Medikamentenherstellung: Eine Packung eines seiner Medikamente (Phagimycin, Oxymo, Immunivax, Naloxgone, Synaprest, Blue Blood) ist unzertifiziert, wie die selbst hergestellten Dosen dieses Mods. Packungen lassen sich nicht zertifizieren. Sie trägt das Etikett Unzertifiziert, das so viel von ihrem Wert abzieht, und ist Schmuggelware wie die unzertifizierte Dosis."
+pantryName,Vorratskiste
+pantryDesc,"Fasst Saft- und Milchkartons, Konserven, Instant-Ramen und alles andere ihrer Größe, stehend in drei Reihen. Beliebig gemischt."
+pantryCrateFlavor,"Schlicht & Söhne. Drei Reihen. An den Griffen tragen, nicht am Inhalt."
+pantryCrateCreamFlavor,"Schlicht & Söhne. Alles steht, nichts rollt."
+optPackChance,Chance auf verpackte Angebote (%)
+optPackChanceTip,"Chance, dass zwei oder mehr Waren, die ein Händler zusammen auslegt, verpackt in einem Behälter von Schlicht & Söhne kommen, einmal pro Angebot und Behälterart gewürfelt: Getränkedosen im Dosenträger, Flaschen im Flaschenkasten, Lebensmittel und Haushaltswaren im Auslagekarton oder in der Vorratskiste, kleine Medikamente, Samen und Tabletten im Sortierpack, eine Sorte pro Pack. Der Behälter kostet seinen Inhalt plus sich selbst."
+sortingPackName,Sortierpack
+sortingPackDesc,"Fasst zwölf kleine Dinge, Samen, Pillen, Ampullen oder alles andere ihrer Größe, auf vier Stufen zu je drei. Beliebig gemischt."
+sortingPackFlavor,"Schlicht & Söhne. Kleinkram, abgelegt."
+sortingPackCreamFlavor,"Schlicht & Söhne. Ein Platz für alles, was rollt."

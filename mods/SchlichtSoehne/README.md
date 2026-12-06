@@ -2,24 +2,32 @@
 
 ![Schlicht & Söhne Storage Solutions](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849148211) · version 0.3.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849148211) · version 1.0.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *Schlicht & Söhne. Since 2187, everything has its place. Fewer loose things on the counter, more room on the shelf.*
 
-**Schlicht & Söhne Storage Solutions** adds four cases and boxes that pack loose drinks and bottles into one tidy item each, and eight containers in which the Chem Finisher packs any dry substance.
+**Schlicht & Söhne Storage Solutions** adds five cases, one for each size of goods and each in two looks, that show what is inside, and eight containers in which the Chem Finisher packs any dry substance.
 
-## Cases and boxes
+## Cases
 
-- **Can Carrier**: eight drink cans, two more than a traditional six-pack. Red Soda, Energy Drink and other mods' cans.
-- **Ration Box**: eight standard sealed water rations, sixteen small ones, or a mix.
-- **Deposit Case**: eight empty beer or wine bottles, the size of a beer case. Empties belong in the case, not on the counter.
-- **Water Bottle Case**: eight 750 ml or 450 ml plastic water bottles, sixteen 250 ml ones or four 2 l ones, full or empty.
+Every case goes by size alone: it takes anything of the sizes it is made for, from this game or from other mods, in any mix. Nothing that holds other items itself and no guns; bottles and other liquid containers are fine.
+
+- **Sorting Pack** (3x2): twelve 1x1 items, such as seeds, pills, Ampoules and Vials, in four tiers of three.
+- **Can Carrier** (5x3): twelve cans or anything else 1x2, standing in three rows of four.
+- **Display Box** (5x3): bars, snacks, sealed water rations and Flat Tins, lying in two overlapping stacks. The kraft look is made for the bars of the Nutrient Bar Dispenser.
+- **Pantry Crate** (5x4): cartons, cans of Peat, Instant Ramen and Tins, standing in three rows.
+- **Bottle Case** (5x4): eight beer, wine or water bottles, full or empty, the kraft Deposit look or the cream Water look.
 
 ## Good to know
 
-- The picture shows the real contents: every can, ration and bottle, bottles with their liquid and fill level.
-- Pack as tightly as you like. Only the space and the kind of item limit what goes in.
-- Cases and boxes only accept items you own, like the beer case.
+- The picture shows the real contents, each item with its own look, bottles with their liquid and fill level.
+- A case takes on the item types of what is inside, like the game's ammo boxes, and the tooltip lists its contents.
+- Selling from a case on the counter: a buyer takes out only what they want, and the case with the rest stays yours. A buyer who wants everything takes the case with it.
+- The underground exchange takes what is inside a case, item by item, and leaves the case.
+
+## Packed offers
+
+When a seller lays out two or more things of a kind, they sometimes come packed: drink cans in a Can Carrier, bottles in a Bottle Case, food and household goods in a Display Box or Pantry Crate, and small medicines, drugs, seeds and tablets in Sorting Packs, one kind of item per pack. The case costs what is inside plus the case, and once bought, what is inside is yours. Household sellers also bring an empty case now and then.
 
 ## Packages
 
@@ -31,18 +39,25 @@ The Chem Finisher gets eight new recipes. Each takes any dry substance from its 
 - **Sack** (2 l), woven plastic.
 
 A package is named after its main ingredient and gets the usual purity grade by that ingredient's share, from Lab Pure to Starch Grade. It is worth what the substance is worth in its usual Chem Finisher product (Dream Dust, Caffeine Pills and so on), sells to the same buyers and counts as contraband the same way; other substances are worth only their packaging. Labels, stickers and the powder behind the glass take on the colour of what is inside. Use a package on a liquid container to dissolve it again, or put it through the Blender.
+Visiting chemists and med sellers bring packages along with the matching vanilla goods.
 
-## Availability
+## Tablets
 
-The Water Trader sometimes brings empty cases and boxes at a low price, and the Red Imp courier sometimes brings an empty Deposit Case; household sellers and the Junker now and then bring one too. Any Chem Finisher can make packages, but the trade already uses them: the Lower Level Chemists, the Shady Pharmacist, the med sellers and the chem and pharma couriers sometimes bring a filled one (medicines, chemicals, restricted chemicals or drugs, depending on who). Active ingredients come in the small sizes at street quality, mostly Street Standard; supply chemicals come as pure as from chemical supplies, and Methylol only mixed with Stabilizing Agent, as in the Phanta precursor. With [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042) its Ashvin Clinic and Underground Chemist stock them too, its water shop the cases and its Red Imp shop the Deposit Case. Schlicht & Söhne sends no representatives: the containers speak for themselves.
+Two more Chem Finisher recipes: **Nutrient Tablets** from 15 ml of dry minerals and **Water Purification Tablets** from 15 ml of dry chlorine, like the vanilla ones.
+
+## Works with
+
+- [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042): its night shops pack their goods too, and its chemists sell chemicals in packages.
+- [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237) and [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3848551152): their bars in the kraft Display Box.
+- [Kuon's medicine crafting](https://steamcommunity.com/sharedfiles/filedetails/?id=3847108241): packages of its medicines count as uncertified, like its self-made doses.
 
 ## Settings
 
-The offer chance for cases (per visit and item, 50 % by default), the sellers' package chance, how often active ingredients come as Cut Product or Near Pharma (0 turns a grade off) and, with Better Merchants, how often each chemist sells each group can be changed in the mod settings.
+In the mod settings: the packed offer chance (20 %), the empty case chance per household seller visit (10 %), the share of chemist offers that bring a package (100 %), the Cut Product and Near Pharma chances of street packages, the value cut of uncertified medicine packages (66 %) and, with Better Merchants, how often its chemists sell packages.
 
 ## Requirements
 
-None. Works on its own and needs no special permissions. Optional: [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042).
+None. Works on its own and needs no special permissions.
 
 ## Source code
 
@@ -59,4 +74,5 @@ English, German, French, Spanish, Italian, Brazilian Portuguese, Polish, Russian
 
 ## Saves and uninstalling
 
-This mod adds new items. Before you remove the mod, empty your cases and boxes and sell or discard them and your packages. Anything left in a save without the mod, and anything stored inside it, may be lost. Updating from 0.1.0 is safe: the Deposit and Water Bottle Crates of older saves are the Deposit and Water Bottle Cases now.
+**1.0.0 breaks saves with Schlicht & Söhne cases in them:** the cases changed size, and saved ones do not carry over. Empty your cases, or sell or throw them away, before updating, or start a new game.
+This mod adds new items. Before you remove the mod, empty your cases and sell or discard them and your packages. Anything left in a save without the mod, and anything stored inside it, may be lost.
