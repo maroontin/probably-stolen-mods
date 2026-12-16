@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>unholyMeatObelisk</ID>
+  <Name>Unholy Meat Obelisk</Name>
+  <Author>Dezimal</Author>
+  <ModVersion>1.0.0</ModVersion>
+  <Description>Lets the Scrap Compactor press cans of Peat into a towering block of processed meat. Yes, it is processed.</Description>
+  <GameVersions>
+    <Version>1.0-1.*</Version>
+  </GameVersions>
+  <Assemblies>
+    <Assembly>UnholyMeatObelisk.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>
