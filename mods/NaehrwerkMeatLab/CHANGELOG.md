@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-16
+
+### Added
+- A Mod Settings button below Options, in the main menu and the pause menu: one window with the settings of every mod, so they can be changed during a run too. Made by OwnlyMe ([Mod Settings Menu](https://www.nexusmods.com/probablystolen/mods/1727)), included in this mod.
+- With [AdvancedUI](https://steamcommunity.com/sharedfiles/filedetails/?id=3833989753), the Meat Culture Lab's tooltip lines appear in its sections (Status, Attributes, Contents, Progress) instead of under Other.
+
 ## [1.1.3] - 2026-12-04
 
 ### Changed

@@ -220,7 +220,15 @@ namespace SchlichtSoehne
 
         public static void OnTooltip(RichTextBuilder builder, GameItem item)
         {
-            if (Is(item)) try { RefreshTexts(item); } catch (Exception) { }
+            if (Is(item)) try { EnsureReferences(); RefreshTexts(item); } catch (Exception) { }
+        }
+
+        /// <summary>Once the game has loaded (every mod's recipes are in): the reference table, then the texts.</summary>
+        public static void OnLoadedLate()
+        {
+            try { EnsureReferences(); }
+            catch (Exception e) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] could not build the package references: " + e.Message); }
+            RefreshAllTexts();
         }
 
         // ---------------------------------------------------------------- reference product (value and types)
@@ -234,47 +242,66 @@ namespace SchlichtSoehne
 
         private static readonly Dictionary<string, Ref> refs = new Dictionary<string, Ref>();
         private static int refsBuiltFor = -1;                                 // recipe count the cache was built for
+        private static bool buildingRefs;
 
         /// <summary>The first other Chem Finisher product with this active ingredient (vanilla recipes come first in
-        /// the list), read once from a throwaway instance. Rebuilt when other mods add or remove recipes.</summary>
+        /// the list). Only reads the table EnsureReferences built: Refresh runs inside the GradeProduct postfix, and
+        /// creating an item there (DirectoryMaster.Item, which other mods patch to grade the new item: Kuon's medicine
+        /// crafting) made recursion guards report GradeProduct -> Item -> GradeProduct as a possible loop.</summary>
         private static Ref Reference(string ingredient)
+            => refs.TryGetValue(ingredient, out var cached) ? cached : SupplyReagent(ingredient);
+
+        /// <summary>
+        /// Builds the reference table when it is missing or other mods added or removed recipes since: every other
+        /// product is read once from a throwaway instance, then every live package gets its value and types again.
+        /// Called after loading, for a new game, before a package's tooltip and wherever packages are made or looked up
+        /// outside a grading; never from Refresh or the GradeProduct postfix (see Reference).
+        /// </summary>
+        public static void EnsureReferences()
         {
             var list = ChemFinisherRecipe.chemFinisherRecipes;
-            if (list == null) return null;
-            if (refsBuiltFor != list.Count) { refs.Clear(); refsBuiltFor = list.Count; }
-            if (refs.TryGetValue(ingredient, out var cached)) return cached;
-
-            Ref found = null;
-            // Our tablet recipes (Tablets) only when no other product has the ingredient, so mineral packages keep the
-            // price of another mod's product (Food Cubes' mineral block) where there is one.
-            var candidates = list.FindAll(r => r != null && !Tablets.IsTabletRecipe(r.identifier));
-            candidates.AddRange(list.FindAll(r => r != null && Tablets.IsTabletRecipe(r.identifier)));
-            foreach (var recipe in candidates)
+            if (list == null || buildingRefs || refsBuiltFor == list.Count) return;
+            buildingRefs = true;
+            try
             {
-                if (recipe == null || recipe.activeIngredientId != ingredient || recipe.requiredVolume <= 0) continue;
-                if (IsOurRecipe(recipe.identifier)) continue;
-                GameItem probe = null;
-                try
+                refs.Clear();
+                // Our tablet recipes (Tablets) only when no other product has the ingredient, so mineral packages keep
+                // the price of another mod's product (Food Cubes' mineral block) where there is one.
+                var candidates = list.FindAll(r => r != null && !Tablets.IsTabletRecipe(r.identifier));
+                candidates.AddRange(list.FindAll(r => r != null && Tablets.IsTabletRecipe(r.identifier)));
+                foreach (var recipe in candidates)
                 {
-                    probe = DirectoryMaster.Item(recipe.identifier, false);
-                    if (probe == null || probe.unitValue <= 0) continue;
-                    found = new Ref { ValuePerUl = (double)probe.unitValue / recipe.requiredVolume };
-                    if (probe.itemTypes != null)
-                        foreach (var t in probe.itemTypes) if (t != "CONTRABAND") found.Types.Add(t);
-                    if (probe.IsTag("CONTRABAND_ITEM_TAG"))
-                        found.Contraband = Math.Max(1, probe.GetTagReadonly("CONTRABAND_LEVEL").GetInt());
-                    break;
+                    string ingredient = recipe.activeIngredientId;
+                    if (string.IsNullOrEmpty(ingredient) || recipe.requiredVolume <= 0 || refs.ContainsKey(ingredient)) continue;
+                    if (IsOurRecipe(recipe.identifier)) continue;
+                    GameItem probe = null;
+                    try
+                    {
+                        probe = DirectoryMaster.Item(recipe.identifier, false);
+                        if (probe == null || probe.unitValue <= 0) continue;
+                        var found = new Ref { ValuePerUl = (double)probe.unitValue / recipe.requiredVolume };
+                        if (probe.itemTypes != null)
+                            foreach (var t in probe.itemTypes) if (t != "CONTRABAND") found.Types.Add(t);
+                        if (probe.IsTag("CONTRABAND_ITEM_TAG"))
+                            found.Contraband = Math.Max(1, probe.GetTagReadonly("CONTRABAND_LEVEL").GetInt());
+                        refs[ingredient] = found;
+                    }
+                    catch (Exception e) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] could not read '" + recipe.identifier + "': " + e.Message); }
+                    finally { try { probe?.Destroy(); } catch (Exception) { } }
                 }
-                catch (Exception e) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] could not read '" + recipe.identifier + "': " + e.Message); }
-                finally { try { probe?.Destroy(); } catch (Exception) { } }
+                refsBuiltFor = list.Count;
             }
-            if (found == null) found = SupplyReagent(ingredient);
-            refs[ingredient] = found;
-            return found;
+            finally { buildingRefs = false; }
+            RefreshAll();
         }
 
         /// <summary>Public view of the reference: value per µl, item types, contraband level (null: none).</summary>
-        internal static Ref ReferenceOf(string ingredient) => ingredient == null ? null : Reference(ingredient);
+        internal static Ref ReferenceOf(string ingredient)
+        {
+            if (ingredient == null) return null;
+            EnsureReferences();
+            return Reference(ingredient);
+        }
 
         /// <summary>
         /// The reagents of the vanilla chemical supplies (MaterialDirectory: Common Chemical Supplies, value 50, unpack
@@ -413,6 +440,7 @@ namespace SchlichtSoehne
         /// <summary>A package of the given size filled with `parts` (liquid id -> µl), graded.</summary>
         public static GameItem SpawnUl(Size size, Dictionary<string, int> parts)
         {
+            EnsureReferences();
             var item = DirectoryMaster.Item(size.Id, true);                    // owned, like a pressed one
             ChemicalHelper.RemoveAllLiquid(item);
             foreach (var kv in parts)

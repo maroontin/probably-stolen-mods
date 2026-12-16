@@ -2,7 +2,7 @@
 
 ![Item Duplicator](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846821344) · version 1.2.2 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846821344) · version 1.3.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 An endgame machine that makes an exact copy of the item you put into it, including everything the item contains.
 
@@ -22,7 +22,7 @@ The Duplicator is worth 20,000 credits and is occasionally offered by the Hypert
 
 ## Settings
 
-Cost per value, the value where steep scaling starts, how steep it gets, and the Hypertech Smuggler's offer chance can be changed in the mod settings.
+Cost per value, the value where steep scaling starts, how steep it gets, and the Hypertech Smuggler's offer chance can be changed in the mod settings. The Mod Settings button below Options changes them during a run too ([Mod Settings Menu](https://www.nexusmods.com/probablystolen/mods/1727) by OwnlyMe, included).
 
 ## Requirements
 

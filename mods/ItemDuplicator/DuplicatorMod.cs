@@ -13,6 +13,7 @@ namespace ItemDuplicator
 
         public void Init(ModManifest manifest)
         {
+            ModSettingsMenu.Join(manifest);           // OwnlyMe's shared Mod Settings window (ModSettingsMenu.cs)
             var cfg = ModHelper.GetConfig(ModId);
 
             // Labels/tooltips are lazy lambdas: GetLocalized is not safe in Init. `section` is plain text.
@@ -62,7 +63,10 @@ namespace ItemDuplicator
             catch (Exception e) { UnityEngine.Debug.LogWarning("[ItemDuplicator] spawn of '" + id + "' failed: " + e); }
         }
 
-        public void OnDisable() { }
+        public void OnDisable()
+        {
+            ModSettingsMenu.Leave();
+        }
 
         /// <summary>
         /// With Better Merchants, its Hypertech night shop offers the Duplicator at the Smuggler's chance (weight 1000 =

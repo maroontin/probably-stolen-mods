@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-16
+
+### Added
+- A Mod Settings button below Options, in the main menu and the pause menu: one window with the settings of every mod, so they can be changed during a run too. Made by OwnlyMe ([Mod Settings Menu](https://www.nexusmods.com/probablystolen/mods/1727)), included in this mod.
+- With [AdvancedUI](https://steamcommunity.com/sharedfiles/filedetails/?id=3833989753), the Food Printer's and the Coarse Sieve's tooltip lines appear in its sections (Attributes, Contents) instead of under Other.
+- With [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3848551152) 2.2: cubes with enough dietary fiber are labelled Source of Fiber (8% of the calories, value +5%) or High Fiber (16%, +10%). The Food Printer shows fiber and net carbs, and the ZuFeSa Handbook explains them.
+
+### Changed
+- With Nutrient Bars Diet Expansion, following its version 2.2: the Ketogenic Diet label goes by net carbs, so fiber counts only 15% as carbs. The macro balance of Keto Cubes compares only protein and fat with 25% and 75%; carbs and alcohol weigh on it less.
+
 ## [2.4.0] - 2026-12-04
 
 ### Added

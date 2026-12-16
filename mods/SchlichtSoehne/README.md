@@ -2,7 +2,7 @@
 
 ![Schlicht & Söhne Storage Solutions](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849148211) · version 1.0.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849148211) · version 1.1.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *Schlicht & Söhne. Since 2187, everything has its place. Fewer loose things on the counter, more room on the shelf.*
 
@@ -53,7 +53,7 @@ Two more Chem Finisher recipes: **Nutrient Tablets** from 15 ml of dry minerals 
 
 ## Settings
 
-In the mod settings: the packed offer chance (20 %), the empty case chance per household seller visit (10 %), the share of chemist offers that bring a package (100 %), the Cut Product and Near Pharma chances of street packages, the value cut of uncertified medicine packages (66 %) and, with Better Merchants, how often its chemists sell packages.
+In the mod settings: the packed offer chance (20 %), the empty case chance per household seller visit (10 %), the share of chemist offers that bring a package (100 %), the Cut Product and Near Pharma chances of street packages, the value cut of uncertified medicine packages (66 %) and, with Better Merchants, how often its chemists sell packages. The Mod Settings button below Options changes them during a run too ([Mod Settings Menu](https://www.nexusmods.com/probablystolen/mods/1727) by OwnlyMe, included).
 
 ## Requirements
 

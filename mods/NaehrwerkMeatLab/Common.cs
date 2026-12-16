@@ -24,7 +24,7 @@ namespace NaehrwerkMeatLab
         public static void TipLine(RichTextBuilder b, string text)
             => b.AddLine(text, true, TipColor, false, false, false, false, NoColor, NoColor, NoColor);
 
-        /// <summary>Manufacturer id of all Nährwerk items; the framework mod `naehrwerk` prints the line for it.</summary>
+        /// <summary>Manufacturer id of all Nährwerk items; the framework mod `naehrwerk` names it for AdvancedUI.</summary>
         public const string Manufacturer = "naehrwerk";
 
         public static GameItem Brand(GameItem item)

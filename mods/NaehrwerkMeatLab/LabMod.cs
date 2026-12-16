@@ -23,6 +23,7 @@ namespace NaehrwerkMeatLab
 
         public void Init(ModManifest manifest)
         {
+            ModSettingsMenu.Join(manifest);           // OwnlyMe's shared Mod Settings window (ModSettingsMenu.cs)
             var cfg = ModHelper.GetConfig(ModId);
             // Power drawn per night of growth, before Efficiency modules. Labels are lazy: GetLocalized is not safe in Init.
             EnergyPerNight = cfg.Define("energyPerNight", MeatLab.DefaultEnergyPerNight, "Meat Lab", () => ModHelper.GetLocalized(ModId, "optLabEnergy"),
@@ -74,6 +75,7 @@ namespace NaehrwerkMeatLab
 
         public void OnDisable()
         {
+            ModSettingsMenu.Leave();
             PreBuiltItemHelper.preBuiltItems.Remove(MeatLab.KitId);
             FeedStock.Disable();
             ModHook.OnCreateTooltipLate -= AddTooltip;

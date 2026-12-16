@@ -36,6 +36,7 @@ namespace FoodPrinter
 
         public void Init(ModManifest manifest)
         {
+            ModSettingsMenu.Join(manifest);           // OwnlyMe's shared Mod Settings window (ModSettingsMenu.cs)
             var cfg = ModHelper.GetConfig(ModId);
 
             // Labels/tooltips are lazy lambdas: GetLocalized is not safe in Init. `section` is plain text.
@@ -99,6 +100,7 @@ namespace FoodPrinter
 
         public void OnDisable()
         {
+            ModSettingsMenu.Leave();
             ModHook.OnPlaceInventorInventoryItemLate -= OfferAtInventor;
             ModHook.OnGameLoadedInit -= LiquidColors.Apply;
             ModHook.OnGameLoadedInit -= Blocks.AddRecipes;

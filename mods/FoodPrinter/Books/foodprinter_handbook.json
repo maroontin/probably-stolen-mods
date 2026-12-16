@@ -2770,6 +2770,31 @@
      "autoHeight": true,
      "w": 0,
      "h": 0
+    },
+    {
+     "type": "text",
+     "id": "dk_f3",
+     "loc": "bookFiberTitle",
+     "flow": "dk_flow",
+     "style": "label",
+     "fontSize": 8,
+     "color": "#8A5FA0",
+     "align": "center",
+     "autoHeight": true,
+     "w": 0,
+     "h": 0
+    },
+    {
+     "type": "text",
+     "id": "dk_f4",
+     "loc": "bookFiberBody",
+     "flow": "dk_flow",
+     "style": "title",
+     "fontSize": 7.5,
+     "color": "#3A3A3A",
+     "autoHeight": true,
+     "w": 0,
+     "h": 0
     }
    ]
   },

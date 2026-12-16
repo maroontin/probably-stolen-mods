@@ -2,7 +2,7 @@
 
 ![Nährwerk Meat Culture Lab](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847588030) · version 1.1.3 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847588030) · version 1.2.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *No pasture. No slaughter. No questions. Nährwerk AG grows tomorrow's protein from yesterday's salad, one chunk at a time.*
 
@@ -37,7 +37,7 @@ Sold **only** by the Nährwerk AG representative: unlock the Nährwerk AG contac
 
 ## Settings
 
-Power per night, the weight of each of the lab's goods in the representative's stock, and how often and how badly the ready-mixed feed is contaminated can be changed in the mod settings.
+Power per night, the weight of each of the lab's goods in the representative's stock, and how often and how badly the ready-mixed feed is contaminated can be changed in the mod settings. The Mod Settings button below Options changes them during a run too ([Mod Settings Menu](https://www.nexusmods.com/probablystolen/mods/1727) by OwnlyMe, included).
 
 ## Requirements
 

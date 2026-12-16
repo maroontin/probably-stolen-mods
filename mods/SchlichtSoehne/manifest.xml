@@ -3,7 +3,7 @@
   <ID>schlichtSoehne</ID>
   <Name>Schlicht &amp; Söhne Storage Solutions</Name>
   <Author>Dezimal</Author>
-  <ModVersion>1.0.0</ModVersion>
+  <ModVersion>1.1.0</ModVersion>
   <Description>Storage for your shop: five cases, one for each size of goods and each in two looks, that show what is inside. Sellers sometimes bring their goods packed in them. The Chem Finisher packs any dry substance into eight Schlicht &amp; Söhne containers from 1 ml to 2 l, and makes Nutrient and Water Purification Tablets.</Description>
   <GameVersions>
     <Version>1.0-1.*</Version>

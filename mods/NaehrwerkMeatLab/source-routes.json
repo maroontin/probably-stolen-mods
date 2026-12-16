@@ -1,0 +1,28 @@
+{
+  "keys": {
+    "naehrwerkMeatLab:labTipStatus": "status",
+    "naehrwerkMeatLab:labTipProduct": "attributes",
+    "naehrwerkMeatLab:labTipConversion": "attributes",
+    "naehrwerkMeatLab:labTipConversionMeat": "attributes",
+    "naehrwerkMeatLab:labTipSampleLeft": "contents",
+    "naehrwerkMeatLab:labTipSampleFresh": "contents",
+    "naehrwerkMeatLab:labTipDiskUnlimited": "contents",
+    "naehrwerkMeatLab:labTipDiskLeft": "contents",
+    "naehrwerkMeatLab:labTipDiskRenewing": "contents",
+    "naehrwerkMeatLab:labTipProgress": "progress",
+    "naehrwerkMeatLab:labTipTonight": "progress",
+    "naehrwerkMeatLab:labTipTonightMeat": "progress",
+    "naehrwerkMeatLab:labStatusGrew": "status",
+    "naehrwerkMeatLab:labStatusHarvested": "status",
+    "naehrwerkMeatLab:labStatusNoSample": "status",
+    "naehrwerkMeatLab:labStatusNoFeed": "status",
+    "naehrwerkMeatLab:labStatusNoEnergy": "status",
+    "naehrwerkMeatLab:labStatusFull": "status",
+    "naehrwerkMeatLab:labStatusConflict": "status",
+    "naehrwerkMeatLab:labStatusSampleSpent": "status",
+    "naehrwerkMeatLab:labStatusDiskWorn": "status"
+  },
+  "sources": {
+    "NaehrwerkMeatLab:MeatLab.AddTooltip": "progress"
+  }
+}

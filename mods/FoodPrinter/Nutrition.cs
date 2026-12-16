@@ -35,7 +35,8 @@ namespace FoodPrinter
     /// recipe. The FeSa purity law (ZuFeSa without the Zucker): by volume two thirds protein + fat, one third salt, no
     /// sugar. Each 150 ml unit takes protein 34.783 ml + fat 65.217 ml (8 : 15, so protein carries a quarter of the
     /// calories and fat three quarters: Diet Expansion's Keto target 25 / 0 / 75) and salt 50 ml, about 696 kcal; the
-    /// sugar tank is not used. The macro balance is measured against 25 / 0 / 75; grading works as for ZuFeSas.
+    /// sugar tank is not used. The macro balance measures protein and fat against 25 / 75 only
+    /// (Diet Expansion 2.2: no carb target, alcohol left out); grading works as for ZuFeSas.
     /// </summary>
     internal static class Nutrition
     {
@@ -57,7 +58,7 @@ namespace FoodPrinter
         private static readonly double[] ZuFeSaPurity = { 100.0 / 3, 100.0 / 3, 100.0 / 3 };
         private static readonly double[] KetoPurity = { 0, 200.0 / 3, 100.0 / 3 };
         private static readonly int[] ZuFeSaMacros = { 25, 50, 25 };
-        private static readonly int[] KetoMacros = { 25, 0, 75 };
+        private const int KetoProtein = 25, KetoFat = 75;
 
         public const int UtilMin = 70, UtilMax = 100, UtilStep = 5, UtilDefault = 90;
 
@@ -163,6 +164,16 @@ namespace FoodPrinter
             return (int)Math.Round(Math.Abs(100.0 * p / total - target[0]) + Math.Abs(100.0 * c / total - target[1]) + Math.Abs(100.0 * f / total - target[2]));
         }
 
+        /// <summary>Macro distance of a Keto Cube (Diet Expansion 2.2, blkc_KetoMath.Distance): protein and fat only. All
+        /// carbs count for the total; alcohol does not.</summary>
+        private static int KetoDistance(long p, long c, long f)
+        {
+            p = Math.Max(0, p); f = Math.Max(0, f);
+            long total = p + Math.Max(0, c) + f;
+            if (total <= 0) return 150;
+            return (int)Math.Round(Math.Abs(100.0 * p / total - KetoProtein) + Math.Abs(100.0 * f / total - KetoFat));
+        }
+
         public static int BalanceBand(int distance)
         {
             for (int i = 0; i < BalanceLimits.Length; i++) if (distance <= BalanceLimits[i]) return i;
@@ -220,7 +231,9 @@ namespace FoodPrinter
             public long TotalUl, TrashUl, SaltUl, SugarUl, FatGroupUl;
             public long ProteinMkcal, CarbsMkcal, FatMkcal;
             public long AlcoholMkcal, MeatLiquidMkcal;   // Diet Expansion only
+            public long FiberMkcal, NetCarbsMkcal;         // Diet Expansion only
             public int AlcoholPct, AlcoholTier, KetoTier;  // Diet Expansion only (tiers 0 = none)
+            public int FiberPct, NetCarbsPct, FiberTier;   // Diet Expansion only
             public bool Meat;                              // Diet Expansion only
             public int Kcal;          // from the contents, no cap
             public int TrashBp, SaltBp;
@@ -251,6 +264,11 @@ namespace FoodPrinter
                 var (p, c, f) = MacroSplit(kv.Key);
                 m.ProteinMkcal += mkcal * p / 100;
                 m.CarbsMkcal += mkcal * c / 100;
+                if (diet)
+                {
+                    m.FiberMkcal += DietExpansion.FiberMkcal(kv.Key, mkcal);
+                    m.NetCarbsMkcal += mkcal * c / 100 - DietExpansion.FiberExemptMkcal(kv.Key, mkcal);
+                }
                 m.FatMkcal += mkcal * f / 100;
             }
             long mkcalTotal = m.ProteinMkcal + m.CarbsMkcal + m.FatMkcal + m.AlcoholMkcal;
@@ -261,17 +279,21 @@ namespace FoodPrinter
                 m.CarbsPct = (int)(m.CarbsMkcal * 100 / mkcalTotal);
                 m.FatPct = (int)(m.FatMkcal * 100 / mkcalTotal);
                 m.AlcoholPct = (int)Math.Round(100.0 * m.AlcoholMkcal / mkcalTotal);
+                m.FiberPct = (int)Math.Round(100.0 * m.FiberMkcal / mkcalTotal);
+                m.NetCarbsPct = (int)Math.Round(100.0 * m.NetCarbsMkcal / mkcalTotal);
             }
             if (diet)
             {
                 m.AlcoholTier = DietExpansion.AlcoholTier(m.AlcoholMkcal, mkcalTotal);
-                m.KetoTier = DietExpansion.KetoTier(m.CarbsMkcal, mkcalTotal);
+                m.KetoTier = DietExpansion.KetoTier(m.NetCarbsMkcal, mkcalTotal);
+                m.FiberTier = DietExpansion.FiberTier(m.FiberMkcal, mkcalTotal);
                 m.Meat = DietExpansion.CountsAsMeat(m.ProteinMkcal, m.FatMkcal, m.MeatLiquidMkcal, mkcalTotal);
             }
             m.TrashBp = m.TotalUl > 0 && m.TrashUl > 0 ? (int)Math.Min(10000, m.TrashUl * 10000 / m.TotalUl) : 0;
             m.SaltBp = m.TotalUl > 0 ? (int)(m.SaltUl * 10000 / m.TotalUl) : 0;
-            m.NutrientBand = BalanceBand(BalanceDistance(m.ProteinMkcal, m.CarbsMkcal, m.FatMkcal,
-                recipe == Recipe.Keto ? KetoMacros : ZuFeSaMacros, m.AlcoholMkcal));
+            m.NutrientBand = BalanceBand(recipe == Recipe.Keto
+                ? KetoDistance(m.ProteinMkcal, m.CarbsMkcal, m.FatMkcal)
+                : BalanceDistance(m.ProteinMkcal, m.CarbsMkcal, m.FatMkcal, ZuFeSaMacros, m.AlcoholMkcal));
             m.PurityBand = BalanceBand(PurityDistance(m.SugarUl, m.FatGroupUl, m.SaltUl, m.TotalUl, recipe));
             m.Grade = m.TrashBp > TrashLimitBp || m.Kcal <= 0
                 ? GradeTrash

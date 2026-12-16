@@ -74,7 +74,7 @@ namespace FoodPrinter
 
         // ---------------------------------------------------------------- manufacturer
 
-        /// <summary>Manufacturer id of all Nährwerk items; the framework mod `naehrwerk` prints the line for it.</summary>
+        /// <summary>Manufacturer id of all Nährwerk items; the framework mod `naehrwerk` names it for AdvancedUI.</summary>
         public const string Manufacturer = "naehrwerk";
 
         public static GameItem Brand(GameItem item)

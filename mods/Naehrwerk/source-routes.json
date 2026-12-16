@@ -1,0 +1,10 @@
+{
+  "keys": {},
+  "manufacturers": {
+    "naehrwerk": {
+      "nameKey": "naehrwerk:manufacturerNaehrwerk",
+      "name": "Nährwerk AG",
+      "color": "#CCB987"
+    }
+  }
+}

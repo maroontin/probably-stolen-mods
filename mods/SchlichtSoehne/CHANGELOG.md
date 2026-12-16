@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.1.0] - 2026-12-16
+
+### Added
+- A Mod Settings button below Options, in the main menu and the pause menu: one window with the settings of every mod, so they can be changed during a run too. Made by OwnlyMe ([Mod Settings Menu](https://www.nexusmods.com/probablystolen/mods/1727)), included in this mod.
+
+### Fixed
+- A filled case in the display case now attracts buyers only for what is inside it, each item with its own value. Before, the whole case with its contents also counted as household goods, so a case of food could bring the elite household buyer. An empty case still counts as a household good.
+- With [Kuon's medicine crafting mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3847108241), the game no longer shows a "Recursion warning: potential loop" naming Schlicht & Söhne at start-up. The warning was a false alarm; nothing looped.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added

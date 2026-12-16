@@ -19,8 +19,9 @@ namespace FoodPrinter
     ///   poison (level 2) gives 2. Caffeine is legal. In the game every euphoric liquid is a controlled one.
     /// A bar is 250-1000 kcal; a cube can be far bigger, so label strength (caffeine, euphoria, poison) is measured
     /// per 500 kcal of cube. Contraband goes by the absolute amount: any real dose is illegal.
-    /// With Nutrient Bars Diet Expansion (DietExpansion) two more labels, also information only: Alcohol infusion
-    /// (Strong makes the cube a Substance) and Ketogenic Diet (a Keto Cube with it is a Medical item).
+    /// With Nutrient Bars Diet Expansion (DietExpansion) three more labels, with its value bonus: Alcohol
+    /// infusion (Strong makes the cube a Substance), dietary fiber, and Ketogenic Diet (a Keto Cube with it is a
+    /// Medical item).
     /// </summary>
     internal static class Substances
     {
@@ -29,6 +30,7 @@ namespace FoodPrinter
         public const string PoisonLabel = "foodprinter_poison";
         public const string AlcoholLabel = "foodPrinterAlcohol";
         public const string KetoDietLabel = "foodPrinterKetoDiet";
+        public const string FiberLabel = "foodPrinterFiber";
 
         private static readonly int[] CaffeineUl = { 1000, 2000, 4000 };
         private static readonly int[] EuphoriaScores = { 750, 1000, 1600, 2200 };
@@ -76,12 +78,16 @@ namespace FoodPrinter
             cube.RemoveItemFeatureByID(PoisonLabel);
             cube.RemoveItemFeatureByID(AlcoholLabel);
             cube.RemoveItemFeatureByID(KetoDietLabel);
+            cube.RemoveItemFeatureByID(FiberLabel);
 
             if (caffeineLevel > 0)
                 AddLabel(cube, CaffeineLabel, L("caffeine_" + caffeineLevel));
 
             int alcoholTier = makeup?.AlcoholTier ?? 0;
             if (alcoholTier > 0) AddLabel(cube, AlcoholLabel, L("alcoholTier" + alcoholTier), DietExpansion.AlcoholValue(alcoholTier));
+
+            int fiberTier = makeup?.FiberTier ?? 0;
+            if (fiberTier > 0) AddLabel(cube, FiberLabel, L("fiberTier" + fiberTier), DietExpansion.FiberValue(fiberTier));
 
             if (euphoriaLevel > 0)
             {
@@ -122,7 +128,7 @@ namespace FoodPrinter
 
         /// <summary>A label built like the dispenser's Bars.AddLabel. percent 0 = information only (Food Cubes' labels,
         /// owner 2026-11-28); otherwise the game lists "(value +N%)" and applies it to the base value, like the grade
-        /// label (Cubes.SetQualityLabel). The Diet Expansion labels (alcohol, Ketogenic Diet) carry its values.</summary>
+        /// label (Cubes.SetQualityLabel). The Diet Expansion labels (alcohol, fiber, Ketogenic Diet) carry its values.</summary>
         private static void AddLabel(GameItem cube, string id, string name, int percent = 0)
         {
             if (string.IsNullOrEmpty(name)) return;

@@ -5,7 +5,7 @@ namespace Naehrwerk
 {
     /// <summary>
     /// Nährwerk AG framework (owner, 2026-11-28 17:21): the company shared by the Nährwerk machine mods.
-    ///   - manufacturer line "Nährwerk AG" for items with manufacturer id "naehrwerk" (Common);
+    ///   - manufacturer "Nährwerk AG" for items with manufacturer id "naehrwerk" (source-routes.json, shown by AdvancedUI);
     ///   - Wild's network upgrade "Nährwerk AG" after Upper Levels Waste Management: the business card and the
     ///     phone contact (Representative);
     ///   - the representative, who sells what each installed Nährwerk mod lists (Representative.Stock);
@@ -27,6 +27,7 @@ namespace Naehrwerk
 
         public void Init(ModManifest manifest)
         {
+            ModSettingsMenu.Join(manifest);           // OwnlyMe's shared Mod Settings window (ModSettingsMenu.cs)
             var cfg = ModHelper.GetConfig(ModId);
             // Labels are lazy: GetLocalized is not safe in Init.
             RepRolls = cfg.Define("repRolls", 6, "Nährwerk representative", () => L("optRepRolls"), 0, 30, () => L("optRepRollsTip"));   // 0 (machines and manuals only) to 5x
@@ -49,6 +50,7 @@ namespace Naehrwerk
 
         public void OnDisable()
         {
+            ModSettingsMenu.Leave();
             ModHook.OnGameLoadedInit -= RegisterUpgrade;
             ModHook.OnDifficultyApplied -= RegisterUpgradeForNewGame;
             Representative.Disable();

@@ -2,7 +2,7 @@
 
 ![Nährwerk AG](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) · version 1.2.1 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) · version 1.3.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *Nährwerk AG feeds the future: standardised, efficient, without waste. Our machines bring that future into your back room. Please have payment ready.*
 
@@ -23,9 +23,13 @@ The representative sells the products of every installed Nährwerk machine mod, 
 
 ## Also included
 
-- The Nährwerk AG manufacturer line on every Nährwerk product's tooltip.
+- With [AdvancedUI](https://steamcommunity.com/sharedfiles/filedetails/?id=3833989753), Nährwerk AG shown as the manufacturer on every Nährwerk product's tooltip.
 - Eight Nährwerk representatives from the lab and medical staff, in company colours.
 - The Nährwerk AG logo, used on the title pages of the Nährwerk handbooks.
+
+## Settings
+
+How many items the representative brings can be changed in the mod settings. The Mod Settings button below Options changes them during a run too ([Mod Settings Menu](https://www.nexusmods.com/probablystolen/mods/1727) by OwnlyMe, included).
 
 ## Requirements
 

@@ -2,7 +2,7 @@
 
 ![Food Cubes - a Nutrient Bars Addon](preview.png)
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) · version 2.4.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846949928) · version 2.5.0 here (the Workshop may still be on an older, stable version) · [changelog](CHANGELOG.md)
 
 *Nährwerk AG proudly presents the greatest leap in nutrition since the spoon: the ZuFeSa. Three pure ingredients, perfectly cubed, printed to order. Eat less often. Live more efficiently.*
 
@@ -46,10 +46,11 @@
 With [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3848551152) installed, cubes follow its rules the way its bars do. Optional: without it nothing changes.
 
 - Alcohol counts for calories (5 kcal per ml) and gives cubes its Alcohol infused label.
-- Cubes low in carbs get its Ketogenic Diet label, and the value bonus that comes with it.
+- Cubes low in net carbs get its Ketogenic Diet label, and the value bonus that comes with it.
+- Cubes with enough fiber (plant matter, greens, mush) are labelled Source of Fiber or High Fiber.
 - Cubes rich in protein and fat, or made from liquid meat, count as meat for animal feed.
 - The Food Printer gets a recipe switch: ZuFeSa or Keto. Keto Cubes follow the FeSa purity law: two thirds protein and fat, one third salt, no sugar at all.
-- The ZuFeSa Handbook gets two extra pages with the tables: Keto Cubes, alcohol and meat.
+- The ZuFeSa Handbook gets two extra pages with the tables: Keto Cubes and fiber, alcohol and meat.
 
 ## Now available: the Meat Culture Lab
 
@@ -61,11 +62,11 @@ The Inventor stocks the Coarse Sieve once Nutrient Bars are unlocked, and the Fo
 
 ## Settings
 
-Energy per litre, value per 500 kcal, the Inventor's stock chance, the Coarse Sieve's capacity, how often the representative brings nutrient blocks, what each nutrient is worth per litre, how contaminated his blocks are, the food sellers' cube chance and how often each Better Merchants shop sells its block can be changed in the mod settings.
+Energy per litre, value per 500 kcal, the Inventor's stock chance, the Coarse Sieve's capacity, how often the representative brings nutrient blocks, what each nutrient is worth per litre, how contaminated his blocks are, the food sellers' cube chance and how often each Better Merchants shop sells its block can be changed in the mod settings. Also during a run, with the Mod Settings button below Options ([Mod Settings Menu](https://www.nexusmods.com/probablystolen/mods/1727) by OwnlyMe, included).
 
 ## Requirements
 
-Needs the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237) and the [Nährwerk AG](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) framework mod. Steam does not subscribe you to them automatically, so subscribe to both. Optional: [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3848551152) (see above) and [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042). No special permissions needed.
+Needs the [Nutrient Bar Dispenser](https://steamcommunity.com/sharedfiles/filedetails/?id=3840417237) and the [Nährwerk AG](https://steamcommunity.com/sharedfiles/filedetails/?id=3847587551) framework mod. Steam does not subscribe you to them automatically, so subscribe to both. Optional: [Nutrient Bars Diet Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3848551152) and [Better Merchants](https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042). No special permissions needed.
 
 ## Source code
 

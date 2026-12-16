@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-16
+
+### Added
+- A Mod Settings button below Options, in the main menu and the pause menu: one window with the settings of every mod, so they can be changed during a run too. Made by OwnlyMe ([Mod Settings Menu](https://www.nexusmods.com/probablystolen/mods/1727)), included in this mod.
+
+### Changed
+- The manufacturer "Nährwerk AG" is now shown only with [AdvancedUI](https://steamcommunity.com/sharedfiles/filedetails/?id=3833989753), in the top right of its tooltips. The game's own tooltips no longer name it.
+
+### Fixed
+- With [Kuon's medicine crafting mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3847108241), Nährwerk AG items no longer yield Pastel's signature isotope. They have none to extract.
+
 ## [1.2.1] - 2026-12-04
 
 ### Changed

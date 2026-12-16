@@ -15,6 +15,8 @@ namespace SchlichtSoehne
     ///     The slider keeps its element id (the key), so the window's Apply/Reset (ReadWidget/WriteWidget) still find it.
     ///   - ValuePatch keeps the value label current, and an optional note (see Notes) as a second line under the name.
     ///     Dragging, the buttons, Reset and Apply all go through Slider.onValueChanged.
+    ///   - HostedRow: in the Mod Settings window (ModSettingsMenu.cs, whichever mod's copy runs it) the page adds its own
+    ///     number before every slider; ours is already there, so the added one is hidden.
     /// One click changes the value's second digit (160 → 150/170, 2 → 1.9/2.1, 40 → 39/41), at least 1 for whole numbers.
     /// </summary>
     internal static class SettingsSliders
@@ -110,10 +112,16 @@ namespace SchlichtSoehne
                         value.text.overflowMode = TextOverflowModes.Overflow;
                     }
                     b.AddButton("−", () => Nudge(slider, -1, whole), "minus_" + entry.Key);
-                    b.Last.SetFixedWidth(ButtonWidth);
+                    var minus = b.Last;
+                    minus.SetFixedWidth(ButtonWidth);
                     b.AddSlider(entry.Min, entry.Max, initial, null, whole, entry.Key);
                     slider = b.Last;
                     slider.SetFixedWidth(SliderWidth);
+                    if (slider.root != null && minus.root != null)
+                    {
+                        var hosted = slider.root.AddComponent<HostedRow>();
+                        hosted.before = minus.root.transform;
+                    }
                     b.AddButton("+", () => Nudge(slider, 1, whole), "plus_" + entry.Key);
                     b.Last.SetFixedWidth(ButtonWidth);
                     b.End();
@@ -124,6 +132,22 @@ namespace SchlichtSoehne
                     UnityEngine.Debug.LogWarning("[" + ModId + "] settings row '" + entry.Key + "': " + e.Message);
                     return true;                     // the game's own row (a half-built row would be worse, but rare)
                 }
+            }
+        }
+
+        /// <summary>On our slider: hides whatever was put between the "−" button and the slider. The Mod Settings window
+        /// takes the rows over right after the settings window is built, in the same frame, so one look is enough.</summary>
+        internal sealed class HostedRow : UnityEngine.MonoBehaviour
+        {
+            internal UnityEngine.Transform before;
+
+            private void LateUpdate()
+            {
+                enabled = false;
+                var row = transform.parent;
+                if (row == null || before == null || before.parent != row) return;
+                for (int i = before.GetSiblingIndex() + 1; i < transform.GetSiblingIndex(); i++)
+                    row.GetChild(i).gameObject.SetActive(false);
             }
         }
 

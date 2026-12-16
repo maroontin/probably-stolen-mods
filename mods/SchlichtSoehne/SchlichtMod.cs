@@ -14,6 +14,7 @@ namespace SchlichtSoehne
 
         public void Init(ModManifest manifest)
         {
+            ModSettingsMenu.Join(manifest);           // OwnlyMe's shared Mod Settings window (ModSettingsMenu.cs)
             var cfg = ModHelper.GetConfig(ModId);
 
             // Labels and tooltips are lazy lambdas: GetLocalized is not safe in Init.
@@ -50,8 +51,8 @@ namespace SchlichtSoehne
             ModHook.OnGameLoadedInit += Packages.AddRecipes;
             ModHook.OnGameLoadedInit += Tablets.AddRecipes;
             ModHook.OnDifficultyApplied += AddRecipesForNewGame;
-            // Package texts again once the language is surely loaded, and before each tooltip (see Packages).
-            ModHook.OnGameLoadedLate += Packages.RefreshAllTexts;
+            // Package reference prices and texts once everything is loaded, and before each tooltip (see Packages).
+            ModHook.OnGameLoadedLate += Packages.OnLoadedLate;
             ModHook.OnCreateTooltipEarly += Packages.OnTooltip;
 
             // Developer-only spawn entries (F9 dev menu, needs dev.txt); plain English on purpose.
@@ -86,17 +87,24 @@ namespace SchlichtSoehne
 
         public void OnDisable()
         {
+            ModSettingsMenu.Leave();
             ModHook.OnGameLoadedInit -= Packages.AddRecipes;
             ModHook.OnGameLoadedInit -= Tablets.AddRecipes;
             ModHook.OnDifficultyApplied -= AddRecipesForNewGame;
-            ModHook.OnGameLoadedLate -= Packages.RefreshAllTexts;
+            ModHook.OnGameLoadedLate -= Packages.OnLoadedLate;
             ModHook.OnCreateTooltipEarly -= Packages.OnTooltip;
             Packages.RemoveRecipes();
             Tablets.RemoveRecipes();
             ChemistStock.Disable();
         }
 
-        private static void AddRecipesForNewGame(string difficultyId) { Packages.AddRecipes(); Tablets.AddRecipes(); }
+        private static void AddRecipesForNewGame(string difficultyId)
+        {
+            Packages.AddRecipes();
+            Tablets.AddRecipes();
+            try { Packages.EnsureReferences(); }
+            catch (Exception e) { UnityEngine.Debug.LogWarning("[SchlichtSoehne] could not build the package references: " + e.Message); }
+        }
 
         /// <summary>
         /// With Better Merchants, its chemists sell filled packages (ChemistStock), by their weights (weight 1000 = one

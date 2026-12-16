@@ -72,6 +72,7 @@ namespace FoodPrinter
             var usesText = Text();
             var cubeText = Text();
             var mixText = Text();
+            var fiberText = Text();                                                   // Diet Expansion only
             var balanceText = Text();
             var energyText = Text();
             var statusText = Text();
@@ -82,7 +83,9 @@ namespace FoodPrinter
             var recipeButton = diet ? new MachineryButton(L("uiRecipe", L("recipe0")), null, -1, -1).SetFillWidth(true) : null;
             // Same order as the dispenser's control column: contents first (slush / macros / balance), then the
             // Utilization and size sliders, the next product, the action button, and the status line last.
-            var column = new List<PixelElement> { usesText, mixText, balanceText };
+            var column = new List<PixelElement> { usesText, mixText };
+            if (diet) column.Add(fiberText);
+            column.Add(balanceText);
             if (recipeButton != null) column.Add(recipeButton);
             column.AddRange(new PixelElement[] { utilText, utilSlider, sizeText, sizeSlider, cubeText, energyText, button, statusText });
             var controls = MachineryStack.Vertical(column.ToArray());
@@ -133,6 +136,7 @@ namespace FoodPrinter
                     mixText.SetText(m.Diet
                         ? L("uiMixAlcohol", m.ProteinPct, m.CarbsPct, m.FatPct, m.SaltBp / 100, Nutrition.Pct(m.TrashBp), m.AlcoholPct)
                         : L("ui_mix", m.ProteinPct, m.CarbsPct, m.FatPct, m.SaltBp / 100, Nutrition.Pct(m.TrashBp)));
+                    if (m.Diet) fiberText.SetText(L("uiFiber", m.FiberPct, m.NetCarbsPct));
                     balanceText.SetText(L("ui_balance", L("balance_" + m.PurityBand), L("balance_" + m.NutrientBand)));
                     energyText.SetText(p.Energy > 0 ? L("ui_energy", p.Energy) : L("ui_energy_free"));
                     SetDeclaredPower(machine, Math.Max(0, p.Energy));
